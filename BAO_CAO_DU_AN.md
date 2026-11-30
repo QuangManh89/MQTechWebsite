@@ -17,7 +17,7 @@ Tài liệu này tổng hợp toàn bộ kiến trúc kỹ thuật, hạ tầng 
 | **Máy chủ ứng dụng (Hosting)** | **Vercel Singapore (`sin1`)** — auto-deploy từ GitHub `QuangManh89/MQTechWebsite` (`master`), cấu hình tại `vercel.json` *(Fly.io đã ngừng sử dụng & scale về `0`)* |
 | **Cơ sở dữ liệu (Database)** | **Neon Cloud Serverless PostgreSQL** (Region: Singapore `ap-southeast-1`) — tách biệt 100% khỏi source code web |
 | **Lưu trữ hình ảnh (Storage)** | **Cloudflare R2** — Bucket: `mqtech-uploads` (lưu ảnh bài viết, dịch vụ, thiết bị) |
-| **Đo lường, SEO & AI-SEO** | **Google Search Console** (36 URLs), **Bing Webmaster Tools**, **Brave Search**, **IndexNow** (`/api/indexnow-key`), **RSS Feed** (`/feed.xml`), `/llms.txt` động, **Dynamic OG Images**, Schema `schema-dts` (`LocalBusiness`/`Service`/`OfferCatalog`/`FAQPage`/`Article`), và **GA4 (`G-QMFWXSV7YL`)** conversion events |
+| **Đo lường, SEO & AI-SEO** | **Google Search Console** (41 URLs), **Bing Webmaster Tools**, **Brave Search**, **IndexNow** (`/api/indexnow-key`), **RSS Feed** (`/feed.xml`), `/llms.txt` động, **Dynamic OG Images**, Schema `schema-dts` (`LocalBusiness`/`Service`/`OfferCatalog`/`WebApplication`/`FAQPage`/`Article`), và **GA4 (`G-QMFWXSV7YL`)** conversion events |
 | **Thông báo đơn hàng** | **Telegram Bot** & **Email SMTP** (cấu hình trực tiếp trong Admin) |
 
 ---
@@ -317,3 +317,17 @@ npm run dev
 - **Đồng bộ 100% thời gian có mặt tận nơi thành `15 - 20 phút` (`cf22b2e` + cập nhật Neon DB):**
   - Cập nhật đồng bộ trên 7 file mã nguồn: ô thống kê Trang chủ (`/`), ô thống kê Giới thiệu (`/gioi-thieu`), Direct Answer Block & FAQ trang Chi tiết dịch vụ (`/dich-vu/[slug]`), trang Đặt lịch (`/dat-lich` & `BookingWizard.tsx`), thanh CTA Bảng giá (`/bang-gia`) và `src/db/seed-data.ts`.
   - Cập nhật trực tiếp mô tả ngắn thẻ dịch vụ ***"Sửa Máy Tính Tại Nhà BMT"*** trong `/admin/dich-vu` (Neon DB) sang **`15 - 20 phút`**, đảm bảo nhất quán toàn bộ từ Trang chủ, `/dich-vu`, `/dat-lich` đến `/llms.txt`.
+
+### 9.4. Nâng cấp `/kiem-tra-may-tinh`, Audit Unlighthouse/Linkinator & Đồng bộ Sitemap/RSS đa nền tảng (`0742820`, `3a0c743` — 30/11/2026)
+- **Nâng cấp SEO + Schema + Phễu chuyển đổi cho `/kiem-tra-may-tinh` (`0742820`):**
+  - Chuẩn hóa JSON-LD `@graph` bằng `schema-dts` gồm `WebApplication` (khai báo `featureList` 6 bài test, giá `0 VND`, `ComputerStore` provider) và `FAQPage` (5 câu hỏi thường gặp).
+  - Thêm khối phễu chuyển đổi 6 lỗi phần cứng (liệt phím, điểm chết/sọc màn, loa rè, lỗi mic/cam, nóng máy/tụt xung, máy chậm HDD/RAM) liên kết trực tiếp tới đúng trang dịch vụ & nút đặt lịch điền sẵn mô tả lỗi.
+  - Thêm hướng dẫn SEO **"6 bước tự test laptop cũ trước khi mua"** (anchor-link nhảy thẳng tới từng tab test), sửa lỗi lặp thương hiệu trong `<title>` và bổ sung ảnh OG riêng (`opengraph-image.tsx`).
+- **Tự động phân giải URL ảnh OG có hash của Next.js 15 (`3a0c743`):** Gỡ bỏ đường dẫn hardcode `/opengraph-image` ở `/kiem-tra-may-tinh`, `/bai-viet/[slug]` và `/dich-vu/[slug]` để Next.js 15 tự gắn đúng URL `opengraph-image-<hash>` (`200 OK`).
+- **Kết quả Audit thực tế trên site live (`https://suamaytinhbmt.id.vn`):**
+  - **Linkinator:** `422 / 422` liên kết hợp lệ (**0 link gãy 404**).
+  - **Unlighthouse (51 routes):** Best Practices **100/100** (51/51 trang), Accessibility **100/100** (49/51 trang); `/kiem-tra-may-tinh` & `/gioi-thieu` đạt tổng **100/100**, `/dat-lich` **98/100**, Trang chủ `/` **90/100** (A11y `100`, SEO `100`).
+  - **5 SEO Endpoints (`200 OK`):** `/robots.txt` (đã chặn `/dat-lich?*`), `/sitemap.xml`, `/feed.xml`, `/llms.txt`, `/api/indexnow-key` (đã kích hoạt `NEXT_PUBLIC_SITE_URL` & `INDEXNOW_KEY` trên Vercel).
+- **Đồng bộ Sitemap & RSS Feed lên Search Console:**
+  - **Google Search Console:** `/sitemap.xml` trạng thái **Thành công** (**41 trang**), đã nộp mới **`/feed.xml`** (`30/11/2026`).
+  - **Bing Webmaster Tools:** Đã xác minh đồng bộ GSC (0 lỗi, 0 cảnh báo), `/sitemap.xml` **Success** (**36 URLs**), đã nộp mới **`/feed.xml`** (trạng thái `Processing`).
