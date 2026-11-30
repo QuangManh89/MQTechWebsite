@@ -36,6 +36,13 @@ const BANNER_SLIDES: BannerSlide[] = [
     alt: "MQTech - Cài đặt Windows & phần mềm bảo toàn dữ liệu 100%, diệt sạch mã độc, cập nhật đủ driver lấy liền sau 30 phút",
     href: `/dat-lich?dich_vu=${encodeURIComponent("Sửa máy tính tại nhà BMT")}`,
   },
+  {
+    id: "sua-ban-le",
+    src: "/banners/banle.webp",
+    shortLabel: "Sửa bản lề Laptop",
+    alt: "MQTech - Sửa bản lề Laptop chuyên sâu tại TP. Buôn Ma Thuột: đúc chân ốc kim loại chịu lực, xả nhẹ lực bản lề, giữ nguyên vỏ zin tiết kiệm 70% chi phí, lấy liền 30 - 60 phút, Hotline 0987 482 573",
+    href: `/dat-lich?dich_vu=${encodeURIComponent("Sửa chữa Laptop Windows")}&mo_ta=${encodeURIComponent("Sửa bản lề laptop bị gãy / bung chân ốc / hở viền màn hình")}`,
+  },
 ];
 
 export function HeroBannerSlider() {
