@@ -21,6 +21,7 @@ import { getCategoryLabel } from "@/lib/utils";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { ResponsiveImage } from "@/components/ui/ResponsiveImage";
 import { FaqAccordion, type FaqItem } from "@/components/home/FaqAccordion";
+import { buildServiceGraphJsonLd, serializeJsonLd } from "@/lib/json-ld";
 
 export const dynamic = "force-dynamic";
 export const dynamicParams = true;
@@ -430,6 +431,9 @@ export async function generateMetadata({
   ).replace(/\/$/, "");
   const canonicalUrl = `${baseUrl}/dich-vu/${service.slug}`;
 
+  const ogImageUrl =
+    service.imageUrl || `${baseUrl}/dich-vu/${service.slug}/opengraph-image`;
+
   return {
     title: service.title,
     description: service.shortDesc,
@@ -443,15 +447,13 @@ export async function generateMetadata({
       url: canonicalUrl,
       title: service.title,
       description: service.shortDesc,
-      images: service.imageUrl
-        ? [{ url: service.imageUrl, alt: service.title }]
-        : undefined,
+      images: [{ url: ogImageUrl, width: 1200, height: 630, alt: service.title }],
     },
     twitter: {
       card: "summary_large_image",
       title: service.title,
       description: service.shortDesc,
-      images: service.imageUrl ? [service.imageUrl] : undefined,
+      images: [ogImageUrl],
     },
   };
 }
@@ -500,47 +502,23 @@ export default async function ServiceDetailPage({
   const promoBanner = getServicePromoBanner(service.slug, service.category);
   const aeo = getServiceAeoContent(service, settings);
 
-  const serviceJsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Service",
-        name: service.title,
-        description: service.shortDesc,
-        url: canonicalUrl,
-        serviceType: service.title,
-        areaServed: {
-          "@type": "City",
-          name: "Buôn Ma Thuột, Đắk Lắk",
-        },
-        provider: {
-          "@type": "LocalBusiness",
-          name: settings.brandName,
-          telephone: settings.hotline,
-          address: settings.address,
-          url: baseUrl,
-        },
-      },
-      {
-        "@type": "FAQPage",
-        mainEntity: aeo.faqs.map((faq) => ({
-          "@type": "Question",
-          name: faq.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: faq.answer,
-          },
-        })),
-      },
-    ],
-  };
+  const serviceJsonLd = buildServiceGraphJsonLd({
+    title: service.title,
+    description: service.shortDesc,
+    canonicalUrl,
+    brandName: settings.brandName,
+    hotline: settings.hotline,
+    address: settings.address,
+    baseUrl,
+    faqs: aeo.faqs,
+  });
 
   return (
     <div className="bg-surface">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(serviceJsonLd).replace(/</g, "\\u003c"),
+          __html: serializeJsonLd(serviceJsonLd),
         }}
       />
 

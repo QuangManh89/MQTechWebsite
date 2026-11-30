@@ -5,6 +5,7 @@ import { posts } from "@/db/schema";
 import { desc, eq } from "drizzle-orm";
 import { getAdminSession, requireAdminSession } from "@/lib/auth";
 import { revalidateSiteContent } from "@/lib/site-data";
+import { notifyIndexNow } from "@/lib/indexnow";
 
 export const dynamic = "force-dynamic";
 
@@ -71,6 +72,9 @@ export async function POST(req: NextRequest) {
     .returning();
 
   revalidateSiteContent();
+  if (created?.isPublished && created.slug) {
+    void notifyIndexNow([`/bai-viet/${created.slug}`, "/bai-viet", "/feed.xml"]);
+  }
   return NextResponse.json({ post: created }, { status: 201 });
 }
 
@@ -110,6 +114,9 @@ export async function PUT(req: NextRequest) {
     .returning();
 
   revalidateSiteContent();
+  if (updated?.isPublished && updated.slug) {
+    void notifyIndexNow([`/bai-viet/${updated.slug}`, "/bai-viet", "/feed.xml"]);
+  }
   return NextResponse.json({ post: updated });
 }
 

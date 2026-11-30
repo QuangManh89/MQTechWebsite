@@ -5,6 +5,7 @@ import { services } from "@/db/schema";
 import { asc, eq } from "drizzle-orm";
 import { getAdminSession, requireAdminSession } from "@/lib/auth";
 import { revalidateSiteContent } from "@/lib/site-data";
+import { notifyIndexNow } from "@/lib/indexnow";
 
 export const dynamic = "force-dynamic";
 
@@ -47,6 +48,9 @@ export async function POST(req: NextRequest) {
     .returning();
 
   revalidateSiteContent();
+  if (created?.isPublished && created.slug) {
+    void notifyIndexNow([`/dich-vu/${created.slug}`, "/dich-vu"]);
+  }
   return NextResponse.json({ service: created }, { status: 201 });
 }
 
@@ -79,6 +83,9 @@ export async function PUT(req: NextRequest) {
     .returning();
 
   revalidateSiteContent();
+  if (updated?.isPublished && updated.slug) {
+    void notifyIndexNow([`/dich-vu/${updated.slug}`, "/dich-vu"]);
+  }
   return NextResponse.json({ service: updated });
 }
 

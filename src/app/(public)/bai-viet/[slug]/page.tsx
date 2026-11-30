@@ -15,6 +15,11 @@ import {
 } from "@/lib/site-data";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { ArticleBody } from "@/components/blog/ArticleBody";
+import {
+  buildArticleJsonLd,
+  buildFaqJsonLd,
+  serializeJsonLd,
+} from "@/lib/json-ld";
 
 export const dynamic = "force-dynamic";
 export const dynamicParams = true;
@@ -84,6 +89,8 @@ export async function generateMetadata({
   const metaTitle = post.seoTitle || post.title;
   const metaDescription = post.seoDescription || post.excerpt;
 
+  const ogImageUrl = post.coverImage || `${baseUrl}/bai-viet/${post.slug}/opengraph-image`;
+
   return {
     title: metaTitle,
     description: metaDescription,
@@ -99,15 +106,13 @@ export async function generateMetadata({
       description: metaDescription,
       publishedTime: new Date(post.publishedAt).toISOString(),
       modifiedTime: new Date(post.updatedAt).toISOString(),
-      images: post.coverImage
-        ? [{ url: post.coverImage, alt: post.title }]
-        : undefined,
+      images: [{ url: ogImageUrl, width: 1200, height: 630, alt: post.title }],
     },
     twitter: {
       card: "summary_large_image",
       title: metaTitle,
       description: metaDescription,
-      images: post.coverImage ? [post.coverImage] : undefined,
+      images: [ogImageUrl],
     },
   };
 }
@@ -166,62 +171,34 @@ export default async function PostDetailPage({
     3
   );
 
-  const articleJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": canonicalUrl,
-    },
-    url: canonicalUrl,
-    headline: post.title,
+  const articleJsonLd = buildArticleJsonLd({
+    canonicalUrl,
+    title: post.title,
     description: post.excerpt,
-    image: allImages.map((url) =>
-      url.startsWith("/") ? `${baseUrl}${url}` : url
-    ),
-    datePublished: new Date(post.publishedAt).toISOString(),
-    dateModified: new Date(post.updatedAt).toISOString(),
-    author: {
-      "@type": "Person",
-      name: post.authorName,
-    },
-    publisher: {
-      "@type": "Organization",
-      name: settings.brandName,
-      logo: {
-        "@type": "ImageObject",
-        url: `${baseUrl}/icon-512.png`,
-      },
-    },
-  };
+    images:
+      allImages.length > 0
+        ? allImages.map((url) => (url.startsWith("/") ? `${baseUrl}${url}` : url))
+        : [`${baseUrl}/bai-viet/${post.slug}/opengraph-image`],
+    publishedAt: post.publishedAt,
+    updatedAt: post.updatedAt,
+    authorName: post.authorName,
+    brandName: settings.brandName,
+    baseUrl,
+  });
 
   const faqItems = extractFaqItems(post.content);
-  const faqJsonLd =
-    faqItems.length > 0
-      ? {
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: faqItems.map((item) => ({
-            "@type": "Question",
-            name: item.question,
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: item.answer,
-            },
-          })),
-        }
-      : null;
+  const faqJsonLd = faqItems.length > 0 ? buildFaqJsonLd(faqItems) : null;
 
   return (
     <article className="bg-surface py-12 sm:py-16">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleJsonLd) }}
       />
       {faqJsonLd && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd) }}
         />
       )}
 

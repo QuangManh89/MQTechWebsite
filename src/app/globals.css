@@ -3,11 +3,8 @@
 @tailwind utilities;
 
 :root {
-  /* Typography Variables */
-  --font-heading: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-outfit: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-ibm-plex: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-jetbrains: "JetBrains Mono", Menlo, monospace;
+  /* Typography Variables (populated via next/font/google on <html>) */
+  --font-outfit: var(--font-heading, -apple-system, BlinkMacSystemFont, sans-serif);
 
   /* Tier 1 — Canonical Hex Primitives (synced with DESIGN.md) */
   --raw-cobalt: #2563eb;
