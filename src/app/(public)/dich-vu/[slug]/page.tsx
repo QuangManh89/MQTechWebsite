@@ -435,9 +435,6 @@ export async function generateMetadata({
     service.description?.trim().slice(0, 158) ||
     `Dịch vụ ${service.title} uy tín tại ${settings.brandName} Buôn Ma Thuột. Kiểm tra miễn phí, báo giá minh bạch, bảo hành ${service.warranty}.`;
 
-  const ogImageUrl =
-    service.imageUrl || `${baseUrl}/dich-vu/${service.slug}/opengraph-image`;
-
   return {
     title: service.title,
     description: metaDescription,
@@ -451,13 +448,15 @@ export async function generateMetadata({
       url: canonicalUrl,
       title: service.title,
       description: metaDescription,
-      images: [{ url: ogImageUrl, width: 1200, height: 630, alt: service.title }],
+      ...(service.imageUrl
+        ? { images: [{ url: service.imageUrl, alt: service.title }] }
+        : {}),
     },
     twitter: {
       card: "summary_large_image",
       title: service.title,
       description: metaDescription,
-      images: [ogImageUrl],
+      ...(service.imageUrl ? { images: [service.imageUrl] } : {}),
     },
   };
 }

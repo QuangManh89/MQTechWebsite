@@ -89,8 +89,6 @@ export async function generateMetadata({
   const metaTitle = post.seoTitle || post.title;
   const metaDescription = post.seoDescription || post.excerpt;
 
-  const ogImageUrl = post.coverImage || `${baseUrl}/bai-viet/${post.slug}/opengraph-image`;
-
   return {
     title: metaTitle,
     description: metaDescription,
@@ -106,13 +104,15 @@ export async function generateMetadata({
       description: metaDescription,
       publishedTime: new Date(post.publishedAt).toISOString(),
       modifiedTime: new Date(post.updatedAt).toISOString(),
-      images: [{ url: ogImageUrl, width: 1200, height: 630, alt: post.title }],
+      ...(post.coverImage
+        ? { images: [{ url: post.coverImage, alt: post.title }] }
+        : {}),
     },
     twitter: {
       card: "summary_large_image",
       title: metaTitle,
       description: metaDescription,
-      images: [ogImageUrl],
+      ...(post.coverImage ? { images: [post.coverImage] } : {}),
     },
   };
 }
@@ -178,7 +178,7 @@ export default async function PostDetailPage({
     images:
       allImages.length > 0
         ? allImages.map((url) => (url.startsWith("/") ? `${baseUrl}${url}` : url))
-        : [`${baseUrl}/bai-viet/${post.slug}/opengraph-image`],
+        : [`${baseUrl}/brand/og-banner.png`],
     publishedAt: post.publishedAt,
     updatedAt: post.updatedAt,
     authorName: post.authorName,

@@ -50,21 +50,12 @@ export const metadata: Metadata = {
     url: PAGE_URL,
     type: "website",
     locale: "vi_VN",
-    images: [
-      {
-        url: `${PAGE_URL}/opengraph-image`,
-        width: 1200,
-        height: 630,
-        alt: "Công cụ kiểm tra máy tính & laptop online miễn phí MQTech BMT",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Kiểm Tra Máy Tính Online — Test Bàn Phím, Màn Hình, Loa, Mic, Camera",
     description:
       "Test bàn phím, điểm chết màn hình, loa trái phải, micro, webcam và đo hiệu năng CPU/GPU ngay trên trình duyệt — miễn phí 100%.",
-    images: [`${PAGE_URL}/opengraph-image`],
   },
 };
 
