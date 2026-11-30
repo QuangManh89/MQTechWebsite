@@ -1,10 +1,12 @@
 import type {
   Article,
+  ComputerStore,
   FAQPage,
   Graph,
   LocalBusiness,
   Service,
   Thing,
+  WebApplication,
   WithContext,
 } from "schema-dts";
 
@@ -117,5 +119,61 @@ export function buildServiceGraphJsonLd(input: {
   return {
     "@context": "https://schema.org",
     "@graph": [serviceNode, faqNode],
+  };
+}
+
+export function buildWebAppGraphJsonLd(input: {
+  name: string;
+  description: string;
+  canonicalUrl: string;
+  featureList: string[];
+  brandName: string;
+  hotline: string;
+  address: string;
+  baseUrl: string;
+  faqs: Array<{ question: string; answer: string }>;
+}): Graph {
+  const provider: ComputerStore = {
+    "@type": "ComputerStore",
+    name: input.brandName,
+    telephone: input.hotline,
+    address: input.address,
+    url: input.baseUrl,
+  };
+
+  const webAppNode: WebApplication = {
+    "@type": "WebApplication",
+    name: input.name,
+    url: input.canonicalUrl,
+    inLanguage: "vi-VN",
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Windows, macOS, Linux, Android, iOS",
+    browserRequirements: "Requires JavaScript and an HTML5-compatible browser.",
+    description: input.description,
+    featureList: input.featureList,
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "VND",
+    },
+    provider,
+  };
+
+  const faqNode: FAQPage = {
+    "@type": "FAQPage",
+    inLanguage: "vi-VN",
+    mainEntity: input.faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  };
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [webAppNode, faqNode],
   };
 }
