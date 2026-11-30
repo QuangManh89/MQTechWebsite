@@ -85,7 +85,7 @@ export default async function BookingPage({
                     Ưu tiên tiếp nhận
                   </h2>
                   <p className="text-xs text-ink-muted mt-1">
-                    Hỗ trợ tận nhà BMT trong 30 phút hoặc xử lý ngay khi đến
+                    Hỗ trợ tận nhà BMT trong 15 - 20 phút hoặc xử lý ngay khi đến
                     tiệm.
                   </p>
                 </div>

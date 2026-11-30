@@ -168,7 +168,7 @@ export default async function PricingPage() {
               </h2>
               <p className="mt-2 text-sm text-ink-inverse-muted">
                 Đặt lịch trước qua website để được ưu tiên tiếp nhận tại tiệm
-                hoặc sửa tận nhà Buôn Ma Thuột trong 20–30 phút.
+                hoặc sửa tận nhà Buôn Ma Thuột trong 15 - 20 phút.
               </p>
             </div>
             <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">

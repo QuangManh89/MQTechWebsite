@@ -247,12 +247,12 @@ function getServiceAeoContent(
 
   if (s === "sua-may-tinh-tai-nha-bmt") {
     return {
-      directAnswer: `${settings.brandName} cung cấp dịch vụ sửa máy tính, laptop và PC tại nhà trên toàn TP. Buôn Ma Thuột (${hours}). Kỹ thuật viên có mặt tận nơi sau 20 - 30 phút tại Tân Lập, Tân Lợi, Tân An, Tự An, Ea Tam, Thắng Lợi và khu vực lân cận; kiểm tra miễn phí, báo giá trước (${priceText}), bảo hành ${service.warranty}. Hotline/Zalo: ${settings.hotline}.`,
+      directAnswer: `${settings.brandName} cung cấp dịch vụ sửa máy tính, laptop và PC tại nhà trên toàn TP. Buôn Ma Thuột (${hours}). Kỹ thuật viên có mặt tận nơi sau 15 - 20 phút tại Tân Lập, Tân Lợi, Tân An, Tự An, Ea Tam, Thắng Lợi và khu vực lân cận; kiểm tra miễn phí, báo giá trước (${priceText}), bảo hành ${service.warranty}. Hotline/Zalo: ${settings.hotline}.`,
       faqs: [
         {
           id: "tn-1",
           question: "MQTech có hỗ trợ sửa máy tính tại nhà ở những phường nào tại Buôn Ma Thuột?",
-          answer: `Kỹ thuật viên MQTech xuất phát từ ${settings.address}, phục vụ tận nhà khắp TP. Buôn Ma Thuột gồm Tân Lập, Tân Lợi, Tân An, Tân Thành, Tự An, Thắng Lợi, Ea Tam, Khánh Xuân, Thành Nhất và các khu vực lân cận. Thời gian di chuyển trung bình 20 - 30 phút sau khi xác nhận lịch.`,
+          answer: `Kỹ thuật viên MQTech xuất phát từ ${settings.address}, phục vụ tận nhà khắp TP. Buôn Ma Thuột gồm Tân Lập, Tân Lợi, Tân An, Tân Thành, Tự An, Thắng Lợi, Ea Tam, Khánh Xuân, Thành Nhất và các khu vực lân cận. Thời gian di chuyển trung bình 15 - 20 phút sau khi xác nhận lịch.`,
         },
         {
           id: "tn-2",

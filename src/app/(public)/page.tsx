@@ -386,7 +386,7 @@ export default async function HomePage() {
                 <div className="mt-4 grid grid-cols-2 gap-3 text-xs">
                   <div>
                     <p className="font-mono text-base font-bold text-ink-inverse tabular-nums">
-                      30 phút
+                      15 - 20 phút
                     </p>
                     <p className="text-ink-inverse-muted mt-0.5">
                       Có mặt tận nhà BMT
