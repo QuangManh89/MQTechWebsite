@@ -8,14 +8,16 @@ Tài liệu này tổng hợp toàn bộ kiến trúc kỹ thuật, hạ tầng 
 
 | Thành phần | Chi tiết cấu hình |
 | :--- | :--- |
-| **Tên thương hiệu** | **MQTech - Computer Service** (`DỊCH VỤ SỬA MÁY TÍNH TẠI NHÀ BMT`) |
+| **Tên thương hiệu** | **MQTech - Sửa Máy Tính Tại Nhà BMT** (`DỊCH VỤ SỬA MÁY TÍNH TẠI NHÀ BMT`) |
 | **Tên miền chính thức** | `https://suamaytinhbmt.id.vn` (`HTTP 200 OK`; `www` chuyển hướng `308` về root domain, SSL tự động qua Vercel) |
 | **Địa chỉ cửa hàng** | 13/2 hẻm 4, Đường Võ Thị Sáu, P. Tân Lập, TP. Buôn Ma Thuột, Đắk Lắk |
-| **Khu vực phục vụ trọng tâm** | Phường Tân Lập, Phường Tân An, Tân Lợi, Tự An, Ea Tam, Thắng Lợi và toàn TP. Buôn Ma Thuột |
+| **Khu vực phục vụ trọng tâm** | Phường Tân Lập, Phường Tân An, Phường Buôn Ma Thuột và toàn TP. Buôn Ma Thuột (có mặt tận nơi `15 - 20 phút`) |
+| **Giờ làm việc chính thức** | `08:00 - 19:00` (Thứ 2 – Thứ 7) |
+| **Kênh chính thức** | YouTube: `https://www.youtube.com/@mqtechbmt` · Facebook Fanpage · Zalo/Hotline: `0987 482 573` |
 | **Máy chủ ứng dụng (Hosting)** | **Vercel Singapore (`sin1`)** — auto-deploy từ GitHub `QuangManh89/MQTechWebsite` (`master`), cấu hình tại `vercel.json` *(Fly.io đã ngừng sử dụng & scale về `0`)* |
 | **Cơ sở dữ liệu (Database)** | **Neon Cloud Serverless PostgreSQL** (Region: Singapore `ap-southeast-1`) — tách biệt 100% khỏi source code web |
 | **Lưu trữ hình ảnh (Storage)** | **Cloudflare R2** — Bucket: `mqtech-uploads` (lưu ảnh bài viết, dịch vụ, thiết bị) |
-| **Đo lường, SEO & AI-SEO** | Đã submit **Google Search Console** (36 URLs), **Bing Webmaster Tools** (ChatGPT/Copilot), **Brave Search** (Claude); có `/llms.txt` động, Schema `LocalBusiness`/`Service`/`OfferCatalog`/`FAQPage` và **GA4 (`G-QMFWXSV7YL`)** theo dõi chuyển đổi (`click_hotline`, `click_zalo`, `click_messenger`, `booking_submitted`) |
+| **Đo lường, SEO & AI-SEO** | **Google Search Console** (36 URLs), **Bing Webmaster Tools**, **Brave Search**, **IndexNow** (`/api/indexnow-key`), **RSS Feed** (`/feed.xml`), `/llms.txt` động, **Dynamic OG Images**, Schema `schema-dts` (`LocalBusiness`/`Service`/`OfferCatalog`/`FAQPage`/`Article`), và **GA4 (`G-QMFWXSV7YL`)** conversion events |
 | **Thông báo đơn hàng** | **Telegram Bot** & **Email SMTP** (cấu hình trực tiếp trong Admin) |
 
 ---
@@ -288,3 +290,30 @@ npm run dev
 1. **Cập nhật ô "Giờ làm việc" tại `/admin/cai-dat`:** Đổi từ `08:00 - 19:00 (Thứ 2 - 7)` sang lịch làm việc thực tế cả Chủ Nhật (ví dụ `07:30 - 20:00 (Thứ 2 - Chủ Nhật)`) để tự động đồng bộ `/llms.txt`, Direct Answer Block và Footer.
 2. **Tối ưu Google Business Profile (Google Maps) & đồng bộ Bing Places:** Cập nhật giờ mở cửa Chủ Nhật, gắn link `https://suamaytinhbmt.id.vn` và tích lũy đều đánh giá 5 sao thật từ khách hàng sau mỗi đơn sửa để cạnh tranh Top 1–3 trên ChatGPT Search & Google Maps cho từ khóa chung *"sửa máy tính tại nhà BMT uy tín"*.
 3. **Kiểm tra lại chỉ mục sau 3–7 ngày:** Gõ `site:suamaytinhbmt.id.vn` trên Bing và chấm điểm lại bộ 12 Prompt trong `docs/AI_SEO_PLAYBOOK_AND_PROMPTS.md`.
+
+
+---
+
+## 9. Nhật ký Nâng cấp SEO Toàn Diện, Admin Rank Math, Thương Hiệu & Đồng Bộ Thời Gian Có Mặt (26–30/11/2026)
+
+### 9.1. Tự động sinh `FAQPage` JSON-LD cho Bài viết & Tổng hợp Skill (`1d85dde`, `e7ee5c5` — 26/11/2026)
+- **Blog `FAQPage` tự động (`1d85dde`):** Tự động trích xuất các cặp câu hỏi/trả lời từ phần FAQ trong nội dung bài viết `/bai-viet/[slug]` để xuất Schema `FAQPage` JSON-LD hợp lệ.
+- **Danh mục Skill đã áp dụng (`docs/APPLIED_SKILLS_INVENTORY.md`, `e7ee5c5`):** Liệt kê đầy đủ 13 skill đã áp dụng trực tiếp (4 Design/UI-UX + 9 Marketing/SEO/CRO/AI-SEO) và 53 skill `coreyhaines31/marketingskills` đã cài trong dự án.
+
+### 9.2. Trình chấm điểm SEO chuẩn Rank Math trong Admin & Thống nhất Nhận diện Thương hiệu (`eb41126` → `8301ea2` — 27/11/2026)
+- **Admin Blog SEO Scorer (`eb41126`):** Bổ sung cột `focusKeyword` trong DB, công cụ chấm điểm SEO thang `0–100` kiểu Rank Math, xem trước **Google SERP Preview** trực tiếp trong `/admin/bai-viet` và nâng cấp thanh công cụ soạn thảo.
+- **Thống nhất Thương hiệu & Tín hiệu Entity (`ca01a29`, `df53cba`, `291739b`, `8301ea2`):**
+  - Thống nhất tên thương hiệu chuẩn **`MQTech - Sửa Máy Tính Tại Nhà BMT`** trên metadata, `/llms.txt`, `LocalBusiness` JSON-LD và giá trị mặc định.
+  - Đồng bộ liên kết mạng xã hội chính thức (`sameAs`): **Facebook Fanpage** & **YouTube** (`https://www.youtube.com/@mqtechbmt`).
+  - Chuẩn hóa `areaServed` theo 3 phường trọng điểm sau sáp nhập (`Phường Tân Lập`, `Phường Tân An`, `Phường Buôn Ma Thuột`) và chốt giờ làm việc chính thức **`08:00 - 19:00` (Thứ 2 – Thứ 7)** trong `openingHoursSpecification`.
+
+### 9.3. Nâng cấp Technical SEO, Hiệu năng, Accessibility & Đồng bộ "15 - 20 phút có mặt" (`a098f57`, `f083baf`, `cf22b2e` — 30/11/2026)
+- **Hệ sinh thái SEO kỹ thuật hiện đại (`a098f57`):**
+  - Chuyển sang `next/font` tối ưu tải font không gây CLS.
+  - Chuẩn hóa toàn bộ JSON-LD bằng kiểu dữ liệu `schema-dts`.
+  - Tạo **Dynamic OpenGraph Images (`opengraph-image.tsx`)** tự động cho `/bai-viet/[slug]`, `/dich-vu/[slug]` và `/kiem-tra-may-tinh`.
+  - Bổ sung **RSS Feed** (`/feed.xml`) và **IndexNow** (`/api/indexnow-key`) giúp Bing/Yandex/AI Search nhận bài mới gần như tức thì.
+- **Tối ưu SEO, A11y & Performance (`f083baf`):** Thêm fallback `meta description`, chặn tham số query rác trong `robots.ts`, tối ưu preload ảnh LCP, cải thiện thuộc tính ARIA và độ tương phản.
+- **Đồng bộ 100% thời gian có mặt tận nơi thành `15 - 20 phút` (`cf22b2e` + cập nhật Neon DB):**
+  - Cập nhật đồng bộ trên 7 file mã nguồn: ô thống kê Trang chủ (`/`), ô thống kê Giới thiệu (`/gioi-thieu`), Direct Answer Block & FAQ trang Chi tiết dịch vụ (`/dich-vu/[slug]`), trang Đặt lịch (`/dat-lich` & `BookingWizard.tsx`), thanh CTA Bảng giá (`/bang-gia`) và `src/db/seed-data.ts`.
+  - Cập nhật trực tiếp mô tả ngắn thẻ dịch vụ ***"Sửa Máy Tính Tại Nhà BMT"*** trong `/admin/dich-vu` (Neon DB) sang **`15 - 20 phút`**, đảm bảo nhất quán toàn bộ từ Trang chủ, `/dich-vu`, `/dat-lich` đến `/llms.txt`.
