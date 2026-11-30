@@ -430,13 +430,17 @@ export async function generateMetadata({
     "https://suamaytinhbmt.id.vn"
   ).replace(/\/$/, "");
   const canonicalUrl = `${baseUrl}/dich-vu/${service.slug}`;
+  const metaDescription =
+    service.shortDesc?.trim() ||
+    service.description?.trim().slice(0, 158) ||
+    `Dịch vụ ${service.title} uy tín tại ${settings.brandName} Buôn Ma Thuột. Kiểm tra miễn phí, báo giá minh bạch, bảo hành ${service.warranty}.`;
 
   const ogImageUrl =
     service.imageUrl || `${baseUrl}/dich-vu/${service.slug}/opengraph-image`;
 
   return {
     title: service.title,
-    description: service.shortDesc,
+    description: metaDescription,
     alternates: {
       canonical: canonicalUrl,
     },
@@ -446,13 +450,13 @@ export async function generateMetadata({
       siteName: settings.brandName,
       url: canonicalUrl,
       title: service.title,
-      description: service.shortDesc,
+      description: metaDescription,
       images: [{ url: ogImageUrl, width: 1200, height: 630, alt: service.title }],
     },
     twitter: {
       card: "summary_large_image",
       title: service.title,
-      description: service.shortDesc,
+      description: metaDescription,
       images: [ogImageUrl],
     },
   };
@@ -504,7 +508,10 @@ export default async function ServiceDetailPage({
 
   const serviceJsonLd = buildServiceGraphJsonLd({
     title: service.title,
-    description: service.shortDesc,
+    description:
+      service.shortDesc?.trim() ||
+      service.description?.trim().slice(0, 158) ||
+      service.title,
     canonicalUrl,
     brandName: settings.brandName,
     hotline: settings.hotline,

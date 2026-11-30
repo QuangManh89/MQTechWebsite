@@ -253,7 +253,7 @@ export function ArticleBody({
         parts.push(
           <code
             key={match.index}
-            className="rounded bg-surface-muted px-1.5 py-0.5 font-mono text-xs text-brand font-medium border border-line-subtle"
+            className="rounded bg-surface-muted px-1.5 py-0.5 font-mono text-xs text-brand-hover font-medium border border-line-subtle"
           >
             {token.slice(1, -1)}
           </code>

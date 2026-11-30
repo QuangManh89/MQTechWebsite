@@ -1,4 +1,5 @@
 import React from "react";
+import { preload } from "react-dom";
 
 interface ResponsiveImageProps {
   src: string;
@@ -86,11 +87,20 @@ export function ResponsiveImage({
       .join(", ");
     resolvedSrc = buildCloudflareCgiVariant(src, fallbackW);
   } else if (isNextOptimizableAsset(src)) {
-    const q = width >= 1600 ? 85 : 80;
+    const q = width >= 1600 ? 78 : 75;
     srcSet = NEXT_IMAGE_WIDTHS.map(
       (w) => `/_next/image?url=${encodeURIComponent(src)}&w=${w}&q=${q} ${w}w`
     ).join(", ");
     resolvedSrc = `/_next/image?url=${encodeURIComponent(src)}&w=${fallbackW}&q=${q}`;
+  }
+
+  if (priority && resolvedSrc) {
+    preload(resolvedSrc, {
+      as: "image",
+      imageSrcSet: srcSet,
+      imageSizes: srcSet ? sizes : undefined,
+      fetchPriority: "high",
+    });
   }
 
   return (

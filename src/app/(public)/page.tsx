@@ -726,6 +726,7 @@ export default async function HomePage() {
               >
                 <div>
                   <div
+                    role="img"
                     className="mb-4 flex items-center gap-1"
                     aria-label="Đánh giá 5 trên 5 sao"
                   >

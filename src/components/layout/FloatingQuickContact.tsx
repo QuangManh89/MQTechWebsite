@@ -64,7 +64,7 @@ export function FloatingQuickContact({
       <a
         href={`tel:${hotlineRaw}`}
         title={`Gọi ngay ${hotline}`}
-        aria-label={`Gọi hotline ${hotline}`}
+        aria-label={`Gọi ngay ${hotline}`}
         className="relative flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1 rounded-xl bg-brand px-2 py-2 text-xs font-semibold text-ink-inverse shadow-sm transition-all hover:bg-brand-hover min-[380px]:gap-1.5 min-[380px]:px-3 sm:h-14 sm:w-14 sm:flex-initial sm:rounded-full sm:p-0 sm:shadow-brand-glow sm:hover:scale-105 sm:hover:ring-4 sm:hover:ring-brand/25"
       >
         <Phone
