@@ -19,11 +19,40 @@ import {
 } from "lucide-react";
 import type { SeoAnalysisResult, SeoCheckItem } from "@/lib/seo-scorer";
 
+interface ScoredKeyword {
+  keyword: string;
+  tier: "high" | "medium" | "longtail";
+  score: number;
+}
+
 interface KeywordSuggestionData {
   query: string;
-  direct: string[];
-  local: string[];
-  questions: string[];
+  totalCount: number;
+  direct: ScoredKeyword[];
+  local: ScoredKeyword[];
+  questions: ScoredKeyword[];
+}
+
+function getTierBadge(tier: ScoredKeyword["tier"]) {
+  if (tier === "high") {
+    return {
+      label: "Hot",
+      className: "bg-rose-50 text-rose-700 border-rose-200",
+      title: "Ưu tiên cao trên Google Suggest (gợi ý top đầu)",
+    };
+  }
+  if (tier === "medium") {
+    return {
+      label: "TB",
+      className: "bg-amber-50 text-amber-700 border-amber-200",
+      title: "Mức phổ biến trung bình trên Google Suggest",
+    };
+  }
+  return {
+    label: "Ngách",
+    className: "bg-surface-subtle text-ink-muted border-line",
+    title: "Từ khóa đuôi dài / ít cạnh tranh",
+  };
 }
 
 const BMT_QUICK_SEEDS = [
@@ -375,22 +404,40 @@ export function RankMathSeoPanel({
 
             {kwData && !kwLoading && (
               <div className="space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] text-ink-muted">
+                  <span>
+                    Tìm thấy <strong className="text-navy">{kwData.totalCount}</strong> cụm không trùng cho &ldquo;{kwData.query}&rdquo;
+                  </span>
+                  <span title="Google Suggest miễn phí không có volume tuyệt đối; nhãn Hot/TB/Ngách được xếp theo thứ hạng & tần suất xuất hiện trên Google Autocomplete">
+                    Độ phổ biến: <strong className="text-rose-700">Hot</strong> · <strong className="text-amber-700">TB</strong> · <strong>Ngách</strong>
+                  </span>
+                </div>
+
                 {kwData.direct.length > 0 && (
                   <div className="space-y-1">
                     <p className="text-[10px] font-bold text-navy">
-                      Từ khóa liên quan (&ldquo;{kwData.query}&rdquo;) — bấm để chọn:
+                      Từ khóa liên quan ({kwData.direct.length}) — bấm để chọn:
                     </p>
                     <div className="flex flex-wrap gap-1.5">
-                      {kwData.direct.map((kw) => (
-                        <button
-                          key={kw}
-                          type="button"
-                          onClick={() => onChangeFocusKeyword(kw)}
-                          className="rounded-lg border border-line bg-surface px-2 py-1 text-left text-[11px] text-navy hover:border-brand hover:bg-brand-light hover:text-brand transition-colors"
-                        >
-                          {kw}
-                        </button>
-                      ))}
+                      {kwData.direct.map((item) => {
+                        const badge = getTierBadge(item.tier);
+                        return (
+                          <button
+                            key={item.keyword}
+                            type="button"
+                            onClick={() => onChangeFocusKeyword(item.keyword)}
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-2 py-1 text-left text-[11px] text-navy hover:border-brand hover:bg-brand-light hover:text-brand transition-colors"
+                          >
+                            <span>{item.keyword}</span>
+                            <span
+                              title={badge.title}
+                              className={`rounded px-1 py-0.5 text-[9px] font-bold border leading-none ${badge.className}`}
+                            >
+                              {badge.label}
+                            </span>
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
                 )}
@@ -399,19 +446,28 @@ export function RankMathSeoPanel({
                   <div className="space-y-1">
                     <p className="inline-flex items-center gap-1 text-[10px] font-bold text-brand">
                       <MapPin className="h-3 w-3" aria-hidden="true" />
-                      <span>Từ khóa Local BMT / Buôn Ma Thuột:</span>
+                      <span>Từ khóa Local BMT / Buôn Ma Thuột ({kwData.local.length}):</span>
                     </p>
                     <div className="flex flex-wrap gap-1.5">
-                      {kwData.local.map((kw) => (
-                        <button
-                          key={kw}
-                          type="button"
-                          onClick={() => onChangeFocusKeyword(kw)}
-                          className="rounded-lg border border-brand/25 bg-brand-light/70 px-2 py-1 text-left text-[11px] font-medium text-brand hover:bg-brand hover:text-ink-inverse transition-colors"
-                        >
-                          {kw}
-                        </button>
-                      ))}
+                      {kwData.local.map((item) => {
+                        const badge = getTierBadge(item.tier);
+                        return (
+                          <button
+                            key={item.keyword}
+                            type="button"
+                            onClick={() => onChangeFocusKeyword(item.keyword)}
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-brand/25 bg-brand-light/70 px-2 py-1 text-left text-[11px] font-medium text-brand hover:bg-brand hover:text-ink-inverse transition-colors"
+                          >
+                            <span>{item.keyword}</span>
+                            <span
+                              title={badge.title}
+                              className={`rounded px-1 py-0.5 text-[9px] font-bold border leading-none ${badge.className}`}
+                            >
+                              {badge.label}
+                            </span>
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
                 )}
@@ -420,35 +476,44 @@ export function RankMathSeoPanel({
                   <div className="space-y-1">
                     <p className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700">
                       <HelpCircle className="h-3 w-3" aria-hidden="true" />
-                      <span>Câu hỏi dài / Gợi ý FAQ (chuẩn Core Update):</span>
+                      <span>Câu hỏi dài / Gợi ý FAQ ({kwData.questions.length}):</span>
                     </p>
                     <div className="space-y-1">
-                      {kwData.questions.map((q) => (
-                        <div
-                          key={q}
-                          className="flex items-center justify-between gap-1.5 rounded-lg border border-line bg-surface px-2 py-1"
-                        >
-                          <button
-                            type="button"
-                            onClick={() => onChangeFocusKeyword(q)}
-                            className="min-w-0 flex-1 text-left text-[11px] text-navy hover:text-brand truncate"
-                            title="Bấm để đặt làm Từ khóa chính"
+                      {kwData.questions.map((item) => {
+                        const badge = getTierBadge(item.tier);
+                        return (
+                          <div
+                            key={item.keyword}
+                            className="flex items-center justify-between gap-1.5 rounded-lg border border-line bg-surface px-2 py-1"
                           >
-                            {q}
-                          </button>
-                          {onInsertFaqQuestion && (
                             <button
                               type="button"
-                              onClick={() => onInsertFaqQuestion(q)}
-                              className="inline-flex shrink-0 items-center gap-0.5 rounded-md bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700 border border-emerald-200 hover:bg-emerald-600 hover:text-white transition-colors"
-                              title="Chèn câu hỏi này vào mục FAQ cuối bài"
+                              onClick={() => onChangeFocusKeyword(item.keyword)}
+                              className="min-w-0 flex-1 text-left text-[11px] text-navy hover:text-brand truncate"
+                              title="Bấm để đặt làm Từ khóa chính"
                             >
-                              <Plus className="h-2.5 w-2.5" aria-hidden="true" />
-                              <span>FAQ</span>
+                              {item.keyword}
                             </button>
-                          )}
-                        </div>
-                      ))}
+                            <span
+                              title={badge.title}
+                              className={`shrink-0 rounded px-1 py-0.5 text-[9px] font-bold border leading-none ${badge.className}`}
+                            >
+                              {badge.label}
+                            </span>
+                            {onInsertFaqQuestion && (
+                              <button
+                                type="button"
+                                onClick={() => onInsertFaqQuestion(item.keyword)}
+                                className="inline-flex shrink-0 items-center gap-0.5 rounded-md bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700 border border-emerald-200 hover:bg-emerald-600 hover:text-white transition-colors"
+                                title="Chèn câu hỏi này vào mục FAQ cuối bài"
+                              >
+                                <Plus className="h-2.5 w-2.5" aria-hidden="true" />
+                                <span>FAQ</span>
+                              </button>
+                            )}
+                          </div>
+                        );
+                      })}
                     </div>
                   </div>
                 )}

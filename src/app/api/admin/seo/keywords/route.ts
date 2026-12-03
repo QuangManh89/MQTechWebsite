@@ -3,12 +3,18 @@ import { getAdminSession } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
+export interface ScoredKeyword {
+  keyword: string;
+  tier: "high" | "medium" | "longtail";
+  score: number;
+}
+
 async function fetchGoogleSuggest(query: string): Promise<string[]> {
   const trimmed = query.trim();
   if (!trimmed) return [];
 
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 4000);
+  const timeout = setTimeout(() => controller.abort(), 3500);
 
   try {
     const url = `https://suggestqueries.google.com/complete/search?client=firefox&hl=vi&gl=vn&q=${encodeURIComponent(
@@ -36,23 +42,65 @@ async function fetchGoogleSuggest(query: string): Promise<string[]> {
   }
 }
 
-function dedupe(items: string[], excludeLower?: string): string[] {
-  const seen = new Set<string>();
-  if (excludeLower) seen.add(excludeLower);
-  const out: string[] = [];
-  for (const item of items) {
-    const key = item.toLowerCase().trim();
-    if (!key || seen.has(key)) continue;
-    seen.add(key);
-    out.push(item.trim());
-  }
-  return out;
-}
-
 const QUESTION_PATTERN =
-  /(là gì|phải làm sao|có sửa được không|giá bao nhiêu|bao nhiêu tiền|tại sao|vì sao|cách |khắc phục|xử lý|nên |ở đâu|uy tín)/i;
+  /(là gì|là bị gì|phải làm sao|làm sao|có sửa được không|có nên|giá bao nhiêu|bao nhiêu tiền|tại sao|vì sao|cách |khắc phục|xử lý|fix |hướng dẫn|ở đâu)/i;
 
-const LOCAL_PATTERN = /(bmt|buôn ma thuột|buon ma thuot|đắk lắk|dak lak|tân lập|tân an|tân lợi)/i;
+const LOCAL_PATTERN =
+  /(bmt|buôn ma thuột|buon ma thuot|đắk lắk|dak lak|tân lập|tân an|tân lợi|ea tam|tây nguyên)/i;
+
+function buildExpansionQueries(query: string): {
+  primary: string[];
+  local: string[];
+  modifiers: string[];
+  alphabet: string[];
+} {
+  const lower = query.toLowerCase();
+  const hasLocal = LOCAL_PATTERN.test(lower);
+
+  // Strip Vietnamese filler words like "bị" to broaden narrow queries (e.g., "excel bị not responding" -> "excel not responding")
+  const simplified = query
+    .replace(/\b(bị|hay bị|thường bị|lỗi bị)\b/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  const primary = [query];
+  if (simplified && simplified.toLowerCase() !== lower && simplified.length >= 3) {
+    primary.push(simplified);
+  }
+
+  const local: string[] = [];
+  if (hasLocal) {
+    if (/buôn ma thuột|buon ma thuot/i.test(query)) {
+      local.push(query.replace(/buôn ma thuột|buon ma thuot/gi, "bmt"));
+      local.push(query.replace(/buôn ma thuột|buon ma thuot/gi, "đắk lắk"));
+    } else if (/bmt/i.test(query)) {
+      local.push(query.replace(/bmt/gi, "buôn ma thuột"));
+      local.push(query.replace(/bmt/gi, "đắk lắk"));
+    } else {
+      local.push(`${query} bmt`);
+    }
+    local.push(`${query} tại nhà`, `${query} uy tín`);
+  } else {
+    local.push(`${query} bmt`, `${query} buôn ma thuột`);
+  }
+
+  const baseForMod = simplified.length >= 3 ? simplified : query;
+  const modifiers = [
+    `cách sửa ${query}`,
+    `lỗi ${baseForMod}`,
+    `khắc phục ${baseForMod}`,
+    `tại sao ${query}`,
+    `${query} giá bao nhiêu`,
+    `${query} phải làm sao`,
+    `${query} win 11`,
+  ];
+
+  // High-frequency Vietnamese starting letters for Alphabet Soup expansion
+  const letters = ["c", "k", "t", "l", "m", "g", "b", "w"];
+  const alphabet = letters.map((ch) => `${query} ${ch}`);
+
+  return { primary, local, modifiers, alphabet };
+}
 
 export async function GET(req: NextRequest) {
   const session = await getAdminSession();
@@ -70,34 +118,96 @@ export async function GET(req: NextRequest) {
     );
   }
 
-  const hasLocal = LOCAL_PATTERN.test(query);
   const lowerQuery = query.toLowerCase();
+  const plan = buildExpansionQueries(query);
 
-  const [directList, localList, questionList, priceList] = await Promise.all([
-    fetchGoogleSuggest(query),
-    hasLocal
-      ? fetchGoogleSuggest(query.replace(/bmt/i, "buôn ma thuột"))
-      : fetchGoogleSuggest(`${query} bmt`),
-    fetchGoogleSuggest(`${query} phải làm sao`),
-    fetchGoogleSuggest(`${query} giá bao nhiêu`),
-  ]);
+  // Deduplicate outgoing seed queries
+  const seedJobs: Array<{ q: string; weight: number }> = [];
+  const seenSeeds = new Set<string>();
+  const addJob = (q: string, weight: number) => {
+    const k = q.toLowerCase().trim();
+    if (!k || seenSeeds.has(k)) return;
+    seenSeeds.add(k);
+    seedJobs.push({ q: q.trim(), weight });
+  };
 
-  const direct = dedupe(directList, lowerQuery).slice(0, 10);
-  const local = dedupe(
-    [...localList, ...directList.filter((item) => LOCAL_PATTERN.test(item))],
-    lowerQuery
-  ).slice(0, 8);
-  const questions = dedupe(
-    [
-      ...questionList,
-      ...priceList,
-      ...directList.filter((item) => QUESTION_PATTERN.test(item)),
-    ],
-    lowerQuery
-  ).slice(0, 8);
+  for (const q of plan.primary) addJob(q, 3);
+  for (const q of plan.local) addJob(q, 2);
+  for (const q of plan.modifiers) addJob(q, 2);
+  for (const q of plan.alphabet) addJob(q, 1);
+
+  const rawResults = await Promise.all(
+    seedJobs.map(async (job) => ({
+      weight: job.weight,
+      items: await fetchGoogleSuggest(job.q),
+    }))
+  );
+
+  // Aggregate & score every unique suggestion across all calls
+  const scoreMap = new Map<
+    string,
+    { keyword: string; score: number; hits: number; bestRank: number }
+  >();
+
+  for (const batch of rawResults) {
+    batch.items.forEach((item, idx) => {
+      const clean = item.replace(/\s+/g, " ").trim();
+      const key = clean.toLowerCase();
+      if (!key || key === lowerQuery || clean.length < 4) return;
+
+      // Higher Google Suggest rank (idx 0..9) + higher seed weight = higher relative popularity
+      const rankScore = Math.max(1, 10 - idx) * batch.weight;
+      const existing = scoreMap.get(key);
+      if (existing) {
+        existing.score += rankScore;
+        existing.hits += 1;
+        existing.bestRank = Math.min(existing.bestRank, idx);
+      } else {
+        scoreMap.set(key, {
+          keyword: clean,
+          score: rankScore,
+          hits: 1,
+          bestRank: idx,
+        });
+      }
+    });
+  }
+
+  const allScored: ScoredKeyword[] = Array.from(scoreMap.values())
+    .sort((a, b) => b.score - a.score || a.bestRank - b.bestRank)
+    .map((entry) => {
+      let tier: ScoredKeyword["tier"] = "longtail";
+      if (entry.score >= 22 || (entry.hits >= 2 && entry.bestRank <= 2)) {
+        tier = "high";
+      } else if (entry.score >= 12 || entry.bestRank <= 4) {
+        tier = "medium";
+      }
+      return {
+        keyword: entry.keyword,
+        tier,
+        score: entry.score,
+      };
+    });
+
+  // Strict cross-bucket deduplication: each keyword appears in ONLY ONE bucket
+  const questions: ScoredKeyword[] = [];
+  const local: ScoredKeyword[] = [];
+  const direct: ScoredKeyword[] = [];
+
+  for (const item of allScored) {
+    const kw = item.keyword;
+    if (QUESTION_PATTERN.test(kw) && questions.length < 14) {
+      questions.push(item);
+    } else if (LOCAL_PATTERN.test(kw) && local.length < 14) {
+      local.push(item);
+    } else if (direct.length < 20) {
+      direct.push(item);
+    }
+  }
 
   return NextResponse.json({
     query,
+    totalCount: direct.length + local.length + questions.length,
     direct,
     local,
     questions,
