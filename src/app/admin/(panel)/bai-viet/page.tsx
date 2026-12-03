@@ -925,6 +925,7 @@ export default function AdminPostsPage() {
                 <RankMathSeoPanel
                   analysis={editingSeoAnalysis}
                   focusKeyword={editing.focusKeyword || ""}
+                  postTitle={editing.title || ""}
                   slug={editing.slug || ""}
                   seoTitle={editing.seoTitle || ""}
                   seoDescription={editing.seoDescription || ""}
@@ -937,6 +938,21 @@ export default function AdminPostsPage() {
                   onChangeSeoDescription={(val) =>
                     setEditing({ ...editing, seoDescription: val })
                   }
+                  onInsertFaqQuestion={(rawQuestion) => {
+                    const formattedQ =
+                      rawQuestion.charAt(0).toUpperCase() +
+                      rawQuestion.slice(1).replace(/\?+$/, "") +
+                      "?";
+                    const current = (editing.content || "").trimEnd();
+                    const hasFaqHeading = /^##\s+Câu\s+Hỏi\s+Thường\s+Gặp\s*$/im.test(
+                      current
+                    );
+                    const snippet = hasFaqHeading
+                      ? `\n\n### ${formattedQ}\n\nTrả lời ngắn gọn, đúng trọng tâm tại đây...`
+                      : `\n\n## Câu Hỏi Thường Gặp\n\n### ${formattedQ}\n\nTrả lời ngắn gọn, đúng trọng tâm tại đây...`;
+                    setEditing({ ...editing, content: `${current}${snippet}` });
+                    toast.success("Đã chèn câu hỏi vào mục FAQ cuối bài!");
+                  }}
                 />
               </div>
             </div>

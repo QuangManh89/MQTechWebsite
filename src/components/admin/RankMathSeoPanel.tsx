@@ -7,22 +7,45 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronUp,
+  HelpCircle,
+  Loader2,
+  MapPin,
   Monitor,
+  Plus,
   Search,
   Smartphone,
   Sparkles,
+  TrendingUp,
 } from "lucide-react";
 import type { SeoAnalysisResult, SeoCheckItem } from "@/lib/seo-scorer";
+
+interface KeywordSuggestionData {
+  query: string;
+  direct: string[];
+  local: string[];
+  questions: string[];
+}
+
+const BMT_QUICK_SEEDS = [
+  "sửa máy tính bmt",
+  "sửa laptop bmt",
+  "cài win tại nhà bmt",
+  "laptop không lên màn hình",
+  "bàn phím laptop bị liệt",
+  "test bàn phím online",
+];
 
 interface RankMathSeoPanelProps {
   analysis: SeoAnalysisResult;
   focusKeyword: string;
+  postTitle?: string;
   slug: string;
   seoTitle: string;
   seoDescription: string;
   onChangeFocusKeyword: (value: string) => void;
   onChangeSeoTitle: (value: string) => void;
   onChangeSeoDescription: (value: string) => void;
+  onInsertFaqQuestion?: (question: string) => void;
 }
 
 function getScorePalette(score: number) {
@@ -145,15 +168,50 @@ function CheckGroup({
 export function RankMathSeoPanel({
   analysis,
   focusKeyword,
+  postTitle = "",
   slug,
   seoTitle,
   seoDescription,
   onChangeFocusKeyword,
   onChangeSeoTitle,
   onChangeSeoDescription,
+  onInsertFaqQuestion,
 }: RankMathSeoPanelProps) {
   const [serpMode, setSerpMode] = useState<"desktop" | "mobile">("desktop");
+  const [kwOpen, setKwOpen] = useState(false);
+  const [kwLoading, setKwLoading] = useState(false);
+  const [kwError, setKwError] = useState<string | null>(null);
+  const [kwData, setKwData] = useState<KeywordSuggestionData | null>(null);
   const palette = getScorePalette(analysis.score);
+
+  async function handleFetchKeywords(seedOverride?: string) {
+    const seed = (seedOverride ?? focusKeyword ?? "").trim() || postTitle.trim();
+    setKwOpen(true);
+    setKwError(null);
+
+    if (seed.length < 2) {
+      setKwError("Nhập từ khóa chính hoặc tiêu đề bài viết (≥ 2 ký tự), hoặc bấm 1 gợi ý nhanh bên dưới.");
+      return;
+    }
+
+    setKwLoading(true);
+    try {
+      const res = await fetch(
+        `/api/admin/seo/keywords?q=${encodeURIComponent(seed)}`,
+        { cache: "no-store" }
+      );
+      const json = await res.json();
+      if (!res.ok) {
+        setKwError(json?.error || "Không lấy được gợi ý từ khóa.");
+      } else {
+        setKwData(json as KeywordSuggestionData);
+      }
+    } catch {
+      setKwError("Lỗi kết nối khi tra cứu Google Suggest.");
+    } finally {
+      setKwLoading(false);
+    }
+  }
 
   const radius = 26;
   const circumference = 2 * Math.PI * radius;
@@ -264,6 +322,148 @@ export function RankMathSeoPanel({
           onChange={(e) => onChangeFocusKeyword(e.target.value)}
           className="min-h-11 w-full rounded-xl border border-line bg-surface px-3 py-2 text-base sm:text-xs font-medium text-navy focus:border-brand focus:outline-none"
         />
+
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+          <button
+            type="button"
+            onClick={() => handleFetchKeywords()}
+            disabled={kwLoading}
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-brand/30 bg-brand-light px-3 py-1.5 text-[11px] font-semibold text-brand hover:bg-brand hover:text-ink-inverse transition-colors disabled:opacity-60"
+          >
+            {kwLoading ? (
+              <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+            ) : (
+              <TrendingUp className="h-3.5 w-3.5" aria-hidden="true" />
+            )}
+            <span>Gợi ý từ khóa Google</span>
+          </button>
+
+          {kwOpen && (
+            <button
+              type="button"
+              onClick={() => setKwOpen(false)}
+              className="text-[11px] font-medium text-ink-muted hover:text-navy"
+            >
+              Thu gọn
+            </button>
+          )}
+        </div>
+
+        {kwOpen && (
+          <div className="space-y-3 rounded-xl border border-line-subtle bg-surface-subtle/70 p-3">
+            <div className="space-y-1.5">
+              <p className="text-[10px] font-bold uppercase tracking-wide text-ink-muted">
+                Hạt giống nhanh BMT (bấm để đào):
+              </p>
+              <div className="flex flex-wrap gap-1.5">
+                {BMT_QUICK_SEEDS.map((seed) => (
+                  <button
+                    key={seed}
+                    type="button"
+                    onClick={() => handleFetchKeywords(seed)}
+                    className="rounded-full border border-line bg-surface px-2.5 py-1 text-[10px] font-semibold text-navy hover:border-brand hover:text-brand transition-colors"
+                  >
+                    {seed}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {kwError && (
+              <p className="text-[11px] text-amber-700">{kwError}</p>
+            )}
+
+            {kwData && !kwLoading && (
+              <div className="space-y-2.5">
+                {kwData.direct.length > 0 && (
+                  <div className="space-y-1">
+                    <p className="text-[10px] font-bold text-navy">
+                      Từ khóa liên quan (&ldquo;{kwData.query}&rdquo;) — bấm để chọn:
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {kwData.direct.map((kw) => (
+                        <button
+                          key={kw}
+                          type="button"
+                          onClick={() => onChangeFocusKeyword(kw)}
+                          className="rounded-lg border border-line bg-surface px-2 py-1 text-left text-[11px] text-navy hover:border-brand hover:bg-brand-light hover:text-brand transition-colors"
+                        >
+                          {kw}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {kwData.local.length > 0 && (
+                  <div className="space-y-1">
+                    <p className="inline-flex items-center gap-1 text-[10px] font-bold text-brand">
+                      <MapPin className="h-3 w-3" aria-hidden="true" />
+                      <span>Từ khóa Local BMT / Buôn Ma Thuột:</span>
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {kwData.local.map((kw) => (
+                        <button
+                          key={kw}
+                          type="button"
+                          onClick={() => onChangeFocusKeyword(kw)}
+                          className="rounded-lg border border-brand/25 bg-brand-light/70 px-2 py-1 text-left text-[11px] font-medium text-brand hover:bg-brand hover:text-ink-inverse transition-colors"
+                        >
+                          {kw}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {kwData.questions.length > 0 && (
+                  <div className="space-y-1">
+                    <p className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700">
+                      <HelpCircle className="h-3 w-3" aria-hidden="true" />
+                      <span>Câu hỏi dài / Gợi ý FAQ (chuẩn Core Update):</span>
+                    </p>
+                    <div className="space-y-1">
+                      {kwData.questions.map((q) => (
+                        <div
+                          key={q}
+                          className="flex items-center justify-between gap-1.5 rounded-lg border border-line bg-surface px-2 py-1"
+                        >
+                          <button
+                            type="button"
+                            onClick={() => onChangeFocusKeyword(q)}
+                            className="min-w-0 flex-1 text-left text-[11px] text-navy hover:text-brand truncate"
+                            title="Bấm để đặt làm Từ khóa chính"
+                          >
+                            {q}
+                          </button>
+                          {onInsertFaqQuestion && (
+                            <button
+                              type="button"
+                              onClick={() => onInsertFaqQuestion(q)}
+                              className="inline-flex shrink-0 items-center gap-0.5 rounded-md bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700 border border-emerald-200 hover:bg-emerald-600 hover:text-white transition-colors"
+                              title="Chèn câu hỏi này vào mục FAQ cuối bài"
+                            >
+                              <Plus className="h-2.5 w-2.5" aria-hidden="true" />
+                              <span>FAQ</span>
+                            </button>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {kwData.direct.length === 0 &&
+                  kwData.local.length === 0 &&
+                  kwData.questions.length === 0 && (
+                    <p className="text-[11px] text-ink-muted">
+                      Chưa có gợi ý cho cụm này — anh thử rút ngắn từ khóa (2–4 từ) rồi bấm lại nhé.
+                    </p>
+                  )}
+              </div>
+            )}
+          </div>
+        )}
 
         {analysis.cannibalizationMatches.length > 0 && (
           <div
