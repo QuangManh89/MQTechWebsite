@@ -1,8 +1,24 @@
 import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
+import { randomBytes } from "node:crypto";
 import { writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 
 let cachedR2Client: S3Client | null = null;
+
+function slugifyImageBaseName(originalName: string): string {
+  const baseName = path.basename(originalName, path.extname(originalName));
+  const slug = baseName
+    .replace(/[đĐ]/g, "d")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 80)
+    .replace(/-+$/g, "");
+
+  return slug || "mqtech-image";
+}
 
 function isR2Configured(): boolean {
   return Boolean(
@@ -42,7 +58,9 @@ export async function uploadImageAsset(
       : mimeType === "image/avif"
       ? ".avif"
       : ".jpg");
-  const fileName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}${safeExt}`;
+  const safeSlug = slugifyImageBaseName(originalName);
+  const shortSuffix = randomBytes(3).toString("hex");
+  const fileName = `${safeSlug}-${shortSuffix}${safeExt}`;
 
   if (isR2Configured()) {
     const client = getR2Client();
