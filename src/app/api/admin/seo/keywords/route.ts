@@ -9,6 +9,46 @@ export interface ScoredKeyword {
   score: number;
 }
 
+interface KeywordResponsePayload {
+  query: string;
+  totalCount: number;
+  direct: ScoredKeyword[];
+  local: ScoredKeyword[];
+  questions: ScoredKeyword[];
+}
+
+const CACHE_TTL_MS = 15 * 60 * 1000;
+const MAX_CACHE_ENTRIES = 120;
+const keywordCache = new Map<
+  string,
+  { expiresAt: number; payload: KeywordResponsePayload }
+>();
+
+function getCachedKeywords(key: string): KeywordResponsePayload | null {
+  const entry = keywordCache.get(key);
+  if (!entry) return null;
+  if (entry.expiresAt <= Date.now()) {
+    keywordCache.delete(key);
+    return null;
+  }
+  return entry.payload;
+}
+
+function setCachedKeywords(key: string, payload: KeywordResponsePayload): void {
+  if (keywordCache.has(key)) {
+    keywordCache.delete(key);
+  }
+  keywordCache.set(key, {
+    expiresAt: Date.now() + CACHE_TTL_MS,
+    payload,
+  });
+  while (keywordCache.size > MAX_CACHE_ENTRIES) {
+    const oldestKey = keywordCache.keys().next().value;
+    if (oldestKey === undefined) break;
+    keywordCache.delete(oldestKey);
+  }
+}
+
 async function fetchGoogleSuggest(query: string): Promise<string[]> {
   const trimmed = query.trim();
   if (!trimmed) return [];
@@ -79,7 +119,7 @@ function buildExpansionQueries(query: string): {
     } else {
       local.push(`${query} bmt`);
     }
-    local.push(`${query} tại nhà`, `${query} uy tín`);
+    local.push(`${query} tại nhà`);
   } else {
     local.push(`${query} bmt`, `${query} buôn ma thuột`);
   }
@@ -89,14 +129,12 @@ function buildExpansionQueries(query: string): {
     `cách sửa ${query}`,
     `lỗi ${baseForMod}`,
     `khắc phục ${baseForMod}`,
-    `tại sao ${query}`,
     `${query} giá bao nhiêu`,
     `${query} phải làm sao`,
-    `${query} win 11`,
   ];
 
-  // High-frequency Vietnamese starting letters for Alphabet Soup expansion
-  const letters = ["c", "k", "t", "l", "m", "g", "b", "w"];
+  // Top 4 high-frequency Vietnamese starting letters for Alphabet Soup expansion
+  const letters = ["c", "k", "t", "l"];
   const alphabet = letters.map((ch) => `${query} ${ch}`);
 
   return { primary, local, modifiers, alphabet };
@@ -119,6 +157,14 @@ export async function GET(req: NextRequest) {
   }
 
   const lowerQuery = query.toLowerCase();
+  const cachedPayload = getCachedKeywords(lowerQuery);
+  if (cachedPayload) {
+    return NextResponse.json({
+      ...cachedPayload,
+      cached: true,
+    });
+  }
+
   const plan = buildExpansionQueries(query);
 
   // Deduplicate outgoing seed queries
@@ -205,11 +251,20 @@ export async function GET(req: NextRequest) {
     }
   }
 
-  return NextResponse.json({
+  const payload: KeywordResponsePayload = {
     query,
     totalCount: direct.length + local.length + questions.length,
     direct,
     local,
     questions,
+  };
+
+  if (payload.totalCount > 0) {
+    setCachedKeywords(lowerQuery, payload);
+  }
+
+  return NextResponse.json({
+    ...payload,
+    cached: false,
   });
 }

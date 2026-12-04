@@ -251,8 +251,15 @@ export function RankMathSeoPanel({
   const titlePct = Math.min(100, Math.round((titleLen / 65) * 100));
   const descPct = Math.min(100, Math.round((descLen / 165) * 100));
 
+  const hasBrandInTitle = /mqtech/i.test(analysis.effectiveTitle);
+  const renderedSerpTitle =
+    !analysis.effectiveTitle
+      ? "Tiêu đề bài viết chuẩn SEO MQTech BMT"
+      : hasBrandInTitle || analysis.effectiveTitle.length > 48
+        ? analysis.effectiveTitle
+        : `${analysis.effectiveTitle} | MQTech BMT`;
   const previewTitle = truncateSerp(
-    analysis.effectiveTitle || "Tiêu đề bài viết chuẩn SEO MQTech BMT",
+    renderedSerpTitle,
     serpMode === "mobile" ? 56 : 62
   );
   const previewDesc = truncateSerp(
@@ -321,7 +328,7 @@ export function RankMathSeoPanel({
               Link nội bộ: <strong className="text-navy">{analysis.internalLinkCount}</strong>
             </span>
             <span>
-              FAQ Schema:{" "}
+              FAQ / AI:{" "}
               <strong className={analysis.faqCount >= 2 ? "text-emerald-700" : "text-navy"}>
                 {analysis.faqCount >= 2 ? `${analysis.faqCount} câu` : "Chưa bật"}
               </strong>
@@ -698,12 +705,12 @@ export function RankMathSeoPanel({
       <div className="space-y-2.5">
         <CheckGroup title="SEO Cơ bản" items={analysis.groups.basic} defaultOpen />
         <CheckGroup
-          title="SEO Bổ sung & Schema"
+          title="E-E-A-T, Liên kết & AI-SEO"
           items={analysis.groups.additional}
           defaultOpen={false}
         />
         <CheckGroup
-          title="Tiêu đề & Bố cục"
+          title="Tiêu đề & Đọc trên Mobile"
           items={analysis.groups.readability}
           defaultOpen={false}
         />

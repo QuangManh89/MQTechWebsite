@@ -37,12 +37,13 @@ function stripMarkdownInline(text: string): string {
 function extractFaqItems(
   markdown: string
 ): Array<{ question: string; answer: string }> {
-  const faqHeadingMatch = markdown.match(
-    /^##\s+Câu\s+Hỏi\s+Thường\s+Gặp\s*$/im
+  const normalized = markdown.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+  const faqHeadingMatch = normalized.match(
+    /^##\s+(?:\d+\.\s*)?(?:Câu\s+Hỏi\s+Thường\s+Gặp|FAQ)(?:\s*[^\n]*)?$/im
   );
   if (!faqHeadingMatch || faqHeadingMatch.index === undefined) return [];
 
-  const afterHeading = markdown.slice(
+  const afterHeading = normalized.slice(
     faqHeadingMatch.index + faqHeadingMatch[0].length
   );
   const sectionEndMatch = afterHeading.match(/\n(?:---+|##\s+)/);
@@ -88,9 +89,14 @@ export async function generateMetadata({
   const canonicalUrl = `${baseUrl}/bai-viet/${post.slug}`;
   const metaTitle = post.seoTitle || post.title;
   const metaDescription = post.seoDescription || post.excerpt;
+  const hasBrand = /mqtech/i.test(metaTitle);
+  const renderedTitle =
+    hasBrand || metaTitle.length > 48
+      ? metaTitle
+      : `${metaTitle} | MQTech BMT`;
 
   return {
-    title: metaTitle,
+    title: { absolute: renderedTitle },
     description: metaDescription,
     alternates: {
       canonical: canonicalUrl,
