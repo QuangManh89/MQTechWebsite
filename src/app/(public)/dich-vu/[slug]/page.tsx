@@ -243,7 +243,7 @@ function getServiceAeoContent(
 ): ServiceAeoContent {
   const s = service.slug.toLowerCase();
   const priceText = service.priceFrom || "báo giá công khai sau kiểm tra";
-  const hours = settings.workingHours || "07:30 - 20:00 (Thứ 2 - Chủ Nhật)";
+  const hours = settings.workingHours || "08:00 - 19:00 (Thứ 2 - Thứ 7)";
 
   if (s === "sua-may-tinh-tai-nha-bmt") {
     return {
@@ -267,7 +267,8 @@ function getServiceAeoContent(
         {
           id: "tn-4",
           question: "MQTech có làm việc Thứ 7, Chủ Nhật hoặc buổi tối không?",
-          answer: `Có. MQTech phục vụ xuyên suốt ${hours}, hỗ trợ cả cuối tuần và ngoài giờ hành chính cho khách hàng văn phòng, sinh viên tại Buôn Ma Thuột. Đặt lịch trực tuyến trên website được giảm ngay ${settings.bookingDiscount}.`,
+          answer:
+            "MQTech làm việc 08:00 – 19:00 từ Thứ 2 đến Thứ 7, Chủ Nhật nghỉ, nếu đặt trước thì vẫn làm.",
         },
       ],
     };
