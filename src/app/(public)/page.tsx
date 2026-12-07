@@ -18,6 +18,7 @@ import {
 import { getPublishedServices, getSiteSettings } from "@/lib/site-data";
 import { FaqAccordion, type FaqItem } from "@/components/home/FaqAccordion";
 import { HeroBannerSlider } from "@/components/home/HeroBannerSlider";
+import { LiveStoreStatusBadge } from "@/components/home/LiveStoreStatusBadge";
 import { MotionReveal } from "@/components/home/MotionReveal";
 import { ResponsiveImage } from "@/components/ui/ResponsiveImage";
 
@@ -278,17 +279,10 @@ export default async function HomePage() {
 
           <div className="grid items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-8 space-y-4 min-w-0">
-              <div className="inline-flex max-w-full items-center gap-2.5 rounded-full border border-status-success-line bg-status-success-bg px-4 py-1.5 text-xs font-semibold text-status-success-ink">
-                <span
-                  aria-hidden="true"
-                  className="h-2 w-2 shrink-0 rounded-full bg-status-success-solid"
-                />
-                <span className="truncate">
-                  {settings.isOpen
-                    ? `Đang mở cửa (${settings.workingHours}) • Sửa tại nhà BMT & tại tiệm`
-                    : "Nhận đặt lịch online • Phản hồi sớm nhất"}
-                </span>
-              </div>
+              <LiveStoreStatusBadge
+                isOpen={settings.isOpen}
+                workingHours={settings.workingHours}
+              />
 
               <h1 className="font-heading text-3xl font-bold tracking-tight text-navy leading-[1.14] sm:text-4xl lg:text-5xl break-words">
                 Sửa chữa Laptop, MacBook &amp; PC{" "}
