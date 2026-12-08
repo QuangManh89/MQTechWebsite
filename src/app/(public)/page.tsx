@@ -285,9 +285,8 @@ export default async function HomePage() {
               />
 
               <h1 className="font-heading text-3xl font-bold tracking-tight text-navy leading-[1.14] sm:text-4xl lg:text-5xl break-words">
-                Sửa chữa Laptop, MacBook &amp; PC{" "}
-                <span className="text-brand">tận tâm minh bạch</span> tại
-                Buôn&nbsp;Ma&nbsp;Thuột.
+                Sửa máy tính tại nhà Buôn&nbsp;Ma&nbsp;Thuột — Laptop, MacBook &amp; PC,{" "}
+                <span className="text-brand">báo giá minh bạch</span>.
               </h1>
 
               <p className="max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg break-words">

@@ -37,7 +37,7 @@ function getServicePromoBanner(
   ) {
     return {
       src: "/banners/nangcap.webp",
-      alt: "MQTech - Chẩn đoán & nâng cấp phần cứng SSD NVMe Gen 4 siêu tốc, mở rộng RAM DDR4/DDR5, thay keo tản nhiệt và vệ sinh làm mát",
+      alt: "Nâng cấp SSD, RAM và vệ sinh laptop tại Buôn Ma Thuột",
     };
   }
   if (
@@ -47,12 +47,12 @@ function getServicePromoBanner(
   ) {
     return {
       src: "/banners/win.webp",
-      alt: "MQTech - Cài đặt Windows & phần mềm bảo toàn dữ liệu 100%, diệt sạch mã độc, cập nhật đủ driver lấy liền sau 30 phút",
+      alt: "Cài đặt Windows và phần mềm tại nhà Buôn Ma Thuột",
     };
   }
   return {
     src: "/banners/laptoppc.webp?v=2",
-    alt: "MQTech - Sửa chữa Laptop & PC siêu tốc tại TP. Buôn Ma Thuột, Đắk Lắk: lấy liền 30 - 60 phút, bảo hành 6 - 12 tháng, miễn phí kiểm tra, Hotline 0987 482 573",
+    alt: "Sửa laptop và PC tại Buôn Ma Thuột, kiểm tra miễn phí",
   };
 }
 

@@ -40,6 +40,11 @@ export async function generateMetadata(): Promise<Metadata> {
     "https://suamaytinhbmt.id.vn"
   ).replace(/\/$/, "");
 
+  const defaultTitle =
+    "Sửa Máy Tính Tại Nhà Buôn Ma Thuột | Kiểm Tra Miễn Phí";
+  const defaultDescription =
+    "Sửa máy tính tại nhà Buôn Ma Thuột, kiểm tra miễn phí, báo giá trước khi sửa. Cài Win, sửa Laptop, MacBook, nâng cấp SSD/RAM. Gọi 0987 482 573.";
+
   return {
     metadataBase: new URL(baseUrl),
     alternates: {
@@ -49,22 +54,10 @@ export async function generateMetadata(): Promise<Metadata> {
       },
     },
     title: {
-      default:
-        "MQTech - Sửa Máy Tính Tại Nhà BMT (Tân Lập, Tân An, Buôn Ma Thuột)",
+      default: defaultTitle,
       template: "%s | MQTech - Sửa Máy Tính Tại Nhà BMT",
     },
-    description:
-      "Dịch vụ sửa máy tính tại nhà BMT, cài Win 10/11, sửa Laptop, MacBook, vệ sinh tra keo và nâng cấp SSD/RAM. Có mặt siêu tốc 15 - 20 phút tại P. Tân Lập, P. Tân An & trung tâm TP. Buôn Ma Thuột.",
-    keywords: [
-      "sửa máy tính tại nhà BMT",
-      "sửa máy tính phường Tân Lập",
-      "sửa máy tính phường Tân An",
-      "cài win tại nhà Buôn Ma Thuột",
-      "sửa laptop Buôn Ma Thuột",
-      "sửa macbook Đắk Lắk",
-      "vệ sinh laptop BMT",
-      "MQTech Computer Service",
-    ],
+    description: defaultDescription,
     verification: settings.googleSiteVerification
       ? { google: settings.googleSiteVerification }
       : undefined,
@@ -81,11 +74,15 @@ export async function generateMetadata(): Promise<Metadata> {
       locale: "vi_VN",
       url: baseUrl,
       siteName: settings.brandName,
-      title:
-        "MQTech - Sửa Máy Tính Tại Nhà BMT (Tân Lập, Tân An, Buôn Ma Thuột)",
-      description:
-        "Có mặt siêu tốc 15 - 20 phút tại P. Tân Lập, P. Tân An và trung tâm TP. Buôn Ma Thuột. Kiểm tra miễn phí, báo giá trước khi sửa, bảo hành điện tử minh bạch.",
+      title: defaultTitle,
+      description: defaultDescription,
       images: [{ url: "/brand/og-banner.png", width: 1200, height: 630 }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: defaultTitle,
+      description: defaultDescription,
+      images: ["/brand/og-banner.png"],
     },
   };
 }
