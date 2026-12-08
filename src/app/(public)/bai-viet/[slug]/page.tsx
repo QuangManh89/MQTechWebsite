@@ -106,7 +106,7 @@ export async function generateMetadata({
       locale: "vi_VN",
       siteName: settings.brandName,
       url: canonicalUrl,
-      title: metaTitle,
+      title: renderedTitle,
       description: metaDescription,
       publishedTime: new Date(post.publishedAt).toISOString(),
       modifiedTime: new Date(post.updatedAt).toISOString(),
@@ -116,7 +116,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: metaTitle,
+      title: renderedTitle,
       description: metaDescription,
       ...(post.coverImage ? { images: [post.coverImage] } : {}),
     },
