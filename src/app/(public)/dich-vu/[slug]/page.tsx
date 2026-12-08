@@ -247,12 +247,12 @@ function getServiceAeoContent(
 
   if (s === "sua-may-tinh-tai-nha-bmt") {
     return {
-      directAnswer: `${settings.brandName} cung cấp dịch vụ sửa máy tính, laptop và PC tại nhà trên toàn TP. Buôn Ma Thuột (${hours}). Kỹ thuật viên có mặt tận nơi sau 15 - 20 phút tại Tân Lập, Tân Lợi, Tân An, Tự An, Ea Tam, Thắng Lợi và khu vực lân cận; kiểm tra miễn phí, báo giá trước (${priceText}), bảo hành ${service.warranty}. Hotline/Zalo: ${settings.hotline}.`,
+      directAnswer: `${settings.brandName} cung cấp dịch vụ sửa máy tính, laptop và PC tại nhà trên toàn TP. Buôn Ma Thuột (${hours}). Kỹ thuật viên thường có mặt tận nơi trong 15 - 30 phút tại khu vực nội thành (Tân Lập, Tân Lợi, Tân An, Tự An, Ea Tam, Thắng Lợi và lân cận); kiểm tra miễn phí, báo giá trước (${priceText}), bảo hành ${service.warranty}. Hotline/Zalo: ${settings.hotline}.`,
       faqs: [
         {
           id: "tn-1",
           question: "MQTech có hỗ trợ sửa máy tính tại nhà ở những phường nào tại Buôn Ma Thuột?",
-          answer: `Kỹ thuật viên MQTech xuất phát từ ${settings.address}, phục vụ tận nhà khắp TP. Buôn Ma Thuột gồm Tân Lập, Tân Lợi, Tân An, Tân Thành, Tự An, Thắng Lợi, Ea Tam, Khánh Xuân, Thành Nhất và các khu vực lân cận. Thời gian di chuyển trung bình 15 - 20 phút sau khi xác nhận lịch.`,
+          answer: `Kỹ thuật viên MQTech xuất phát từ ${settings.address}, phục vụ tận nhà khắp TP. Buôn Ma Thuột gồm Tân Lập, Tân Lợi, Tân An, Tân Thành, Tự An, Thắng Lợi, Ea Tam, Khánh Xuân, Thành Nhất và các khu vực lân cận. Thời gian di chuyển thường khoảng 15 - 30 phút tại nội thành sau khi xác nhận lịch.`,
         },
         {
           id: "tn-2",
@@ -413,6 +413,63 @@ function getServiceAeoContent(
   };
 }
 
+interface ServiceSeoOverride {
+  title: string;
+  description: string;
+  h1: string;
+}
+
+const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
+  "sua-may-tinh-tai-nha-bmt": {
+    title: "Sửa Máy Tính Tận Nơi: Lỗi Mạng, Nguồn, Win",
+    description:
+      "Sửa máy tính tận nơi nội thành Buôn Ma Thuột: xử lý lỗi mạng LAN, máy in, nguồn PC, cài Win. Kiểm tra miễn phí, báo giá trước. Gọi 0987 482 573.",
+    h1: "Sửa Máy Tính Tận Nơi Tại Buôn Ma Thuột — Cài Win, Mạng & Phần Cứng",
+  },
+  "sua-laptop-windows": {
+    title: "Sửa Laptop Buôn Ma Thuột Lấy Liền, Bảo Hành",
+    description:
+      "Sửa laptop Dell, HP, Asus, Acer, Lenovo tại Buôn Ma Thuột: thay màn hình, bàn phím, pin, sửa bản lề, lỗi nguồn. Kiểm tra miễn phí. Gọi 0987 482 573.",
+    h1: "Sửa Chữa Laptop Windows Tại Buôn Ma Thuột",
+  },
+  "cai-win-10-11-phan-mem-tai-nha-bmt": {
+    title: "Cài Win 10, 11 & Phần Mềm Tận Nhà Tại BMT",
+    description:
+      "Cài Windows 10/11 sạch chuẩn hãng, đủ driver, Office, Unikey, phần mềm đồ họa tận nhà Buôn Ma Thuột. Giữ nguyên 100% dữ liệu. Gọi 0987 482 573.",
+    h1: "Cài Win 10, 11 & Phần Mềm Tại Nhà Buôn Ma Thuột",
+  },
+  "sua-macbook-chuyen-nghiep": {
+    title: "Sửa MacBook Air, Pro Tại Buôn Ma Thuột",
+    description:
+      "Sửa MacBook Intel & M1/M2/M3 tại Buôn Ma Thuột: thay pin chuẩn dung lượng, thay màn hình Retina, sửa nguồn, cứu máy vào nước. Kiểm tra miễn phí.",
+    h1: "Sửa MacBook Air & Pro Chuyên Nghiệp Tại Buôn Ma Thuột",
+  },
+  "sua-pc-va-build-may-bo": {
+    title: "Sửa PC & Lắp Ráp Máy Tính Bộ Buôn Ma Thuột",
+    description:
+      "Sửa máy tính bàn PC lỗi nguồn, mainboard, VGA và build PC văn phòng, đồ họa, gaming theo ngân sách tại Buôn Ma Thuột. Bảo hành chính hãng 1 đổi 1.",
+    h1: "Sửa PC & Build Máy Tính Bộ Theo Yêu Cầu Tại BMT",
+  },
+  "ve-sinh-tra-keo-tan-nhiet": {
+    title: "Vệ Sinh Laptop & Tra Keo Tản Nhiệt Tại BMT",
+    description:
+      "Vệ sinh laptop, PC và tra keo tản nhiệt MX-6 / Thermal Grizzly lấy liền tại Buôn Ma Thuột. Giảm nóng 10–20°C, làm sạch bụi quạt. Gọi 0987 482 573.",
+    h1: "Vệ Sinh Laptop & Tra Keo Tản Nhiệt Chuẩn Lab Tại BMT",
+  },
+  "nang-cap-ram-ssd-linh-kien": {
+    title: "Nâng Cấp SSD NVMe & RAM Laptop, PC Tại BMT",
+    description:
+      "Nâng cấp ổ cứng SSD NVMe/SATA và RAM chính hãng cho laptop, PC tại Buôn Ma Thuột. Tăng tốc máy gấp 5 lần, chuyển dữ liệu giữ nguyên 100%, bảo hành 36T.",
+    h1: "Nâng Cấp SSD & RAM Laptop, PC Chính Hãng Tại Buôn Ma Thuột",
+  },
+  "bao-tri-it-cong-ty-phong-may": {
+    title: "Bảo Trì IT Văn Phòng & Phòng Máy Tại BMT",
+    description:
+      "Dịch vụ bảo trì máy tính, mạng LAN, máy in định kỳ cho công ty, văn phòng, phòng net tại Buôn Ma Thuột & Đắk Lắk. Hỗ trợ từ xa và tận nơi nhanh chóng.",
+    h1: "Bảo Trì Hệ Thống IT Công Ty & Phòng Máy Tại Buôn Ma Thuột",
+  },
+};
+
 export async function generateMetadata({
   params,
 }: {
@@ -431,13 +488,17 @@ export async function generateMetadata({
     "https://suamaytinhbmt.id.vn"
   ).replace(/\/$/, "");
   const canonicalUrl = `${baseUrl}/dich-vu/${service.slug}`;
+  const seoOverride = SERVICE_SEO_OVERRIDES[service.slug];
+  const pageTitle = seoOverride?.title || service.title;
+  const fullSocialTitle = `${pageTitle} | MQTech BMT`;
   const metaDescription =
+    seoOverride?.description ||
     service.shortDesc?.trim() ||
     service.description?.trim().slice(0, 158) ||
     `Dịch vụ ${service.title} uy tín tại ${settings.brandName} Buôn Ma Thuột. Kiểm tra miễn phí, báo giá minh bạch, bảo hành ${service.warranty}.`;
 
   return {
-    title: service.title,
+    title: pageTitle,
     description: metaDescription,
     alternates: {
       canonical: canonicalUrl,
@@ -447,7 +508,7 @@ export async function generateMetadata({
       locale: "vi_VN",
       siteName: settings.brandName,
       url: canonicalUrl,
-      title: service.title,
+      title: fullSocialTitle,
       description: metaDescription,
       ...(service.imageUrl
         ? { images: [{ url: service.imageUrl, alt: service.title }] }
@@ -455,7 +516,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: service.title,
+      title: fullSocialTitle,
       description: metaDescription,
       ...(service.imageUrl ? { images: [service.imageUrl] } : {}),
     },
@@ -552,7 +613,7 @@ export default async function ServiceDetailPage({
               </div>
 
               <h1 className="font-heading text-3xl font-bold tracking-tight text-navy sm:text-4xl lg:text-5xl break-words">
-                {service.title}
+                {SERVICE_SEO_OVERRIDES[service.slug]?.h1 || service.title}
               </h1>
 
               <p className="max-w-[68ch] text-base leading-relaxed text-ink-muted sm:text-lg break-words">

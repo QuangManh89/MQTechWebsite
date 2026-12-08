@@ -331,3 +331,18 @@ npm run dev
 - **Đồng bộ Sitemap & RSS Feed lên Search Console:**
   - **Google Search Console:** `/sitemap.xml` trạng thái **Thành công** (**41 trang**), đã nộp mới **`/feed.xml`** (`30/11/2026`).
   - **Bing Webmaster Tools:** Đã xác minh đồng bộ GSC (0 lỗi, 0 cảnh báo), `/sitemap.xml` **Success** (**36 URLs**), đã nộp mới **`/feed.xml`** (trạng thái `Processing`).
+
+---
+
+## 10. Nhật ký Tối ưu On-Page Đợt 1 & Đợt 2 — Baseline 08/12/2026
+
+* **Mốc Baseline Google Search Console (08/12/2026):** ~`313` lượt hiển thị (Impressions), `42` lượt nhấp (Clicks) — đối chiếu lại CTR & thứ hạng các truy vấn không chứa thương hiệu sau 3–4 tuần.
+* **Đợt 1 (`35927b0` — 08/12/2026):**
+  - Chuẩn hóa **Title trang chủ** (`Sửa Máy Tính Tại Nhà Buôn Ma Thuột | Kiểm Tra Miễn Phí`, 54 ký tự, khớp 100% ở `title`, `og:title`, `twitter:title`), **Meta Description** (145 ký tự, ưu tiên lợi ích trong 120 ký tự đầu cho mobile), gỡ `meta keywords`.
+  - Chuẩn hóa **H1 trang chủ** chứa cụm *"Sửa máy tính tại nhà Buôn Ma Thuột — Laptop, MacBook & PC, báo giá minh bạch."*
+  - Chuyển `FaqAccordion.tsx` từ Radix Accordion sang thẻ HTML gốc **`<details name="faq"><summary>`** → 6/6 câu trả lời FAQ nằm sẵn 100% trong HTML SSR (không cần JS), đồng thời giảm **10–11 kB First Load JS** trên Trang chủ, `/dich-vu/[slug]` và `/kiem-tra-may-tinh`.
+  - Rút gọn `alt` 4 banner mô tả đúng đích đến, hết nhồi từ khóa.
+* **Đợt 2 (08/12/2026):**
+  - Rút gọn `title.template` trong `src/app/layout.tsx` thành **`%s | MQTech BMT`** (13 ký tự) và tối ưu riêng **Title (51–56 ký tự), Description (143–151 ký tự), `og:title`/`twitter:title` và H1** cho đủ 8 trang `/dich-vu/[slug]`, tránh trùng từ khóa (cannibalization) với Trang chủ.
+  - **Trang chủ `/`:** Gỡ hộp số tĩnh `"10 ca sửa / Slot trống: 5"` thay bằng thông tin tiếp nhận thật (giờ làm việc, địa chỉ, kiểm tra miễn phí, quan sát trực tiếp); bỏ cam kết quá đà (`hoàn tiền` / `đền gấp 10 lần`); thêm đoạn giới thiệu dịch vụ ~230 chữ kèm 4 internal link tự nhiên và khối **"Hướng dẫn mới nhất"** (6 bài render server-side từ DB).
+  - Đồng bộ toàn bộ mã nguồn sang cách nói trung thực có điều kiện **`thường có mặt 15 – 30 phút tại nội thành`**, thêm `suppressHydrationWarning` cho `LiveStoreStatusBadge` (tính theo múi giờ `Asia/Ho_Chi_Minh`).

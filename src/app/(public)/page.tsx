@@ -1,9 +1,11 @@
 import Link from "next/link";
 import {
   ArrowRight,
+  BookOpen,
   CalendarCheck,
   CheckCircle2,
   ClipboardCheck,
+  Clock,
   Cpu,
   Eye,
   HeartHandshake,
@@ -15,7 +17,11 @@ import {
   Tag,
   Wrench,
 } from "lucide-react";
-import { getPublishedServices, getSiteSettings } from "@/lib/site-data";
+import {
+  getPublishedPosts,
+  getPublishedServices,
+  getSiteSettings,
+} from "@/lib/site-data";
 import { FaqAccordion, type FaqItem } from "@/components/home/FaqAccordion";
 import { HeroBannerSlider } from "@/components/home/HeroBannerSlider";
 import { LiveStoreStatusBadge } from "@/components/home/LiveStoreStatusBadge";
@@ -25,13 +31,13 @@ import { ResponsiveImage } from "@/components/ui/ResponsiveImage";
 export const dynamic = "force-dynamic";
 
 const MARQUEE_ITEMS = [
-  "Có mặt 15 - 20 phút tại P. Tân Lập, P. Tân An & trung tâm BMT",
+  "Thường có mặt 15 – 30 phút tại nội thành Buôn Ma Thuột",
   "Chẩn đoán miễn phí 100%",
   "Linh kiện chính hãng 100%",
   "Báo đúng giá, không phát sinh",
   "Quan sát sửa chữa trực tiếp",
   "Bảo hành điện tử 1 đổi 1",
-  "Hoàn tiền nếu không hài lòng",
+  "Không sửa không thu phí kiểm tra",
 ];
 
 const COMMITMENTS = [
@@ -42,8 +48,8 @@ const COMMITMENTS = [
   },
   {
     icon: ShieldCheck,
-    title: "Không tráo linh kiện",
-    desc: "Ghi nhận mã serial linh kiện khi tiếp nhận. Cam kết đền bù gấp 10 lần nếu phát hiện tráo đổi linh kiện.",
+    title: "Ký tên xác nhận linh kiện",
+    desc: "Ghi nhận mã serial và cho khách ký tên trực tiếp lên linh kiện nếu cần giữ máy, đối chiếu rõ ràng khi bàn giao.",
   },
   {
     icon: Tag,
@@ -116,7 +122,7 @@ const FAQ_ITEMS: FaqItem[] = [
     id: "faq-1",
     question: "MQTech có nhận sửa máy tính tại nhà ở Buôn Ma Thuột không?",
     answer:
-      "Có. Chúng tôi hỗ trợ sửa máy tính tại nhà, văn phòng, cửa hàng trên toàn TP. Buôn Ma Thuột, đặc biệt ưu tiên có mặt siêu tốc chỉ 15 - 20 phút tại Phường Tân Lập, Phường Tân An và các khu vực trung tâm TP. Buôn Ma Thuột.",
+      "Có. Chúng tôi hỗ trợ sửa máy tính tại nhà, văn phòng, cửa hàng trên toàn TP. Buôn Ma Thuột; kỹ thuật viên thường có mặt trong 15 - 30 phút tại khu vực nội thành (Phường Tân Lập, Phường Tân An, Phường Buôn Ma Thuột và các phường lân cận).",
   },
   {
     id: "faq-2",
@@ -151,10 +157,13 @@ const FAQ_ITEMS: FaqItem[] = [
 ];
 
 export default async function HomePage() {
-  const [settings, allServices] = await Promise.all([
+  const [settings, allServices, allPosts] = await Promise.all([
     getSiteSettings(),
     getPublishedServices(),
+    getPublishedPosts(),
   ]);
+
+  const latestPosts = allPosts.slice(0, 6);
 
   const featuredService =
     allServices.find((s) => s.featured) ?? allServices[0];
@@ -186,7 +195,7 @@ export default async function HomePage() {
         name: settings.brandName,
         url: siteUrl,
         image: `${siteUrl}/brand/og-banner.png`,
-        description: `${settings.subTagline}. ${settings.slogan} Hỗ trợ siêu tốc 15 - 20 phút tại Phường Tân Lập, Phường Tân An và Phường Buôn Ma Thuột.`,
+        description: `${settings.subTagline}. ${settings.slogan} Kỹ thuật viên thường có mặt trong 15 - 30 phút tại nội thành Buôn Ma Thuột (Phường Tân Lập, Phường Tân An, Phường Buôn Ma Thuột).`,
         telephone: settings.hotlineRaw,
         email: settings.email,
         priceRange: "100.000đ - 1.500.000đ",
@@ -345,7 +354,7 @@ export default async function HomePage() {
                     className="h-4 w-4 shrink-0 text-status-success-solid"
                     aria-hidden="true"
                   />
-                  <span>Có mặt 15–20 phút tại BMT</span>
+                  <span>Thường có mặt 15–30 phút nội thành BMT</span>
                 </li>
               </ul>
             </div>
@@ -358,31 +367,38 @@ export default async function HomePage() {
                       aria-hidden="true"
                       className="h-2 w-2 shrink-0 rounded-full bg-brand-glow"
                     />
-                    <span className="truncate">Hôm nay tại MQTech BMT</span>
+                    <span className="truncate">Tiếp nhận tại MQTech BMT</span>
                   </span>
                   <span className="inline-flex items-center gap-1 shrink-0">
                     <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{shortArea}</span>
                   </span>
                 </div>
-                <div className="mt-3 flex flex-wrap items-baseline justify-between gap-3 border-b border-navy-border pb-4">
-                  <p className="text-sm font-medium text-ink-inverse">
-                    <span className="font-mono text-2xl font-bold text-ink-inverse tabular-nums">
-                      {settings.todayReceivedCount}
-                    </span>{" "}
-                    ca sửa đã tiếp nhận
+                <div className="mt-3 space-y-1.5 border-b border-navy-border pb-4 text-xs text-ink-inverse-muted">
+                  <p className="flex items-start gap-2 text-ink-inverse font-medium">
+                    <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-glow" aria-hidden="true" />
+                    <span>{settings.workingHours}</span>
                   </p>
-                  <p className="font-mono text-xs font-semibold text-brand-glow tabular-nums">
-                    Slot trống: {settings.todaySlotsLeft}
+                  <p className="flex items-start gap-2">
+                    <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-glow" aria-hidden="true" />
+                    <span className="leading-snug">{settings.address}</span>
                   </p>
                 </div>
                 <div className="mt-4 grid grid-cols-2 gap-3 text-xs">
                   <div>
                     <p className="font-mono text-base font-bold text-ink-inverse tabular-nums">
-                      15 - 20 phút
+                      15 – 30 phút
                     </p>
                     <p className="text-ink-inverse-muted mt-0.5">
-                      Có mặt tận nhà BMT
+                      Thường có mặt nội thành
+                    </p>
+                  </div>
+                  <div>
+                    <p className="font-mono text-base font-bold text-ink-inverse tabular-nums">
+                      Miễn phí
+                    </p>
+                    <p className="text-ink-inverse-muted mt-0.5">
+                      Kiểm tra &amp; báo giá trước
                     </p>
                   </div>
                   <div>
@@ -390,7 +406,15 @@ export default async function HomePage() {
                       1 đổi 1
                     </p>
                     <p className="text-ink-inverse-muted mt-0.5">
-                      Bảo hành điện tử
+                      Bảo hành điện tử SĐT
+                    </p>
+                  </div>
+                  <div>
+                    <p className="font-mono text-base font-bold text-ink-inverse tabular-nums">
+                      Trực tiếp
+                    </p>
+                    <p className="text-ink-inverse-muted mt-0.5">
+                      Quan sát tại chỗ / tiệm
                     </p>
                   </div>
                 </div>
@@ -744,6 +768,125 @@ export default async function HomePage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* 6B. ABOUT SERVICE + LATEST GUIDES (SEO & INTERNAL LINKING) */}
+      <section className="bg-surface py-16 sm:py-20 border-b border-line">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-14">
+          <div className="mx-auto max-w-4xl rounded-2xl border border-line bg-surface-subtle p-6 sm:p-8 space-y-4">
+            <h2 className="font-heading text-2xl font-bold tracking-tight text-navy sm:text-3xl">
+              Dịch vụ sửa máy tính, Laptop &amp; MacBook thực tế tại TP. Buôn Ma Thuột
+            </h2>
+            <div className="space-y-3 text-sm leading-relaxed text-ink-body sm:text-base">
+              <p>
+                Đặt trụ sở tại{" "}
+                <strong className="font-semibold text-navy">{settings.address}</strong>, đội ngũ
+                kỹ thuật viên {settings.brandName} chuyên tiếp nhận xử lý trực tiếp các sự cố máy
+                tính cho hộ gia đình, sinh viên Đại học Tây Nguyên và văn phòng doanh nghiệp quanh
+                khu vực Phường Tân Lập, Phường Tân An, Phường Buôn Ma Thuột và các khu vực lân cận
+                tại Đắk Lắk.
+              </p>
+              <p>
+                Với những lỗi phổ biến như máy chạy chậm 100% ổ cứng, lỗi Windows sau cập nhật,
+                không kết nối được máy in mạng LAN hay mất Wi-Fi, kỹ thuật viên có thể hỗ trợ{" "}
+                <Link
+                  href="/dich-vu/cai-win-10-11-phan-mem-tai-nha-bmt"
+                  className="font-semibold text-brand underline decoration-brand/40 underline-offset-2 hover:text-brand-hover"
+                >
+                  cài Windows tại nhà
+                </Link>{" "}
+                và khắc phục ngay tại chỗ trong 30 – 60 phút. Với các ca phần cứng chuyên sâu như
+                mất nguồn, chớp sọc màn hình, liệt phím hay gãy bản lề, bạn có thể mang máy đến tiệm
+                để{" "}
+                <Link
+                  href="/dich-vu/sua-laptop-windows"
+                  className="font-semibold text-brand underline decoration-brand/40 underline-offset-2 hover:text-brand-hover"
+                >
+                  sửa laptop
+                </Link>{" "}
+                và quan sát trực tiếp quy trình tháo lắp, vệ sinh tra keo tản nhiệt hoặc nâng cấp
+                SSD/RAM lấy liền.
+              </p>
+              <p>
+                Mọi hạng mục đều được kiểm tra miễn phí và thông báo chi phí rõ ràng trước khi làm —
+                bạn có thể xem trước{" "}
+                <Link
+                  href="/bang-gia"
+                  className="font-semibold text-brand underline decoration-brand/40 underline-offset-2 hover:text-brand-hover"
+                >
+                  bảng giá
+                </Link>{" "}
+                niêm yết công khai hoặc tự chẩn đoán nhanh bàn phím, màn hình, loa, micro qua công
+                cụ{" "}
+                <Link
+                  href="/kiem-tra-may-tinh"
+                  className="font-semibold text-brand underline decoration-brand/40 underline-offset-2 hover:text-brand-hover"
+                >
+                  kiểm tra máy tính online
+                </Link>{" "}
+                miễn phí ngay trên trình duyệt.
+              </p>
+            </div>
+          </div>
+
+          {latestPosts.length > 0 && (
+            <div className="space-y-8">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                <div className="space-y-1.5">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3 py-1 text-xs font-semibold text-brand">
+                    <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Kiến thức &amp; Tự xử lý lỗi</span>
+                  </span>
+                  <h2 className="font-heading text-2xl font-bold tracking-tight text-navy sm:text-3xl">
+                    Hướng dẫn mới nhất từ kỹ thuật viên MQTech
+                  </h2>
+                </div>
+                <Link
+                  href="/bai-viet"
+                  className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand hover:text-brand-hover shrink-0"
+                >
+                  <span>Xem tất cả bài viết</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+
+              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {latestPosts.map((post) => (
+                  <article
+                    key={post.id}
+                    className="flex min-w-0 flex-col justify-between rounded-2xl border border-line bg-surface-subtle p-6 transition-colors hover:border-brand/40 hover:bg-surface hover:shadow-card"
+                  >
+                    <div className="space-y-2.5">
+                      <div className="flex items-center justify-between gap-2 text-xs text-ink-muted">
+                        <span className="inline-flex rounded-full bg-brand-light px-2.5 py-0.5 font-semibold text-brand">
+                          {post.category}
+                        </span>
+                        <span className="tabular-nums">
+                          {post.readTimeMinutes} phút đọc
+                        </span>
+                      </div>
+                      <h3 className="font-heading text-lg font-bold leading-snug text-navy break-words">
+                        <Link
+                          href={`/bai-viet/${post.slug}`}
+                          className="hover:text-brand transition-colors"
+                        >
+                          {post.title}
+                        </Link>
+                      </h3>
+                      <p className="text-sm leading-relaxed text-ink-muted line-clamp-2 break-words">
+                        {post.excerpt}
+                      </p>
+                    </div>
+                    <div className="mt-4 pt-3 border-t border-line-subtle flex items-center justify-between text-xs text-ink-muted">
+                      <span>{post.authorName}</span>
+                      <span className="font-semibold text-brand">Đọc chi tiết →</span>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
 

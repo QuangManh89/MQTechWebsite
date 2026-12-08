@@ -39,7 +39,7 @@ function getContextualCta(category?: string): ContextualCtaConfig {
       return {
         heading:
           "Đang vướng lỗi Word/Excel, Unikey hay chia sẻ máy in LAN tại BMT?",
-        body: "Kỹ thuật viên MQTech có mặt 15–20 phút tại P. Tân Lập, P. Tân An, P. Buôn Ma Thuột hoặc hỗ trợ qua UltraViewer — kiểm tra miễn phí, báo giá trước khi làm.",
+        body: "Kỹ thuật viên MQTech thường có mặt 15–30 phút tại nội thành (P. Tân Lập, P. Tân An, P. Buôn Ma Thuột) hoặc hỗ trợ qua UltraViewer — kiểm tra miễn phí, báo giá trước khi làm.",
         bookingHref: `/dat-lich?dich_vu=${encodeURIComponent(
           "Cài Win 10/11 & Phần mềm tại nhà BMT"
         )}`,
@@ -92,7 +92,7 @@ function getContextualCta(category?: string): ContextualCtaConfig {
     default:
       return {
         heading: "Cần kỹ thuật viên kiểm tra máy tận nhà tại Buôn Ma Thuột?",
-        body: "Có mặt nhanh 15–20 phút tại P. Tân Lập, P. Tân An & P. Buôn Ma Thuột, kiểm tra miễn phí 100%, báo giá minh bạch trước khi sửa.",
+        body: "Thường có mặt trong 15–30 phút tại nội thành (P. Tân Lập, P. Tân An & P. Buôn Ma Thuột), kiểm tra miễn phí 100%, báo giá minh bạch trước khi sửa.",
         bookingHref: "/dat-lich",
         serviceHref: "/dich-vu/sua-may-tinh-tai-nha-bmt",
         serviceLabel: "Xem dịch vụ sửa máy tính tại nhà BMT",

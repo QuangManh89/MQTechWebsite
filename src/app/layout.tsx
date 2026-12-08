@@ -55,7 +55,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     title: {
       default: defaultTitle,
-      template: "%s | MQTech - Sửa Máy Tính Tại Nhà BMT",
+      template: "%s | MQTech BMT",
     },
     description: defaultDescription,
     verification: settings.googleSiteVerification

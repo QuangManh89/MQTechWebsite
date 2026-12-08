@@ -67,7 +67,7 @@ export default async function AboutPage() {
               <div className="grid grid-cols-2 gap-4 pt-2 sm:grid-cols-4">
                 <div className="rounded-xl border border-line bg-surface p-4">
                   <p className="font-mono text-xl font-bold text-brand tabular-nums">
-                    15 - 20 phút
+                    15 - 30 phút
                   </p>
                   <p className="text-xs font-medium text-ink-muted mt-1">
                     Có mặt tại BMT

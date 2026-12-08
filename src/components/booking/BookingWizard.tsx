@@ -672,7 +672,7 @@ export function BookingWizard({
                       Sửa tại nhà / Cơ quan (BMT)
                     </p>
                     <p className="text-xs text-ink-muted mt-0.5">
-                      Kỹ thuật viên đến tận nơi kiểm tra sau 15 - 20 phút
+                      Kỹ thuật viên thường có mặt tận nơi trong 15 - 30 phút (nội thành)
                     </p>
                   </div>
                 </button>

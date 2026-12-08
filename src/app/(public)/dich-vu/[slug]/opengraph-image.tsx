@@ -107,7 +107,7 @@ export default async function ServiceOpenGraphImage({
               {brandName}
             </div>
             <div style={{ fontSize: "20px", color: "#cbd5e1" }}>
-              Có mặt 15 - 20 phút tại TP. Buôn Ma Thuột, Đắk Lắk
+              Thường có mặt 15 - 30 phút nội thành TP. Buôn Ma Thuột, Đắk Lắk
             </div>
           </div>
           <div

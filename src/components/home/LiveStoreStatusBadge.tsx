@@ -130,7 +130,9 @@ export function LiveStoreStatusBadge({
         aria-hidden="true"
         className={`h-2 w-2 shrink-0 rounded-full ${style.dot}`}
       />
-      <span className="truncate">{status.text}</span>
+      <span className="truncate" suppressHydrationWarning>
+        {status.text}
+      </span>
     </div>
   );
 }

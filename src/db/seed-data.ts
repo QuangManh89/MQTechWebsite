@@ -4,7 +4,7 @@ export const SEED_SERVICES = [
     slug: "sua-may-tinh-tai-nha-bmt",
     category: "onsite-it",
     shortDesc:
-      "Kỹ thuật viên có mặt tận nhà/cơ quan tại TP. Buôn Ma Thuột trong 15 - 20 phút. Cài Win, sửa mạng, khắc phục lỗi phần cứng, kiểm tra miễn phí.",
+      "Kỹ thuật viên thường có mặt tận nhà/cơ quan nội thành TP. Buôn Ma Thuột trong 15 - 30 phút. Cài Win, sửa mạng, khắc phục lỗi phần cứng, kiểm tra miễn phí.",
     description:
       "Dịch vụ sửa máy tính tại nhà Buôn Ma Thuột giúp bạn không phải tháo dỡ máy cồng kềnh hay chờ đợi. Kỹ thuật viên MQTech mang đầy đủ thiết bị kiểm tra, linh kiện thay thế tận nơi tại các phường Tân Lập, Tân Lợi, Tự An, Thành Công, Ea Tam và vùng lân cận BMT.",
     priceFrom: "Chỉ từ 100.000đ",

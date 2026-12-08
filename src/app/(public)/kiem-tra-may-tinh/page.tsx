@@ -184,7 +184,7 @@ const DEVICE_TEST_FAQS: FaqItem[] = [
     id: "dt-5",
     question: "Nếu test phát hiện lỗi phần cứng tại Buôn Ma Thuột thì MQTech có hỗ trợ kiểm tra tận nơi không?",
     answer:
-      "Có. Bạn có thể bấm nút 'Đặt lịch sửa' ngay bên dưới hoặc gửi ảnh chụp kết quả test qua Zalo MQTech. Kỹ thuật viên có mặt tận nơi trong 15–20 phút tại P. Tân Lập, P. Tân An & trung tâm TP. Buôn Ma Thuột, kiểm tra miễn phí và báo giá trước khi sửa.",
+      "Có. Bạn có thể bấm nút 'Đặt lịch sửa' ngay bên dưới hoặc gửi ảnh chụp kết quả test qua Zalo MQTech. Kỹ thuật viên thường có mặt tận nơi trong 15–30 phút tại nội thành TP. Buôn Ma Thuột (P. Tân Lập, P. Tân An & trung tâm), kiểm tra miễn phí và báo giá trước khi sửa.",
   },
 ];
 
@@ -426,7 +426,7 @@ export default async function DeviceTestPage() {
                 Máy báo lỗi sau khi test? Để kỹ thuật {settings.brandName} hỗ trợ ngay!
               </p>
               <p className="text-sm text-ink-inverse-muted">
-                Có mặt tận nơi 15–20 phút tại P. Tân Lập, P. Tân An &amp; trung tâm TP. Buôn Ma Thuột.
+                Thường có mặt tận nơi 15–30 phút tại nội thành TP. Buôn Ma Thuột (P. Tân Lập, P. Tân An &amp; trung tâm).
                 Kiểm tra miễn phí 100%, giảm ngay {settings.bookingDiscount} khi đặt lịch online.
               </p>
             </div>

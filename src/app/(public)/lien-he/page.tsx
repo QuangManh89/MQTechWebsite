@@ -17,7 +17,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Liên Hệ & Chỉ Đường - MQTech Computer Service BMT",
   description:
-    "Liên hệ MQTech - Sửa Máy Tính Tại Nhà BMT tại Đường Võ Thị Sáu, P. Tân Lập, TP. Buôn Ma Thuột, Đắk Lắk. Hỗ trợ siêu tốc 15 - 20 phút tại P. Tân Lập, P. Tân An & trung tâm BMT. Hotline/Zalo 0987 482 573.",
+    "Liên hệ MQTech - Sửa Máy Tính Tại Nhà BMT tại Đường Võ Thị Sáu, P. Tân Lập, TP. Buôn Ma Thuột, Đắk Lắk. Thường có mặt 15 - 30 phút nội thành BMT. Hotline/Zalo 0987 482 573.",
   alternates: {
     canonical: "https://suamaytinhbmt.id.vn/lien-he",
   },
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     siteName: "MQTech - Sửa Máy Tính Tại Nhà BMT",
     title: "Liên Hệ & Chỉ Đường - MQTech Computer Service BMT",
     description:
-      "Liên hệ MQTech - Sửa Máy Tính Tại Nhà BMT tại Đường Võ Thị Sáu, P. Tân Lập, TP. Buôn Ma Thuột, Đắk Lắk. Hỗ trợ siêu tốc 15 - 20 phút tại P. Tân Lập, P. Tân An & trung tâm BMT. Hotline/Zalo 0987 482 573.",
+      "Liên hệ MQTech - Sửa Máy Tính Tại Nhà BMT tại Đường Võ Thị Sáu, P. Tân Lập, TP. Buôn Ma Thuột, Đắk Lắk. Thường có mặt 15 - 30 phút nội thành BMT. Hotline/Zalo 0987 482 573.",
     url: "https://suamaytinhbmt.id.vn/lien-he",
     type: "website",
     locale: "vi_VN",
@@ -152,7 +152,7 @@ export default async function ContactPage() {
                   Khu vực phục vụ siêu tốc tại Buôn Ma Thuột
                 </h2>
                 <p className="text-sm text-ink-inverse-muted leading-relaxed">
-                  Ưu tiên có mặt tận nhà chỉ 15 - 20 phút tại{" "}
+                  Thường có mặt tận nhà trong 15 - 30 phút tại nội thành{" "}
                   <strong className="text-ink-inverse">Phường Tân Lập</strong>,{" "}
                   <strong className="text-ink-inverse">Phường Tân An</strong> và
                   các phường trung tâm{" "}
