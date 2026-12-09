@@ -779,7 +779,7 @@ export default async function HomePage() {
             <h2 className="font-heading text-2xl font-bold tracking-tight text-navy sm:text-3xl">
               Dịch vụ sửa máy tính, Laptop &amp; MacBook thực tế tại TP. Buôn Ma Thuột
             </h2>
-            <div className="max-w-[68ch] space-y-3 text-sm leading-relaxed text-ink-body sm:text-base">
+            <div className="max-w-[54ch] space-y-3 text-sm leading-relaxed text-ink-body sm:text-base">
               <p>
                 Đặt trụ sở tại{" "}
                 <strong className="font-semibold text-navy">{settings.address}</strong>, đội ngũ
@@ -791,43 +791,46 @@ export default async function HomePage() {
               <p>
                 Với những lỗi phổ biến như máy chạy chậm 100% ổ cứng, lỗi Windows sau cập nhật,
                 không kết nối được máy in mạng LAN hay mất Wi-Fi, kỹ thuật viên có thể hỗ trợ{" "}
-                <Link
-                  href="/dich-vu/cai-win-10-11-phan-mem-tai-nha-bmt"
-                  className="inline-block py-1.5 leading-snug font-semibold text-brand underline decoration-brand/40 underline-offset-2 transition-colors hover:text-brand-hover"
-                >
-                  cài Windows tại nhà
-                </Link>{" "}
-                và khắc phục ngay tại chỗ trong 30 – 60 phút. Với các ca phần cứng chuyên sâu như
-                mất nguồn, chớp sọc màn hình, liệt phím hay gãy bản lề, bạn có thể mang máy đến tiệm
-                để{" "}
-                <Link
-                  href="/dich-vu/sua-laptop-windows"
-                  className="inline-block py-1.5 leading-snug font-semibold text-brand underline decoration-brand/40 underline-offset-2 transition-colors hover:text-brand-hover"
-                >
-                  sửa laptop
-                </Link>{" "}
-                và quan sát trực tiếp quy trình tháo lắp, vệ sinh tra keo tản nhiệt hoặc nâng cấp
-                SSD/RAM lấy liền.
+                <strong className="font-semibold text-navy">cài Windows tại nhà</strong> và khắc
+                phục ngay tại chỗ trong 30 – 60 phút. Với các ca phần cứng chuyên sâu như mất nguồn,
+                chớp sọc màn hình, liệt phím hay gãy bản lề, bạn có thể mang máy đến tiệm để{" "}
+                <strong className="font-semibold text-navy">sửa laptop</strong> và quan sát trực
+                tiếp quy trình tháo lắp, vệ sinh tra keo tản nhiệt hoặc nâng cấp SSD/RAM lấy liền.
               </p>
               <p>
                 Mọi hạng mục đều được kiểm tra miễn phí và thông báo chi phí rõ ràng trước khi làm —
                 bạn có thể xem trước{" "}
-                <Link
-                  href="/bang-gia"
-                  className="inline-block py-1.5 leading-snug font-semibold text-brand underline decoration-brand/40 underline-offset-2 transition-colors hover:text-brand-hover"
-                >
-                  bảng giá
-                </Link>{" "}
-                niêm yết công khai hoặc tự chẩn đoán nhanh bàn phím, màn hình, loa, micro qua công
-                cụ{" "}
-                <Link
-                  href="/kiem-tra-may-tinh"
-                  className="inline-block py-1.5 leading-snug font-semibold text-brand underline decoration-brand/40 underline-offset-2 transition-colors hover:text-brand-hover"
-                >
-                  kiểm tra máy tính online
-                </Link>{" "}
-                miễn phí ngay trên trình duyệt.
+                <strong className="font-semibold text-navy">bảng giá niêm yết công khai</strong>{" "}
+                hoặc tự chẩn đoán nhanh bàn phím, màn hình, loa, micro qua công cụ{" "}
+                <strong className="font-semibold text-navy">kiểm tra máy tính online</strong> miễn
+                phí ngay trên trình duyệt.
               </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5 pt-2">
+              <Link
+                href="/dich-vu/cai-win-10-11-phan-mem-tai-nha-bmt"
+                className="inline-flex min-h-11 items-center rounded-full border border-line bg-surface px-4 py-2 text-xs font-semibold text-brand-hover transition-colors hover:border-brand hover:bg-brand-light"
+              >
+                Cài Windows tại nhà
+              </Link>
+              <Link
+                href="/dich-vu/sua-laptop-windows"
+                className="inline-flex min-h-11 items-center rounded-full border border-line bg-surface px-4 py-2 text-xs font-semibold text-brand-hover transition-colors hover:border-brand hover:bg-brand-light"
+              >
+                Sửa laptop Windows
+              </Link>
+              <Link
+                href="/bang-gia"
+                className="inline-flex min-h-11 items-center rounded-full border border-line bg-surface px-4 py-2 text-xs font-semibold text-brand-hover transition-colors hover:border-brand hover:bg-brand-light"
+              >
+                Bảng giá công khai
+              </Link>
+              <Link
+                href="/kiem-tra-may-tinh"
+                className="inline-flex min-h-11 items-center rounded-full border border-line bg-surface px-4 py-2 text-xs font-semibold text-brand-hover transition-colors hover:border-brand hover:bg-brand-light"
+              >
+                Kiểm tra máy tính online
+              </Link>
             </div>
           </div>
 

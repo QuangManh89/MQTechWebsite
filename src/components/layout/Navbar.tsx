@@ -15,13 +15,18 @@ interface NavbarProps {
   hotlineRaw: string;
 }
 
-const NAV_ITEMS = [
-  { href: "/", label: "Trang chủ" },
+const DESKTOP_NAV_ITEMS = [
   { href: "/dich-vu", label: "Dịch vụ" },
   { href: "/kiem-tra-may-tinh", label: "Kiểm tra máy" },
   { href: "/bang-gia", label: "Bảng giá" },
   { href: "/tra-cuu", label: "Tra cứu BH" },
   { href: "/bai-viet", label: "Kiến thức" },
+  { href: "/lien-he", label: "Liên hệ" },
+];
+
+const NAV_ITEMS = [
+  { href: "/", label: "Trang chủ" },
+  ...DESKTOP_NAV_ITEMS.slice(0, 5),
   { href: "/gioi-thieu", label: "Giới thiệu" },
   { href: "/lien-he", label: "Liên hệ" },
 ];
@@ -52,11 +57,8 @@ export function Navbar({
           aria-label="Điều hướng chính"
           className="hidden xl:flex items-center gap-0.5 2xl:gap-1"
         >
-          {NAV_ITEMS.map((item) => {
-            const active =
-              item.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(item.href);
+          {DESKTOP_NAV_ITEMS.map((item) => {
+            const active = pathname.startsWith(item.href);
             return (
               <Link
                 key={item.href}
