@@ -15,6 +15,7 @@ export function Footer({ settings }: { settings: SiteSetting }) {
               brandName={settings.brandName}
               subTagline={settings.subTagline}
               variant="dark"
+              lazy
             />
             <p className="text-sm leading-relaxed text-ink-inverse-muted break-words">
               {settings.slogan} Chẩn đoán miễn phí, báo giá trước khi sửa, hỗ trợ
@@ -50,11 +51,11 @@ export function Footer({ settings }: { settings: SiteSetting }) {
             <h3 className="font-heading text-sm font-semibold uppercase tracking-wider text-ink-inverse mb-4">
               Dịch vụ chính
             </h3>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-0.5 text-sm">
               <li>
                 <Link
                   href="/dich-vu/sua-may-tinh-tai-nha-bmt"
-                  className="inline-block py-1.5 hover:text-brand-glow hover:underline transition-colors"
+                  className="inline-flex min-h-11 items-center py-2 hover:text-brand-glow hover:underline transition-colors"
                 >
                   Sửa máy tính tại nhà BMT
                 </Link>
@@ -62,7 +63,7 @@ export function Footer({ settings }: { settings: SiteSetting }) {
               <li>
                 <Link
                   href="/dich-vu/sua-laptop-windows"
-                  className="inline-block py-1.5 hover:text-brand-glow hover:underline transition-colors"
+                  className="inline-flex min-h-11 items-center py-2 hover:text-brand-glow hover:underline transition-colors"
                 >
                   Sửa chữa Laptop Windows
                 </Link>
@@ -70,7 +71,7 @@ export function Footer({ settings }: { settings: SiteSetting }) {
               <li>
                 <Link
                   href="/dich-vu/sua-macbook-chuyen-nghiep"
-                  className="inline-block py-1.5 hover:text-brand-glow hover:underline transition-colors"
+                  className="inline-flex min-h-11 items-center py-2 hover:text-brand-glow hover:underline transition-colors"
                 >
                   Sửa MacBook chuyên sâu
                 </Link>
@@ -78,7 +79,7 @@ export function Footer({ settings }: { settings: SiteSetting }) {
               <li>
                 <Link
                   href="/dich-vu/sua-pc-va-build-may-bo"
-                  className="inline-block py-1.5 hover:text-brand-glow hover:underline transition-colors"
+                  className="inline-flex min-h-11 items-center py-2 hover:text-brand-glow hover:underline transition-colors"
                 >
                   Sửa PC &amp; Build máy bộ
                 </Link>
@@ -86,7 +87,7 @@ export function Footer({ settings }: { settings: SiteSetting }) {
               <li>
                 <Link
                   href="/dich-vu/ve-sinh-tra-keo-tan-nhiet"
-                  className="inline-block py-1.5 hover:text-brand-glow hover:underline transition-colors"
+                  className="inline-flex min-h-11 items-center py-2 hover:text-brand-glow hover:underline transition-colors"
                 >
                   Vệ sinh &amp; Nâng cấp RAM/SSD
                 </Link>
@@ -94,7 +95,7 @@ export function Footer({ settings }: { settings: SiteSetting }) {
               <li>
                 <Link
                   href="/dich-vu/bao-tri-it-cong-ty-phong-may"
-                  className="inline-block py-1.5 hover:text-brand-glow hover:underline transition-colors"
+                  className="inline-flex min-h-11 items-center py-2 hover:text-brand-glow hover:underline transition-colors"
                 >
                   Bảo trì IT công ty &amp; phòng máy
                 </Link>
@@ -106,11 +107,11 @@ export function Footer({ settings }: { settings: SiteSetting }) {
             <h3 className="font-heading text-sm font-semibold uppercase tracking-wider text-ink-inverse mb-4">
               Khám phá
             </h3>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-0.5 text-sm">
               <li>
                 <Link
                   href="/kiem-tra-may-tinh"
-                  className="inline-block py-1.5 hover:text-brand-glow hover:underline transition-colors"
+                  className="inline-flex min-h-11 items-center py-2 hover:text-brand-glow hover:underline transition-colors"
                 >
                   Kiểm tra thiết bị online
                 </Link>
@@ -118,7 +119,7 @@ export function Footer({ settings }: { settings: SiteSetting }) {
               <li>
                 <Link
                   href="/bang-gia"
-                  className="inline-block py-1.5 hover:text-brand-glow hover:underline transition-colors"
+                  className="inline-flex min-h-11 items-center py-2 hover:text-brand-glow hover:underline transition-colors"
                 >
                   Bảng giá niêm yết
                 </Link>
@@ -126,7 +127,7 @@ export function Footer({ settings }: { settings: SiteSetting }) {
               <li>
                 <Link
                   href="/dat-lich"
-                  className="inline-block py-1.5 hover:text-brand-glow hover:underline transition-colors"
+                  className="inline-flex min-h-11 items-center py-2 hover:text-brand-glow hover:underline transition-colors"
                 >
                   Đặt lịch sửa chữa
                 </Link>
@@ -134,7 +135,7 @@ export function Footer({ settings }: { settings: SiteSetting }) {
               <li>
                 <Link
                   href="/tra-cuu"
-                  className="inline-block py-1.5 hover:text-brand-glow hover:underline transition-colors"
+                  className="inline-flex min-h-11 items-center py-2 hover:text-brand-glow hover:underline transition-colors"
                 >
                   Tra cứu tiến độ &amp; Bảo hành
                 </Link>
@@ -142,7 +143,7 @@ export function Footer({ settings }: { settings: SiteSetting }) {
               <li>
                 <Link
                   href="/bai-viet"
-                  className="inline-block py-1.5 hover:text-brand-glow hover:underline transition-colors"
+                  className="inline-flex min-h-11 items-center py-2 hover:text-brand-glow hover:underline transition-colors"
                 >
                   Kiến thức công nghệ
                 </Link>
@@ -150,7 +151,7 @@ export function Footer({ settings }: { settings: SiteSetting }) {
               <li>
                 <Link
                   href="/gioi-thieu"
-                  className="inline-block py-1.5 hover:text-brand-glow hover:underline transition-colors"
+                  className="inline-flex min-h-11 items-center py-2 hover:text-brand-glow hover:underline transition-colors"
                 >
                   Về MQTech BMT
                 </Link>
@@ -158,7 +159,7 @@ export function Footer({ settings }: { settings: SiteSetting }) {
               <li>
                 <Link
                   href="/lien-he"
-                  className="inline-block py-1.5 hover:text-brand-glow hover:underline transition-colors"
+                  className="inline-flex min-h-11 items-center py-2 hover:text-brand-glow hover:underline transition-colors"
                 >
                   Liên hệ &amp; Chỉ đường
                 </Link>
@@ -170,7 +171,7 @@ export function Footer({ settings }: { settings: SiteSetting }) {
             <h3 className="font-heading text-sm font-semibold uppercase tracking-wider text-ink-inverse mb-4">
               Liên hệ trực tiếp
             </h3>
-            <ul className="space-y-3 text-sm">
+            <ul className="space-y-1.5 text-sm">
               <li className="flex items-start gap-2.5">
                 <MapPin
                   className="h-4 w-4 shrink-0 text-brand-glow mt-0.5"
@@ -185,7 +186,7 @@ export function Footer({ settings }: { settings: SiteSetting }) {
                 />
                 <a
                   href={`tel:${settings.hotlineRaw}`}
-                  className="font-mono font-semibold text-ink-inverse tabular-nums hover:text-brand-glow"
+                  className="inline-flex min-h-11 items-center py-2 font-mono font-semibold text-ink-inverse tabular-nums hover:text-brand-glow transition-colors"
                 >
                   {settings.hotline}
                 </a>
@@ -197,7 +198,7 @@ export function Footer({ settings }: { settings: SiteSetting }) {
                 />
                 <a
                   href={`mailto:${settings.email}`}
-                  className="hover:text-brand-glow break-all"
+                  className="inline-flex min-h-11 items-center py-2 hover:text-brand-glow break-all transition-colors"
                 >
                   {settings.email}
                 </a>

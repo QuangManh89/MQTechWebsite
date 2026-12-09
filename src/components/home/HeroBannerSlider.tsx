@@ -220,7 +220,6 @@ export function HeroBannerSlider() {
                 key={slide.id}
                 type="button"
                 aria-pressed={active}
-                aria-label={`Banner 0${idx + 1}: ${slide.shortLabel}`}
                 onClick={() => setActiveIndex(idx)}
                 className={cn(
                   "inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border px-3 py-2 text-xs font-semibold transition-colors sm:px-4",
@@ -229,8 +228,8 @@ export function HeroBannerSlider() {
                     : "border-line bg-surface text-ink-body hover:border-brand/40 hover:text-navy"
                 )}
               >
-                <span className="font-mono tabular-nums">0{idx + 1}</span>
-                <span className="hidden sm:inline">{slide.shortLabel}</span>
+                <span className="font-mono tabular-nums">0{idx + 1}</span>{" "}
+                <span className="sr-only sm:not-sr-only">{slide.shortLabel}</span>
               </button>
             );
           })}

@@ -277,15 +277,16 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* 1. HERO SECTION + PREPARED BRAND BANNERS */}
-      <section className="relative overflow-hidden bg-surface-page pt-4 pb-12 sm:pt-6 lg:pt-6 lg:pb-16">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 right-0 h-[420px] w-[420px] rounded-full bg-brand-soft/60 blur-3xl opacity-70"
-        />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-7 sm:space-y-8">
+      {/* 1A. PREPARED BRAND BANNERS */}
+      <div className="bg-surface-page pt-4 sm:pt-6">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <HeroBannerSlider />
+        </div>
+      </div>
 
+      {/* 1B. HERO SECTION */}
+      <section className="relative overflow-hidden bg-surface-page pt-7 pb-12 sm:pt-8 lg:pb-16">
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-8 space-y-4 min-w-0">
               <LiveStoreStatusBadge
@@ -307,7 +308,7 @@ export default async function HomePage() {
               <div className="flex flex-wrap items-center gap-3.5 pt-1">
                 <Link
                   href="/dat-lich"
-                  className="inline-flex min-h-12 items-center gap-2 rounded-full bg-cta px-6 py-3.5 text-sm font-semibold text-ink-inverse shadow-cta-glow transition-all hover:bg-cta-hover hover:-translate-y-0.5 sm:text-base"
+                  className="inline-flex min-h-12 items-center gap-2 rounded-full bg-cta px-6 py-3.5 text-sm font-semibold text-ink-inverse shadow-cta-glow transition-[background-color,border-color,color,transform] hover:bg-cta-hover hover:-translate-y-0.5 sm:text-base"
                 >
                   <CalendarCheck className="h-5 w-5" aria-hidden="true" />
                   <span>
@@ -316,7 +317,7 @@ export default async function HomePage() {
                 </Link>
                 <a
                   href={`tel:${settings.hotlineRaw}`}
-                  className="inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-navy bg-surface px-6 py-3 text-sm font-semibold text-navy transition-all hover:bg-navy hover:text-ink-inverse sm:text-base"
+                  className="inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-navy bg-surface px-6 py-3 text-sm font-semibold text-navy transition-colors hover:bg-navy hover:text-ink-inverse sm:text-base"
                 >
                   <Phone className="h-4 w-4 text-brand" aria-hidden="true" />
                   <span className="font-mono tabular-nums">
@@ -488,7 +489,7 @@ export default async function HomePage() {
               <MotionReveal className="md:col-span-2 lg:col-span-3 min-w-0">
                 <Link
                   href={`/dich-vu/${featuredService.slug}`}
-                  className="group grid overflow-hidden rounded-2xl border border-line bg-surface shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-card-hover lg:grid-cols-2"
+                  className="group grid overflow-hidden rounded-2xl border border-line bg-surface shadow-card transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-card-hover lg:grid-cols-2"
                 >
                   <div className="relative h-64 overflow-hidden bg-surface-muted lg:h-full">
                     <ResponsiveImage
@@ -535,7 +536,7 @@ export default async function HomePage() {
               <MotionReveal key={service.id} delay={idx * 0.05} className="min-w-0">
                 <Link
                   href={`/dich-vu/${service.slug}`}
-                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-card-hover"
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-card transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-card-hover"
                 >
                   <div className="relative h-48 overflow-hidden bg-surface-muted">
                     <ResponsiveImage
@@ -581,7 +582,7 @@ export default async function HomePage() {
             <MotionReveal delay={0.2} className="min-w-0">
               <Link
                 href="/dich-vu"
-                className="group flex h-full min-h-[280px] flex-col justify-between rounded-2xl bg-navy p-7 text-ink-inverse shadow-card transition-all duration-300 hover:-translate-y-1 hover:bg-brand"
+                className="group flex h-full min-h-[280px] flex-col justify-between rounded-2xl bg-navy p-7 text-ink-inverse shadow-card transition-[transform,background-color] duration-300 hover:-translate-y-1 hover:bg-brand"
               >
                 <div className="space-y-3">
                   <span className="inline-flex rounded-full bg-surface/10 px-3 py-1 text-xs font-semibold text-brand-glow group-hover:bg-surface/20 group-hover:text-ink-inverse">
@@ -778,7 +779,7 @@ export default async function HomePage() {
             <h2 className="font-heading text-2xl font-bold tracking-tight text-navy sm:text-3xl">
               Dịch vụ sửa máy tính, Laptop &amp; MacBook thực tế tại TP. Buôn Ma Thuột
             </h2>
-            <div className="space-y-3 text-sm leading-relaxed text-ink-body sm:text-base">
+            <div className="max-w-[68ch] space-y-3 text-sm leading-relaxed text-ink-body sm:text-base">
               <p>
                 Đặt trụ sở tại{" "}
                 <strong className="font-semibold text-navy">{settings.address}</strong>, đội ngũ
@@ -792,7 +793,7 @@ export default async function HomePage() {
                 không kết nối được máy in mạng LAN hay mất Wi-Fi, kỹ thuật viên có thể hỗ trợ{" "}
                 <Link
                   href="/dich-vu/cai-win-10-11-phan-mem-tai-nha-bmt"
-                  className="font-semibold text-brand underline decoration-brand/40 underline-offset-2 hover:text-brand-hover"
+                  className="inline-block py-1.5 leading-snug font-semibold text-brand underline decoration-brand/40 underline-offset-2 transition-colors hover:text-brand-hover"
                 >
                   cài Windows tại nhà
                 </Link>{" "}
@@ -801,7 +802,7 @@ export default async function HomePage() {
                 để{" "}
                 <Link
                   href="/dich-vu/sua-laptop-windows"
-                  className="font-semibold text-brand underline decoration-brand/40 underline-offset-2 hover:text-brand-hover"
+                  className="inline-block py-1.5 leading-snug font-semibold text-brand underline decoration-brand/40 underline-offset-2 transition-colors hover:text-brand-hover"
                 >
                   sửa laptop
                 </Link>{" "}
@@ -813,7 +814,7 @@ export default async function HomePage() {
                 bạn có thể xem trước{" "}
                 <Link
                   href="/bang-gia"
-                  className="font-semibold text-brand underline decoration-brand/40 underline-offset-2 hover:text-brand-hover"
+                  className="inline-block py-1.5 leading-snug font-semibold text-brand underline decoration-brand/40 underline-offset-2 transition-colors hover:text-brand-hover"
                 >
                   bảng giá
                 </Link>{" "}
@@ -821,7 +822,7 @@ export default async function HomePage() {
                 cụ{" "}
                 <Link
                   href="/kiem-tra-may-tinh"
-                  className="font-semibold text-brand underline decoration-brand/40 underline-offset-2 hover:text-brand-hover"
+                  className="inline-block py-1.5 leading-snug font-semibold text-brand underline decoration-brand/40 underline-offset-2 transition-colors hover:text-brand-hover"
                 >
                   kiểm tra máy tính online
                 </Link>{" "}
@@ -869,7 +870,7 @@ export default async function HomePage() {
                       <h3 className="font-heading text-lg font-bold leading-snug text-navy break-words">
                         <Link
                           href={`/bai-viet/${post.slug}`}
-                          className="hover:text-brand transition-colors"
+                          className="block py-0.5 hover:text-brand transition-colors"
                         >
                           {post.title}
                         </Link>
@@ -922,11 +923,7 @@ export default async function HomePage() {
       {/* 8. FINAL CTA BANNER */}
       <section className="bg-surface-page pb-16 sm:pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="relative overflow-hidden rounded-2xl bg-navy px-6 py-12 text-ink-inverse sm:px-12 sm:py-16">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-brand/25 blur-3xl"
-            />
+          <div className="relative overflow-hidden rounded-2xl border border-navy-border bg-navy px-6 py-12 text-ink-inverse sm:px-12 sm:py-16">
             <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
               <div className="max-w-xl space-y-3 min-w-0">
                 <h2 className="font-heading text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">
@@ -945,7 +942,7 @@ export default async function HomePage() {
               <div className="flex flex-wrap items-center gap-3 shrink-0">
                 <Link
                   href="/dat-lich"
-                  className="inline-flex min-h-12 items-center gap-2 rounded-full bg-brand px-6 py-3.5 text-sm font-semibold text-ink-inverse shadow-lg shadow-black/25 transition-all hover:bg-brand-hover"
+                  className="inline-flex min-h-12 items-center gap-2 rounded-full bg-brand px-6 py-3.5 text-sm font-semibold text-ink-inverse shadow-lg shadow-black/25 transition-colors hover:bg-brand-hover"
                 >
                   <CalendarCheck className="h-4 w-4" aria-hidden="true" />
                   <span>Đặt lịch ngay</span>

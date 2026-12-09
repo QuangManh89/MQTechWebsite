@@ -4,6 +4,7 @@ interface BrandLogoProps {
   brandName: string;
   subTagline: string;
   variant?: "light" | "dark";
+  lazy?: boolean;
 }
 
 function splitBrandParts(brandName: string): {
@@ -36,6 +37,7 @@ export function BrandLogo({
   brandName,
   subTagline,
   variant = "light",
+  lazy = false,
 }: BrandLogoProps) {
   const isDark = variant === "dark";
   const { prefix, accent, suffix } = splitBrandParts(brandName);
@@ -57,6 +59,7 @@ export function BrandLogo({
           alt=""
           width={36}
           height={36}
+          loading={lazy ? "lazy" : undefined}
           decoding="async"
           aria-hidden="true"
           className="h-9 w-9"
@@ -70,7 +73,7 @@ export function BrandLogo({
               {prefix}
             </span>
             {accent && (
-              <span className={isDark ? "text-brand-glow" : "text-brand"}>
+              <span className={isDark ? "text-brand-glow" : "text-brand-hover"}>
                 {accent}
               </span>
             )}
@@ -87,7 +90,7 @@ export function BrandLogo({
         </span>
         <span
           className={`text-xs font-bold uppercase tracking-wider truncate max-w-[200px] sm:max-w-none ${
-            isDark ? "text-brand-glow" : "text-brand"
+            isDark ? "text-brand-glow" : "text-brand-hover"
           }`}
         >
           {subTagline}

@@ -40,7 +40,7 @@ export function Navbar({
   }, [pathname]);
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-line/80 bg-surface/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 w-full border-b border-line/80 bg-surface/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 xl:h-20 xl:px-6">
         <BrandLogo
           brandName={brandName}
@@ -78,14 +78,14 @@ export function Navbar({
         <div className="hidden xl:flex items-center gap-2 shrink-0">
           <a
             href={`tel:${hotlineRaw}`}
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-surface px-3 2xl:px-4 py-2 text-xs 2xl:text-sm font-semibold text-navy shadow-sm transition-all hover:border-brand hover:text-brand whitespace-nowrap"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-surface px-3 2xl:px-4 py-2 text-xs 2xl:text-sm font-semibold text-navy shadow-sm transition-colors hover:border-brand hover:text-brand whitespace-nowrap"
           >
             <Phone className="h-4 w-4 text-brand shrink-0" aria-hidden="true" />
             <span className="font-mono tabular-nums">{hotline}</span>
           </a>
           <Link
             href="/dat-lich"
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-cta px-3.5 2xl:px-5 py-2 text-xs 2xl:text-sm font-semibold text-ink-inverse shadow-cta-glow transition-all hover:bg-cta-hover hover:-translate-y-0.5 whitespace-nowrap"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-cta px-3.5 2xl:px-5 py-2 text-xs 2xl:text-sm font-semibold text-ink-inverse shadow-cta-glow transition-[background-color,border-color,color,transform] hover:bg-cta-hover hover:-translate-y-0.5 whitespace-nowrap"
           >
             <CalendarCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>Đặt lịch sửa</span>
