@@ -6,7 +6,6 @@ import "./globals.css";
 
 const manrope = Manrope({
   subsets: ["latin", "vietnamese"],
-  weight: ["500", "600", "700", "800"],
   variable: "--font-heading",
   display: "swap",
 });
@@ -20,7 +19,6 @@ const ibmPlexSans = IBM_Plex_Sans({
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin", "vietnamese"],
-  weight: ["500", "700"],
   variable: "--font-jetbrains",
   display: "swap",
 });
