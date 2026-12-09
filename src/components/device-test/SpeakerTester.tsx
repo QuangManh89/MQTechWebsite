@@ -18,6 +18,14 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 type ChannelMode = "AUTO" | "LEFT" | "RIGHT" | "STEREO";
+type MusicChannel = "LEFT" | "BOTH" | "RIGHT";
+
+function formatAudioTime(seconds: number): string {
+  if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
+  const mins = Math.floor(seconds / 60);
+  const secs = Math.floor(seconds % 60);
+  return `${mins}:${secs.toString().padStart(2, "0")}`;
+}
 
 export function SpeakerTester({
   onStatusChange,
@@ -31,11 +39,23 @@ export function SpeakerTester({
   const [freqPlaying, setFreqPlaying] = useState<string | null>(null);
   const [userFeedback, setUserFeedback] = useState<"good" | "issue" | null>(null);
 
+  // Real music track (audiotest.mp3) player state
+  const [musicPlaying, setMusicPlaying] = useState(false);
+  const [musicTime, setMusicTime] = useState(0);
+  const [musicDuration, setMusicDuration] = useState(0);
+  const [musicVolume, setMusicVolume] = useState(0.85);
+  const [musicMuted, setMusicMuted] = useState(false);
+  const [musicChannel, setMusicChannel] = useState<MusicChannel>("BOTH");
+
   const audioContextRef = useRef<AudioContext | null>(null);
   const audioElementRef = useRef<HTMLAudioElement | null>(null);
   const pannerNodeRef = useRef<StereoPannerNode | null>(null);
   const oscNodeRef = useRef<OscillatorNode | null>(null);
   const timerRef = useRef<number | null>(null);
+
+  const musicAudioRef = useRef<HTMLAudioElement | null>(null);
+  const musicPannerRef = useRef<StereoPannerNode | null>(null);
+  const musicConnectedRef = useRef(false);
 
   // Initialize or get AudioContext
   const getAudioContext = useCallback(() => {
@@ -49,8 +69,8 @@ export function SpeakerTester({
     return audioContextRef.current;
   }, []);
 
-  const stopAllAudio = useCallback(() => {
-    // Stop MP3 / WAV
+  const stopTestAndToneAudio = useCallback(() => {
+    // Stop 15s WAV test track
     if (audioElementRef.current) {
       audioElementRef.current.pause();
       audioElementRef.current.currentTime = 0;
@@ -69,9 +89,122 @@ export function SpeakerTester({
     }
     setIsPlaying(false);
     setFreqPlaying(null);
-    setActiveChannel("IDLE");
     setProgressSec(0);
   }, []);
+
+  const stopAllAudio = useCallback(() => {
+    stopTestAndToneAudio();
+    if (musicAudioRef.current) {
+      musicAudioRef.current.pause();
+    }
+    setMusicPlaying(false);
+    setActiveChannel("IDLE");
+  }, [stopTestAndToneAudio]);
+
+  const applyMusicPan = useCallback((ch: MusicChannel) => {
+    const panVal = ch === "LEFT" ? -1 : ch === "RIGHT" ? 1 : 0;
+    if (musicPannerRef.current && audioContextRef.current) {
+      musicPannerRef.current.pan.setValueAtTime(
+        panVal,
+        audioContextRef.current.currentTime
+      );
+    }
+  }, []);
+
+  const toggleMusicPlay = useCallback(() => {
+    const audio = musicAudioRef.current;
+    if (!audio) return;
+
+    if (musicPlaying) {
+      audio.pause();
+      setMusicPlaying(false);
+      setActiveChannel("IDLE");
+      return;
+    }
+
+    stopTestAndToneAudio();
+    const ctx = getAudioContext();
+
+    if (!musicConnectedRef.current && ctx.createStereoPanner) {
+      try {
+        const source = ctx.createMediaElementSource(audio);
+        const panner = ctx.createStereoPanner();
+        musicPannerRef.current = panner;
+        source.connect(panner);
+        panner.connect(ctx.destination);
+        musicConnectedRef.current = true;
+      } catch {
+        // Fallback to native HTMLAudioElement playback without panning
+      }
+    }
+
+    audio.volume = musicMuted ? 0 : musicVolume;
+    applyMusicPan(musicChannel);
+
+    void audio
+      .play()
+      .then(() => {
+        setMusicPlaying(true);
+        setActiveChannel(musicChannel);
+      })
+      .catch(() => {
+        setMusicPlaying(false);
+      });
+  }, [
+    applyMusicPan,
+    getAudioContext,
+    musicChannel,
+    musicMuted,
+    musicPlaying,
+    musicVolume,
+    stopTestAndToneAudio,
+  ]);
+
+  const handleMusicChannelChange = useCallback(
+    (ch: MusicChannel) => {
+      setMusicChannel(ch);
+      applyMusicPan(ch);
+      if (musicPlaying) {
+        setActiveChannel(ch);
+      }
+    },
+    [applyMusicPan, musicPlaying]
+  );
+
+  const handleMusicSeek = useCallback((nextSec: number) => {
+    const audio = musicAudioRef.current;
+    if (!audio) return;
+    audio.currentTime = nextSec;
+    setMusicTime(nextSec);
+  }, []);
+
+  const handleMusicVolumeChange = useCallback((nextVol: number) => {
+    setMusicVolume(nextVol);
+    setMusicMuted(nextVol === 0);
+    if (musicAudioRef.current) {
+      musicAudioRef.current.volume = nextVol;
+    }
+  }, []);
+
+  const toggleMusicMute = useCallback(() => {
+    setMusicMuted((prev) => {
+      const next = !prev;
+      if (musicAudioRef.current) {
+        musicAudioRef.current.volume = next ? 0 : musicVolume;
+      }
+      return next;
+    });
+  }, [musicVolume]);
+
+  const restartMusic = useCallback(() => {
+    const audio = musicAudioRef.current;
+    if (!audio) return;
+    audio.currentTime = 0;
+    setMusicTime(0);
+    if (!musicPlaying) {
+      toggleMusicPlay();
+    }
+  }, [musicPlaying, toggleMusicPlay]);
 
   useEffect(() => {
     return () => stopAllAudio();
@@ -431,6 +564,154 @@ export function SpeakerTester({
           >
             <span>Cả Hai Loa (Stereo)</span>
           </button>
+        </div>
+      </div>
+
+      {/* Real Music Track Player (audiotest.mp3 — preload="none") */}
+      <div className="rounded-2xl border border-line bg-surface p-6 shadow-card space-y-5">
+        <audio
+          ref={musicAudioRef}
+          src="/audio/audiotest.mp3"
+          preload="none"
+          onLoadedMetadata={(e) => {
+            setMusicDuration(e.currentTarget.duration || 0);
+          }}
+          onTimeUpdate={(e) => {
+            setMusicTime(e.currentTarget.currentTime || 0);
+          }}
+          onEnded={() => {
+            setMusicPlaying(false);
+            setActiveChannel("IDLE");
+          }}
+        />
+
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-light text-brand border border-brand/20">
+              <Music className="h-5 w-5" aria-hidden="true" />
+            </div>
+            <div className="min-w-0">
+              <h3 className="font-heading text-sm font-bold text-navy sm:text-base">
+                Nhạc thực tế test chất âm &amp; độ rè loa
+              </h3>
+              <p className="text-xs text-ink-muted">
+                Nghe nhạc thật để kiểm tra độ trong, dải trầm/bổng và phát hiện rè màng loa khi mở âm lượng lớn.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={toggleMusicPlay}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-xs font-semibold text-ink-inverse shadow-sm hover:bg-brand-hover transition-colors"
+            >
+              {musicPlaying ? (
+                <>
+                  <Pause className="h-4 w-4" aria-hidden="true" />
+                  <span>Tạm dừng</span>
+                </>
+              ) : (
+                <>
+                  <Play className="h-4 w-4 fill-current" aria-hidden="true" />
+                  <span>Phát nhạc test</span>
+                </>
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={restartMusic}
+              aria-label="Phát lại từ đầu"
+              title="Phát lại từ đầu"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-ink-body hover:border-brand hover:text-brand transition-colors"
+            >
+              <RotateCcw className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+
+        {/* Seek bar + time */}
+        <div className="space-y-2 rounded-xl border border-line-subtle bg-surface-subtle p-4">
+          <div className="flex items-center gap-3">
+            <span className="font-mono text-xs font-semibold text-navy tabular-nums w-11 shrink-0">
+              {formatAudioTime(musicTime)}
+            </span>
+            <input
+              type="range"
+              aria-label="Tua đoạn nhạc test loa"
+              min={0}
+              max={musicDuration || 100}
+              step={0.5}
+              value={musicDuration > 0 ? Math.min(musicTime, musicDuration) : 0}
+              disabled={musicDuration === 0}
+              onChange={(e) => handleMusicSeek(Number(e.target.value))}
+              className="h-2 flex-1 cursor-pointer accent-brand disabled:cursor-not-allowed disabled:opacity-50"
+            />
+            <span className="font-mono text-xs text-ink-muted tabular-nums w-11 text-right shrink-0">
+              {musicDuration > 0 ? formatAudioTime(musicDuration) : "--:--"}
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-line-subtle">
+            {/* Stereo channel panning for music track */}
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-medium text-ink-muted">Kênh phát:</span>
+              {(
+                [
+                  { id: "LEFT", label: "Chỉ Loa Trái" },
+                  { id: "BOTH", label: "Cả Hai Loa" },
+                  { id: "RIGHT", label: "Chỉ Loa Phải" },
+                ] as const
+              ).map((opt) => {
+                const active = musicChannel === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => handleMusicChannelChange(opt.id)}
+                    className={cn(
+                      "min-h-10 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors",
+                      active
+                        ? "border-brand bg-brand text-ink-inverse"
+                        : "border-line bg-surface text-ink-body hover:border-brand/40"
+                    )}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Volume slider */}
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={toggleMusicMute}
+                aria-label={musicMuted ? "Bật tiếng" : "Tắt tiếng"}
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-surface text-ink-body hover:border-brand hover:text-brand transition-colors"
+              >
+                {musicMuted || musicVolume === 0 ? (
+                  <VolumeX className="h-4 w-4" aria-hidden="true" />
+                ) : (
+                  <Volume2 className="h-4 w-4" aria-hidden="true" />
+                )}
+              </button>
+              <input
+                type="range"
+                aria-label="Âm lượng nhạc test"
+                min={0}
+                max={1}
+                step={0.05}
+                value={musicMuted ? 0 : musicVolume}
+                onChange={(e) => handleMusicVolumeChange(Number(e.target.value))}
+                className="h-2 w-24 cursor-pointer accent-brand"
+              />
+              <span className="font-mono text-xs text-ink-muted tabular-nums w-9 text-right">
+                {Math.round((musicMuted ? 0 : musicVolume) * 100)}%
+              </span>
+            </div>
+          </div>
         </div>
       </div>
 
