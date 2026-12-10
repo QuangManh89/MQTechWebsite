@@ -199,7 +199,7 @@ export const SEED_PRICING = [
   { tabCategory: "laptop-macbook", serviceName: "Sửa mạch nguồn / IC sạc / Lỗi không lên hình Laptop", priceText: "Chỉ từ 350.000đ", duration: "2 - 4 giờ", warranty: "3 - 6 tháng", sortOrder: 2 },
   { tabCategory: "laptop-macbook", serviceName: "Thay bàn phím Laptop Windows (Dell, HP, Asus, Lenovo...)", priceText: "Chỉ từ 280.000đ", duration: "30 - 45 phút", warranty: "6 - 12 tháng", sortOrder: 3 },
   { tabCategory: "laptop-macbook", serviceName: "Thay Pin Laptop chính hãng / OEM chuẩn dung lượng", priceText: "Chỉ từ 450.000đ", duration: "20 - 30 phút", warranty: "6 - 12 tháng", sortOrder: 4 },
-  { tabCategory: "laptop-macbook", serviceName: "Thay màn hình Laptop FHD IPS / Tần số quét cao", priceText: "Chỉ từ 950.000đ", duration: "30 - 60 phút", warranty: "6 - 12 tháng", sortOrder: 5 },
+  { tabCategory: "laptop-macbook", serviceName: "Thay màn hình Laptop FHD IPS / Tần số quét cao", priceText: "Chỉ từ 950.000đ", duration: "30 - 60 phút", warranty: "3 - 6 tháng", sortOrder: 5 },
   { tabCategory: "laptop-macbook", serviceName: "Sửa nguồn MacBook Air / Pro (Intel & M1/M2/M3)", priceText: "Chỉ từ 650.000đ", duration: "Trong ngày", warranty: "3 - 6 tháng", sortOrder: 6 },
   { tabCategory: "laptop-macbook", serviceName: "Thay Pin MacBook Air / Pro chuẩn Apple", priceText: "Chỉ từ 1.150.000đ", duration: "45 - 60 phút", warranty: "6 - 12 tháng", sortOrder: 7 },
 

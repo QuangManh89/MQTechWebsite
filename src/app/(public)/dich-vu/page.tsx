@@ -3,7 +3,7 @@ import { getPublishedServices, getSiteSettings } from "@/lib/site-data";
 import { ServiceFilterGrid } from "@/components/services/ServiceFilterGrid";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Dịch Vụ Sửa Máy Tính, Laptop, MacBook & Build PC BMT",

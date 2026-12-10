@@ -11,7 +11,7 @@ import { getActivePricing, getSiteSettings } from "@/lib/site-data";
 import { PricingTabs } from "@/components/pricing/PricingTabs";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Bảng Giá Sửa Máy Tính, Laptop, MacBook & Vệ Sinh BMT",

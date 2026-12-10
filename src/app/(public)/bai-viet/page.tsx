@@ -3,7 +3,7 @@ import { getPublishedPosts } from "@/lib/site-data";
 import { BlogExplorer } from "@/components/blog/BlogExplorer";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Kiến Thức Công Nghệ & Thủ Thuật Máy Tính",

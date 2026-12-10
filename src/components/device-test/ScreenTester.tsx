@@ -327,7 +327,7 @@ export function ScreenTester({
               <span>Phát hiện lỗi tấm nền / cáp màn hình</span>
             </p>
             <p className="leading-relaxed">
-              MQTech nhận thay màn hình Laptop HD, FHD, IPS, 2K/144Hz chính hãng lấy ngay 30 - 45 phút, bảo hành 6 - 12 tháng tại Buôn Ma Thuột.
+              MQTech nhận thay màn hình Laptop HD, FHD, IPS, 2K/144Hz chính hãng lấy ngay 30 - 45 phút, bảo hành 3 - 6 tháng tại Buôn Ma Thuột.
             </p>
           </div>
           <Link

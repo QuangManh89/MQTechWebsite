@@ -124,10 +124,12 @@ export function LiveStoreStatusBadge({
 
   return (
     <div
+      suppressHydrationWarning
       className={`inline-flex max-w-full items-center gap-2.5 rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors ${style.badge}`}
     >
       <span
         aria-hidden="true"
+        suppressHydrationWarning
         className={`h-2 w-2 shrink-0 rounded-full ${style.dot}`}
       />
       <span className="truncate" suppressHydrationWarning>

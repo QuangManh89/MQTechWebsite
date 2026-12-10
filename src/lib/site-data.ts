@@ -24,7 +24,7 @@ const DEFAULT_SITE_SETTINGS: typeof siteSettings.$inferSelect = {
   messengerUrl: "https://m.me/suamaytinhbmt",
   email: "manhquang89@gmail.com",
   address: "Đường Võ Thị Sáu, P. Tân Lập, TP. Buôn Ma Thuột, Đắk Lắk",
-  workingHours: "07:30 - 20:00 (Thứ 2 - Chủ Nhật)",
+  workingHours: "08:00 - 19:00 (Thứ 2 - Thứ 7)",
   siteUrl: "https://suamaytinhbmt.id.vn",
   isOpen: true,
   todayReceivedCount: 18,

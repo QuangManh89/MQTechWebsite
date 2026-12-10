@@ -12,7 +12,7 @@ import { getSiteSettings } from "@/lib/site-data";
 import { ContactFormClient } from "@/components/contact/ContactFormClient";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Liên Hệ & Chỉ Đường - MQTech Computer Service BMT",
