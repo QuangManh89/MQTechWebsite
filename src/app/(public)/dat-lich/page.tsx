@@ -23,6 +23,13 @@ export const metadata: Metadata = {
     locale: "vi_VN",
     images: [{ url: "/brand/og-banner.png", width: 1200, height: 630 }],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Đặt Lịch Sửa Máy Tính Tại Nhà BMT & Tại Tiệm | MQTech BMT",
+    description:
+      "Đặt lịch sửa chữa Laptop, MacBook, PC tại nhà Buôn Ma Thuột hoặc mang máy đến MQTech chỉ trong 60 giây. Giảm ngay 50.000đ khi đặt online.",
+    images: ["/brand/og-banner.png"],
+  },
 };
 
 export default async function BookingPage({

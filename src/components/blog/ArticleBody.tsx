@@ -460,12 +460,17 @@ export function ArticleBody({
 
             // Check for Numbered / Ordered Lists (1. 2. 3.)
             if (block.split("\n").every((line) => /^\d+\.\s+/.test(line.trim()))) {
+              const firstNumMatch = block.trim().match(/^(\d+)\.\s+/);
+              const startNum = firstNumMatch ? Number(firstNumMatch[1]) : 1;
               const items = block
                 .split("\n")
                 .map((l) => l.replace(/^\d+\.\s+/, "").trim())
                 .filter(Boolean);
               return (
-                <ol className="my-4 space-y-2 pl-5 list-decimal text-ink-body">
+                <ol
+                  start={startNum}
+                  className="my-4 space-y-2 pl-5 list-decimal text-ink-body"
+                >
                   {items.map((item, itemIdx) => (
                     <li key={itemIdx} className="leading-relaxed">
                       {renderInlineFormatting(item)}

@@ -22,6 +22,13 @@ export const metadata: Metadata = {
     locale: "vi_VN",
     images: [{ url: "/brand/og-banner.png", width: 1200, height: 630 }],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Kiến Thức Công Nghệ & Thủ Thuật Máy Tính | MQTech BMT",
+    description:
+      "Chia sẻ kinh nghiệm bảo dưỡng laptop, khắc phục lỗi Windows, nâng cấp SSD/RAM và mẹo dùng máy tính bền bỉ từ MQTech BMT.",
+    images: ["/brand/og-banner.png"],
+  },
 };
 
 export default async function BlogPage() {

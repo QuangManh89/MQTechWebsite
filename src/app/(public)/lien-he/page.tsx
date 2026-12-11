@@ -31,6 +31,13 @@ export const metadata: Metadata = {
     locale: "vi_VN",
     images: [{ url: "/brand/og-banner.png", width: 1200, height: 630 }],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Liên Hệ & Chỉ Đường - MQTech Computer Service BMT",
+    description:
+      "Liên hệ MQTech - Sửa Máy Tính Tại Nhà BMT tại Đường Võ Thị Sáu, P. Tân Lập, TP. Buôn Ma Thuột, Đắk Lắk. Thường có mặt 15 - 30 phút nội thành BMT. Hotline/Zalo 0987 482 573.",
+    images: ["/brand/og-banner.png"],
+  },
 };
 
 export default async function ContactPage() {
@@ -149,14 +156,16 @@ export default async function ContactPage() {
 
               <div className="rounded-2xl bg-navy p-6 text-ink-inverse shadow-card space-y-4">
                 <h2 className="font-heading text-lg font-bold text-ink-inverse">
-                  Khu vực phục vụ siêu tốc tại Buôn Ma Thuột
+                  Khu vực phục vụ tận nhà tại Buôn Ma Thuột
                 </h2>
                 <p className="text-sm text-ink-inverse-muted leading-relaxed">
                   Thường có mặt tận nhà trong 15 - 30 phút tại nội thành{" "}
                   <strong className="text-ink-inverse">Phường Tân Lập</strong>,{" "}
-                  <strong className="text-ink-inverse">Phường Tân An</strong> và
-                  các phường trung tâm{" "}
-                  <strong className="text-ink-inverse">TP. Buôn Ma Thuột</strong>.
+                  <strong className="text-ink-inverse">Phường Tân An</strong>,{" "}
+                  <strong className="text-ink-inverse">Phường Buôn Ma Thuột</strong>,{" "}
+                  <strong className="text-ink-inverse">Phường Thành Nhất</strong>{" "}
+                  và các khu vực lân cận{" "}
+                  <strong className="text-ink-inverse">Đắk Lắk</strong>.
                 </p>
                 <a
                   href={mapsUrl}

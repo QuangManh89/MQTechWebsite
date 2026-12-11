@@ -104,7 +104,7 @@ export async function generateMetadata({
     openGraph: {
       type: "article",
       locale: "vi_VN",
-      siteName: settings.brandName,
+      siteName: "MQTech - Sửa Máy Tính Tại Nhà BMT",
       url: canonicalUrl,
       title: renderedTitle,
       description: metaDescription,

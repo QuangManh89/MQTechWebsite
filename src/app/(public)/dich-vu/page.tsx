@@ -22,6 +22,13 @@ export const metadata: Metadata = {
     locale: "vi_VN",
     images: [{ url: "/brand/og-banner.png", width: 1200, height: 630 }],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Dịch Vụ Sửa Máy Tính, Laptop, MacBook & Build PC BMT | MQTech BMT",
+    description:
+      "Danh mục dịch vụ sửa máy tính tại nhà Buôn Ma Thuột, sửa Laptop, MacBook, Build PC, vệ sinh nâng cấp RAM/SSD và bảo trì IT doanh nghiệp.",
+    images: ["/brand/og-banner.png"],
+  },
 };
 
 export default async function ServicesPage() {

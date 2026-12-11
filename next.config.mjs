@@ -60,6 +60,11 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: "/index",
+        destination: "/",
+        permanent: true,
+      },
+      {
         source: "/device-test",
         destination: "/kiem-tra-may-tinh",
         permanent: true,

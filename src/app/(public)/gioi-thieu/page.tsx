@@ -24,6 +24,13 @@ export const metadata: Metadata = {
     locale: "vi_VN",
     images: [{ url: "/brand/og-banner.png", width: 1200, height: 630 }],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Về Chúng Tôi - MQTech Computer Service BMT",
+    description:
+      "Tìm hiểu về MQTech - Sửa Máy Tính Tại Nhà BMT tại Buôn Ma Thuột, Đắk Lắk: trang thiết bị kỹ thuật, đội ngũ tận tâm và phương châm phục vụ.",
+    images: ["/brand/og-banner.png"],
+  },
 };
 
 const LAB_TOOLS = [

@@ -46,7 +46,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(baseUrl),
     alternates: {
-      canonical: "./",
       types: {
         "application/rss+xml": `${baseUrl}/feed.xml`,
       },
@@ -70,8 +69,8 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       type: "website",
       locale: "vi_VN",
-      url: baseUrl,
-      siteName: settings.brandName,
+      url: `${baseUrl}/`,
+      siteName: "MQTech - Sửa Máy Tính Tại Nhà BMT",
       title: defaultTitle,
       description: defaultDescription,
       images: [{ url: "/brand/og-banner.png", width: 1200, height: 630 }],

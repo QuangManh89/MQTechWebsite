@@ -30,6 +30,13 @@ export const metadata: Metadata = {
       "Bảng giá niêm yết công khai dịch vụ sửa Laptop, MacBook, Build PC, vệ sinh tra keo và sửa máy tính tại nhà Buôn Ma Thuột.",
     images: [{ url: "/brand/og-banner.png", width: 1200, height: 630 }],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Bảng Giá Sửa Máy Tính, Laptop, MacBook & Vệ Sinh BMT | MQTech BMT",
+    description:
+      "Bảng giá niêm yết công khai dịch vụ sửa Laptop, MacBook, Build PC, vệ sinh tra keo và sửa máy tính tại nhà Buôn Ma Thuột.",
+    images: ["/brand/og-banner.png"],
+  },
 };
 
 export default async function PricingPage() {

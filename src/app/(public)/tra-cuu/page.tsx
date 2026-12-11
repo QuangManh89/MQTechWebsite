@@ -21,6 +21,13 @@ export const metadata: Metadata = {
     locale: "vi_VN",
     images: [{ url: "/brand/og-banner.png", width: 1200, height: 630 }],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Tra Cứu Tiến Độ Sửa Chữa & Bảo Hành Điện Tử | MQTech BMT",
+    description:
+      "Tra cứu nhanh trạng thái sửa chữa máy tính, laptop và thời hạn bảo hành điện tử tại MQTech Buôn Ma Thuột bằng Mã phiếu hoặc Số điện thoại.",
+    images: ["/brand/og-banner.png"],
+  },
 };
 
 export default async function LookupPage({

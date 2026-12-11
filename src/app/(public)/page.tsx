@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -30,14 +31,20 @@ import { ResponsiveImage } from "@/components/ui/ResponsiveImage";
 
 export const revalidate = 300;
 
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://suamaytinhbmt.id.vn/",
+  },
+};
+
 const MARQUEE_ITEMS = [
   "Thường có mặt 15 – 30 phút tại nội thành Buôn Ma Thuột",
-  "Chẩn đoán miễn phí 100%",
-  "Linh kiện chính hãng 100%",
+  "Chẩn đoán miễn phí tại cửa hàng",
+  "Linh kiện chính hãng & zin OEM chuẩn",
   "Báo đúng giá, không phát sinh",
   "Quan sát sửa chữa trực tiếp",
   "Bảo hành điện tử 1 đổi 1",
-  "Không sửa không thu phí kiểm tra",
+  "Không sửa không thu phí tại tiệm",
 ];
 
 const COMMITMENTS = [
@@ -54,7 +61,7 @@ const COMMITMENTS = [
   {
     icon: Tag,
     title: "Báo đúng giá",
-    desc: "Bảng giá niêm yết công khai. Kiểm tra báo lỗi và chi phí trước khi làm — không đồng ý không tốn phí.",
+    desc: "Bảng giá niêm yết công khai. Miễn phí kiểm tra tại cửa hàng; tại nhà nội thành miễn phí kiểm tra khi sửa (không sửa chỉ phụ thu 50.000đ phí đi lại).",
   },
   {
     icon: HeartHandshake,
@@ -95,11 +102,11 @@ const TESTIMONIALS = [
     name: "Anh Hoàng Phúc",
     role: "Kinh doanh tự do • P. Tân Lập, BMT",
     quote:
-      "Máy tính văn phòng bị tắt nguồn đột ngột, gọi MQTech chưa tới 25 phút đã có bạn kỹ thuật qua kiểm tra tại nhà. Thay nguồn mới gọn gàng, giá rõ ràng.",
+      "Máy tính văn phòng bị tắt nguồn đột ngột, gọi MQTech khoảng 20–25 phút đã có bạn kỹ thuật qua kiểm tra tại nhà. Thay nguồn mới gọn gàng, giá rõ ràng.",
   },
   {
     name: "Chị Thu Trang",
-    role: "Kế toán • P. Tân Lợi, BMT",
+    role: "Kế toán • Khu vực Tân Lợi (P. Buôn Ma Thuột)",
     quote:
       "Laptop công ty chạy rất chậm, tưởng phải mua máy mới. Được MQTech tư vấn nâng SSD và vệ sinh hết chưa tới 700k, giờ mở phần mềm kế toán vèo vèo.",
   },
@@ -126,9 +133,9 @@ const FAQ_ITEMS: FaqItem[] = [
   },
   {
     id: "faq-2",
-    question: "Kiểm tra máy tại cửa hàng có mất phí không?",
+    question: "Kiểm tra máy tại cửa hàng và tại nhà có mất phí không?",
     answer:
-      "Hoàn toàn miễn phí 100% tại cửa hàng. Kỹ thuật viên kiểm tra, báo lỗi và báo giá chi tiết trước — nếu bạn chưa muốn sửa sẽ không tốn bất kỳ chi phí nào.",
+      "Tại cửa hàng: hoàn toàn miễn phí 100%, kỹ thuật viên kiểm tra, báo lỗi và báo giá trước — bạn không đồng ý sửa sẽ không tốn bất kỳ chi phí nào. Tại nhà nội thành BMT: miễn phí kiểm tra khi đồng ý sửa; nếu kỹ thuật viên đã qua tận nơi kiểm tra nhưng bạn chưa sửa, chỉ phụ thu 50.000đ phí đi lại.",
   },
   {
     id: "faq-3",
@@ -300,9 +307,9 @@ export default async function HomePage() {
               </h1>
 
               <p className="max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg break-words">
-                {settings.slogan} Kiểm tra miễn phí, báo đúng giá trước khi làm,
-                hỗ trợ sửa máy tính tại nhà nhanh chóng khu vực TP. Buôn Ma
-                Thuột.
+                {settings.slogan} Miễn phí kiểm tra tại cửa hàng, báo đúng giá
+                trước khi làm, hỗ trợ sửa máy tính tại nhà nhanh chóng khu vực
+                TP. Buôn Ma Thuột.
               </p>
 
               <div className="flex flex-wrap items-center gap-3.5 pt-1">
@@ -348,7 +355,7 @@ export default async function HomePage() {
                     className="h-4 w-4 shrink-0 text-status-success-solid"
                     aria-hidden="true"
                   />
-                  <span>Kiểm tra miễn phí</span>
+                  <span>Miễn phí kiểm tra tại tiệm</span>
                 </li>
                 <li className="inline-flex items-center gap-1.5">
                   <CheckCircle2
@@ -399,7 +406,7 @@ export default async function HomePage() {
                       Miễn phí
                     </p>
                     <p className="text-ink-inverse-muted mt-0.5">
-                      Kiểm tra &amp; báo giá trước
+                      Kiểm tra tại tiệm &amp; khi sửa
                     </p>
                   </div>
                   <div>
@@ -798,8 +805,8 @@ export default async function HomePage() {
                 tiếp quy trình tháo lắp, vệ sinh tra keo tản nhiệt hoặc nâng cấp SSD/RAM lấy liền.
               </p>
               <p>
-                Mọi hạng mục đều được kiểm tra miễn phí và thông báo chi phí rõ ràng trước khi làm —
-                bạn có thể xem trước{" "}
+                Mọi hạng mục đều được kiểm tra miễn phí tại cửa hàng (tại nhà nội thành miễn phí
+                kiểm tra khi sửa) và thông báo chi phí rõ ràng trước khi làm — bạn có thể xem trước{" "}
                 <strong className="font-semibold text-navy">bảng giá niêm yết công khai</strong>{" "}
                 hoặc tự chẩn đoán nhanh bàn phím, màn hình, loa, micro qua công cụ{" "}
                 <strong className="font-semibold text-navy">kiểm tra máy tính online</strong> miễn
@@ -933,8 +940,8 @@ export default async function HomePage() {
                   Máy đang gặp sự cố? Để MQTech BMT lo!
                 </h2>
                 <p className="text-sm text-ink-inverse-muted sm:text-base">
-                  Kiểm tra miễn phí, báo giá trước khi làm. Đặt lịch online giảm
-                  ngay{" "}
+                  Miễn phí kiểm tra tại tiệm, báo giá rõ ràng trước khi làm. Đặt
+                  lịch online giảm ngay{" "}
                   <span className="font-mono font-bold text-brand-glow">
                     {settings.bookingDiscount}
                   </span>{" "}

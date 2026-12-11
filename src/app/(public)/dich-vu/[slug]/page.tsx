@@ -76,6 +76,7 @@ function getRelatedPostsForService<
     matchesService: boolean;
     categoryKeywords: string[];
     slugKeywords: string[];
+    prioritySlugs?: string[];
   }> = [
     {
       matchesService:
@@ -134,6 +135,7 @@ function getRelatedPostsForService<
       matchesService: sSlug.includes("sua-macbook") || sSlug.includes("macbook"),
       categoryKeywords: ["macbook"],
       slugKeywords: ["macbook", "macos", "apple"],
+      prioritySlugs: ["thay-pin-macbook-bmt-bang-gia-lay-lien"],
     },
     {
       matchesService:
@@ -149,6 +151,10 @@ function getRelatedPostsForService<
         "sac",
         "wifi",
         "no-signal",
+      ],
+      prioritySlugs: [
+        "thay-pin-laptop-buon-ma-thuot",
+        "thay-man-hinh-laptop-buon-ma-thuot",
       ],
     },
     {
@@ -200,6 +206,9 @@ function getRelatedPostsForService<
     let score = 0;
 
     for (const rule of activeRules) {
+      if (rule.prioritySlugs?.includes(pSlug)) {
+        score += 25;
+      }
       for (const kw of rule.categoryKeywords) {
         if (pCategory.includes(kw)) score += 4;
       }
@@ -247,22 +256,22 @@ function getServiceAeoContent(
 
   if (s === "sua-may-tinh-tai-nha-bmt") {
     return {
-      directAnswer: `${settings.brandName} cung cấp dịch vụ sửa máy tính, laptop và PC tại nhà trên toàn TP. Buôn Ma Thuột (${hours}). Kỹ thuật viên thường có mặt tận nơi trong 15 - 30 phút tại khu vực nội thành (Tân Lập, Tân Lợi, Tân An, Tự An, Ea Tam, Thắng Lợi và lân cận); kiểm tra miễn phí, báo giá trước (${priceText}), bảo hành ${service.warranty}. Hotline/Zalo: ${settings.hotline}.`,
+      directAnswer: `${settings.brandName} cung cấp dịch vụ sửa máy tính, laptop và PC tại nhà trên toàn TP. Buôn Ma Thuột (${hours}). Kỹ thuật viên thường có mặt tận nơi trong 15 - 30 phút tại khu vực nội thành (Phường Tân Lập, Phường Tân An, Phường Buôn Ma Thuột, Phường Thành Nhất, Phường Ea Kao và khu vực lân cận); miễn phí kiểm tra khi sửa, báo giá trước (${priceText}), bảo hành ${service.warranty}. Hotline/Zalo: ${settings.hotline}.`,
       faqs: [
         {
           id: "tn-1",
           question: "MQTech có hỗ trợ sửa máy tính tại nhà ở những phường nào tại Buôn Ma Thuột?",
-          answer: `Kỹ thuật viên MQTech xuất phát từ ${settings.address}, phục vụ tận nhà khắp TP. Buôn Ma Thuột gồm Tân Lập, Tân Lợi, Tân An, Tân Thành, Tự An, Thắng Lợi, Ea Tam, Khánh Xuân, Thành Nhất và các khu vực lân cận. Thời gian di chuyển thường khoảng 15 - 30 phút tại nội thành sau khi xác nhận lịch.`,
+          answer: `Kỹ thuật viên MQTech xuất phát từ ${settings.address}, phục vụ tận nhà khắp TP. Buôn Ma Thuột gồm Phường Tân Lập, Phường Tân An, Phường Buôn Ma Thuột (gồm khu vực Tân Lợi, Tự An, Tân Thành, Thành Công, Tân Tiến cũ), Phường Thành Nhất (gồm khu vực Khánh Xuân cũ), Phường Ea Kao và các khu vực lân cận. Thời gian di chuyển thường khoảng 15 - 30 phút tại nội thành sau khi xác nhận lịch.`,
         },
         {
           id: "tn-2",
           question: "Sửa máy tính tại nhà có bị tính phí kiểm tra nếu không sửa không?",
-          answer: `MQTech kiểm tra chẩn đoán lỗi và báo giá minh bạch trước khi thực hiện. Nếu khách hàng ở khu vực nội thành BMT chỉ cần kiểm tra cơ bản hoặc chọn sửa ngay tại chỗ, phí kiểm tra được miễn phí 100%; không có chi phí ẩn hay tự ý thay linh kiện.`,
+          answer: `Tại cửa hàng MQTech: hoàn toàn miễn phí kiểm tra 100%, không sửa không tốn phí. Khi gọi kỹ thuật viên qua tận nhà nội thành BMT: miễn phí kiểm tra nếu bạn đồng ý sửa; trường hợp kỹ thuật viên đã qua tận nơi kiểm tra nhưng bạn chưa muốn sửa, chỉ phụ thu 50.000đ phí đi lại — báo giá minh bạch trước khi làm, không chi phí ẩn.`,
         },
         {
           id: "tn-3",
           question: "Những lỗi nào có thể sửa lấy liền ngay tại nhà mà không cần mang máy về tiệm?",
-          answer: "Hơn 85% sự cố phổ biến được xử lý dứt điểm ngay tại chỗ trong 30 - 60 phút: cài Windows 10/11, cài Office/phần mềm đồ họa, sửa lỗi mất Wi-Fi, không kết nối máy in mạng LAN, máy chạy chậm 100% disk, thay RAM/SSD, thay bàn phím, thay pin và vệ sinh tra keo tản nhiệt.",
+          answer: "Phần lớn các sự cố phổ biến có thể xử lý dứt điểm ngay tại chỗ trong 30 - 60 phút: cài Windows 10/11, cài Office/phần mềm đồ họa, sửa lỗi mất Wi-Fi, không kết nối máy in mạng LAN, máy chạy chậm 100% disk, thay RAM/SSD, thay bàn phím, thay pin và vệ sinh tra keo tản nhiệt.",
         },
         {
           id: "tn-4",
@@ -421,9 +430,9 @@ interface ServiceSeoOverride {
 
 const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
   "sua-may-tinh-tai-nha-bmt": {
-    title: "Sửa Máy Tính Tận Nơi: Lỗi Mạng, Nguồn, Win",
+    title: "Sửa Máy Tính Tận Nơi Buôn Ma Thuột: Mạng, Win",
     description:
-      "Sửa máy tính tận nơi nội thành Buôn Ma Thuột: xử lý lỗi mạng LAN, máy in, nguồn PC, cài Win. Kiểm tra miễn phí, báo giá trước. Gọi 0987 482 573.",
+      "Sửa máy tính tận nơi nội thành Buôn Ma Thuột: xử lý lỗi mạng LAN, máy in, nguồn PC, cài Win. Báo giá trước, miễn phí kiểm tra khi sửa. Gọi 0987 482 573.",
     h1: "Sửa Máy Tính Tận Nơi Tại Buôn Ma Thuột — Cài Win, Mạng & Phần Cứng",
   },
   "sua-laptop-windows": {
@@ -506,7 +515,7 @@ export async function generateMetadata({
     openGraph: {
       type: "website",
       locale: "vi_VN",
-      siteName: settings.brandName,
+      siteName: "MQTech - Sửa Máy Tính Tại Nhà BMT",
       url: canonicalUrl,
       title: fullSocialTitle,
       description: metaDescription,
@@ -792,6 +801,27 @@ export default async function ServiceDetailPage({
                       </span>
                     </div>
                   ))}
+                </div>
+              )}
+              {service.slug === "sua-laptop-windows" && (
+                <div className="mt-5 rounded-xl border border-line bg-surface-subtle p-4 text-xs leading-relaxed text-ink-body space-y-1.5">
+                  <p className="font-semibold text-navy">
+                    Tham khảo bảng giá chi tiết theo dòng máy:
+                  </p>
+                  <div className="flex flex-wrap gap-x-4 gap-y-1">
+                    <Link
+                      href="/bai-viet/thay-pin-laptop-buon-ma-thuot"
+                      className="font-semibold text-brand hover:underline"
+                    >
+                      Bảng giá thay pin laptop (từ 400.000đ) →
+                    </Link>
+                    <Link
+                      href="/bai-viet/thay-man-hinh-laptop-buon-ma-thuot"
+                      className="font-semibold text-brand hover:underline"
+                    >
+                      Bảng giá thay màn hình laptop →
+                    </Link>
+                  </div>
                 </div>
               )}
               <p className="mt-6 rounded-xl bg-brand-light px-4 py-3 text-xs text-ink-body">
