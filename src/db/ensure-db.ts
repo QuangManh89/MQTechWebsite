@@ -26,7 +26,7 @@ CREATE TABLE IF NOT EXISTS site_settings (
   zalo_url TEXT NOT NULL DEFAULT 'https://zalo.me/0987482573',
   facebook_url TEXT NOT NULL DEFAULT 'https://www.facebook.com/suamaytinhbmt',
   messenger_url TEXT NOT NULL DEFAULT 'https://m.me/suamaytinhbmt',
-  email TEXT NOT NULL DEFAULT 'manhquang89@gmail.com',
+  email TEXT NOT NULL DEFAULT 'lienhe@suamaytinhbmt.id.vn',
   address TEXT NOT NULL DEFAULT 'Đường Võ Thị Sáu, P. Tân Lập, TP. Buôn Ma Thuột, Đắk Lắk',
   working_hours TEXT NOT NULL DEFAULT '07:30 - 20:00 (Thứ 2 - Chủ Nhật)',
   site_url TEXT NOT NULL DEFAULT 'https://suamaytinhbmt.id.vn',

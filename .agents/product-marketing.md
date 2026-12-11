@@ -9,7 +9,7 @@
 **Hotline / Zalo:** `0987 482 573` (`https://zalo.me/0987482573`)
 **Facebook Fanpage:** `https://www.facebook.com/suamaytinhbmt`
 **YouTube Channel:** `https://www.youtube.com/@mqtechbmt`
-**Email:** `manhquang89@gmail.com`
+**Email:** `lienhe@suamaytinhbmt.id.vn`
 **Working Hours:** `08:00 - 19:00 (Thứ 2 - 7)`
 **One-liner:** Dịch vụ sửa máy tính, laptop, MacBook tận nhà và chuẩn phòng Lab tại TP. Buôn Ma Thuột — có mặt 15–20 phút, báo giá công khai, quan sát trực tiếp và bảo hành điện tử.
 **What it does:** MQTech chẩn đoán, sửa chữa phần cứng/phần mềm, vệ sinh tra keo tản nhiệt, nâng cấp RAM/SSD, lắp ráp PC theo yêu cầu và bảo trì IT định kỳ cho cá nhân, sinh viên và doanh nghiệp tại Buôn Ma Thuột, Đắk Lắk. Khách hàng có thể đặt lịch trực tuyến (giảm 50.000đ), tự kiểm tra phần cứng miễn phí trên web và tra cứu lịch sử bảo hành điện tử bất kỳ lúc nào.
@@ -21,7 +21,7 @@
 3. **Sửa MacBook Air / Pro (Intel & Apple Silicon M1/M2/M3):** Từ 550.000đ (sửa nguồn/vào nước từ 650.000đ, thay pin từ 1.150.000đ, cài macOS 200.000đ) • Bảo hành 3–12 tháng.
 4. **Sửa PC & Build máy bộ theo yêu cầu (Văn phòng, Gaming, Đồ họa):** Sửa lỗi từ 150.000đ, thay PSU từ 550.000đ, build PC văn phòng từ 5.500.000đ • Bảo hành 3–36 tháng.
 5. **Vệ sinh & tra keo tản nhiệt chuẩn Lab (Arctic MX-4/MX-6, Thermal Grizzly):** Laptop văn phòng 120.000đ, PC để bàn 150.000đ, Laptop Gaming/MacBook 180.000đ • Bảo hành 1 tháng.
-6. **Nâng cấp RAM, ổ cứng SSD & linh kiện chính hãng:** Từ 380.000đ (RAM 8GB/16GB từ 420.000đ, SSD 256GB từ 550.000đ, SSD 512GB NVMe từ 950.000đ, kèm sao lưu dữ liệu) • Bảo hành 36 tháng (1 đổi 1).
+6. **Nâng cấp RAM, ổ cứng SSD & linh kiện chính hãng:** Từ 650.000đ (SSD 256GB SATA 650.000đ–850.000đ, SSD 256GB NVMe 850.000đ–1.150.000đ, SSD 512GB NVMe 1.150.000đ–1.550.000đ, RAM 8GB DDR4 650.000đ–850.000đ, RAM 16GB DDR4/DDR5 1.150.000đ–1.650.000đ, kèm sao lưu dữ liệu) • Bảo hành 36 tháng (1 đổi 1).
 7. **Cài đặt Windows, macOS, phần mềm đồ họa & sửa mạng LAN/WiFi/máy in tại nhà:** Cài Win + Office 150.000đ, phần mềm đồ họa/kỹ thuật 150.000đ–250.000đ, sửa mạng/máy in 120.000đ • Hỗ trợ từ xa 1 tháng.
 8. **Bảo trì hệ thống IT công ty & phòng máy BMT:** Từ 80.000đ/máy/tháng (gói văn phòng 5–15 máy từ 800.000đ/tháng, xử lý đột xuất 150.000đ/lượt) • Cam kết SLA 30 phút.
 

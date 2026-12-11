@@ -18,7 +18,7 @@ export const siteSettings = pgTable("site_settings", {
   zaloUrl: text("zalo_url").notNull().default("https://zalo.me/0987482573"),
   facebookUrl: text("facebook_url").notNull().default("https://www.facebook.com/suamaytinhbmt"),
   messengerUrl: text("messenger_url").notNull().default("https://m.me/suamaytinhbmt"),
-  email: text("email").notNull().default("manhquang89@gmail.com"),
+  email: text("email").notNull().default("lienhe@suamaytinhbmt.id.vn"),
   address: text("address").notNull().default("Đường Võ Thị Sáu, P. Tân Lập, TP. Buôn Ma Thuột, Đắk Lắk"),
   workingHours: text("working_hours").notNull().default("07:30 - 20:00 (Thứ 2 - Chủ Nhật)"),
   siteUrl: text("site_url").notNull().default(""),

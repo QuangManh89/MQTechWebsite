@@ -22,7 +22,7 @@ const DEFAULT_SITE_SETTINGS: typeof siteSettings.$inferSelect = {
   zaloUrl: "https://zalo.me/0987482573",
   facebookUrl: "https://www.facebook.com/suamaytinhbmt",
   messengerUrl: "https://m.me/suamaytinhbmt",
-  email: "manhquang89@gmail.com",
+  email: "lienhe@suamaytinhbmt.id.vn",
   address: "Đường Võ Thị Sáu, P. Tân Lập, TP. Buôn Ma Thuột, Đắk Lắk",
   workingHours: "08:00 - 19:00 (Thứ 2 - Thứ 7)",
   siteUrl: "https://suamaytinhbmt.id.vn",
