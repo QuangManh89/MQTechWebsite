@@ -380,7 +380,7 @@ export default function AdminSettingsPage() {
           </div>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-3">
           <div>
             <label
               htmlFor="settingAddress"
@@ -400,10 +400,29 @@ export default function AdminSettingsPage() {
           </div>
           <div>
             <label
+              htmlFor="settingPublicEmail"
+              className="block text-xs font-semibold text-ink-muted mb-1"
+            >
+              Email liên hệ công khai (Footer, Liên hệ, Hóa đơn)
+            </label>
+            <input
+              id="settingPublicEmail"
+              type="email"
+              maxLength={150}
+              value={settings.email}
+              onChange={(e) =>
+                setSettings({ ...settings, email: e.target.value })
+              }
+              placeholder="lienhe@suamaytinhbmt.id.vn"
+              className="min-h-11 w-full rounded-xl border border-line px-3.5 py-2.5 font-mono"
+            />
+          </div>
+          <div>
+            <label
               htmlFor="settingSiteUrl"
               className="block text-xs font-semibold text-ink-muted mb-1"
             >
-              Tên miền chính thức (VD: https://mqtechbmt.vn)
+              Tên miền chính thức (VD: https://suamaytinhbmt.id.vn)
             </label>
             <input
               id="settingSiteUrl"
