@@ -12,6 +12,7 @@
 | :---: | :---: | :--- | :--- | :--- |
 | 12/12/2026 | `v1.0` | Khởi tạo trọn bộ 11 tài liệu `docs/content-standard/` (Phase 1 Foundation & Phase 2 Business Facts Registry), kiểm kê chính xác 36 URL canonical live; chủ tiệm xác nhận `BF-12` (giá linh kiện SSD/RAM chưa gồm công) & `BF-13` (bản quyền phần mềm thương mại) và bàn giao bộ chuẩn sang Content Agent `724f0594`. | Xây dựng hệ thống kiểm soát chất lượng nội dung sau đánh giá biên tập `12/12/2026` (`6,5/10`). | Chủ tiệm MQTech |
 | 12/12/2026 | `v1.1-registry` | Hoàn tất duyệt Phase 2 (`BF-14` → `BF-20`): bỏ `"bảo toàn dữ liệu 100%"` thay bằng quy trình 5 bước, giá pin gồm công thay & miễn phí đi lại nội thành, chưa hỗ trợ ngoại thành/Hòa Phú, BH tại tiệm & tận nơi, ưu đãi đặt lịch online áp cho dịch vụ & linh kiện, xác nhận email `lienhe@suamaytinhbmt.id.vn` & Fanpage; phát hiện 4 điểm cần đồng bộ trên `/admin/bang-gia` (`SSD/RAM` theo `BF-12`, Pin từ `400k`, Kiểm tra tại nhà `50k`, đối chiếu BH Pin MacBook `BF-18b`). | Đóng Phase 2 — mở khóa đầy đủ cho Phase 3 (Critical Risk Mitigation). | Chủ tiệm MQTech |
+| 12/12/2026 | `v1.2-registry` | Chủ tiệm chốt dứt điểm `BF-18b`: BH Pin MacBook **`3 – 6 tháng`** (sửa mọi chỗ `6–12 tháng`); Mainboard Laptop **`3 – 6 tháng`**, Mainboard PC **`3 tháng`**; **Vệ sinh máy & Cài Windows không bảo hành, chỉ hỗ trợ `1 tuần`**. Hoàn tất **20/20** mục kinh doanh chính trong Registry. | Loại bỏ hoàn toàn mâu thuẫn chính sách bảo hành trước khi bước vào Phase 3–6. | Chủ tiệm MQTech |
 
 ---
 
