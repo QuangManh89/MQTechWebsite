@@ -199,11 +199,36 @@ export function evaluateContentQualityGate(input: QualityGateInput): QualityGate
   }
 
   // 5. Commercial software licensing misleading / crack / KMS
-  const licenseHit = findFirstMatch(
-    textFields,
-    /(?:(?:Office|Photoshop|AutoCAD|Revit|Premiere)[^.\n]{0,35}(?:miễn\s*phí|tặng\s*kèm|kèm\s*theo\s*miễn\s*phí)|(?:miễn\s*phí|tặng\s*kèm)[^.\n]{0,30}(?:Office|Photoshop|AutoCAD)|(?:tải|cài|dùng)\s*(?:crack|KMSpico|active\s*lậu|bẻ\s*khóa))/i,
-    { allowNegationBypass: true }
-  );
+  // Note: uses word boundary so open-source "LibreOffice"/"OpenOffice" are never flagged,
+  // and skips lines that explicitly state licensed/legal activation ("giấy phép hợp lệ").
+  const licensePattern =
+    /(?:\b(?:Microsoft\s+Office|Office\s*(?:20\d\d|365)?|Photoshop|AutoCAD|Revit|Premiere)\b[^.\n]{0,35}(?:miễn\s*phí|tặng\s*kèm|kèm\s*theo\s*miễn\s*phí)|(?:miễn\s*phí|tặng\s*kèm)[^.\n]{0,30}\b(?:Microsoft\s+Office|Office\s*(?:20\d\d|365)?|Photoshop|AutoCAD)\b|(?:tải|cài|dùng)\s*(?:crack|KMSpico|active\s*lậu|bẻ\s*khóa))/gi;
+  let licenseHit: { location: QualityLocation; snippet: string } | null = null;
+  for (const f of textFields) {
+    if (!f.text) continue;
+    let m: RegExpExecArray | null;
+    licensePattern.lastIndex = 0;
+    while ((m = licensePattern.exec(f.text)) !== null) {
+      if (isNegatedContext(f.text, m.index)) continue;
+      const nearby = f.text.slice(
+        Math.max(0, m.index - 50),
+        Math.min(f.text.length, m.index + m[0].length + 60)
+      );
+      if (
+        /(?:giấy\s*phép\s*(?:sử\s*dụng\s*)?hợp\s*lệ|bản\s*quyền\s*hợp\s*lệ|tài\s*khoản\s*(?:bản\s*quyền|hợp\s*lệ)|mã\s*nguồn\s*mở|LibreOffice|OpenOffice)/i.test(
+          nearby
+        )
+      ) {
+        continue;
+      }
+      licenseHit = {
+        location: f.location,
+        snippet: extractContextSnippet(f.text, m.index, m[0].length),
+      };
+      break;
+    }
+    if (licenseHit) break;
+  }
   if (licenseHit) {
     criticalFails.push({
       id: "cf-software-license",
