@@ -18,6 +18,8 @@ import {
   Quote,
   RefreshCw,
   Save,
+  ShieldAlert,
+  ShieldCheck,
   Sparkles,
   Star,
   Table2,
@@ -31,6 +33,11 @@ import { ConfirmDialog, ModalDialog } from "@/components/ui/ModalDialog";
 import { ArticleBody } from "@/components/blog/ArticleBody";
 import { useAdminRole } from "@/components/admin/AdminShell";
 import { RankMathSeoPanel } from "@/components/admin/RankMathSeoPanel";
+import { ContentQualityGatePanel } from "@/components/admin/ContentQualityGatePanel";
+import {
+  evaluateContentQualityGate,
+  type QualityGateReport,
+} from "@/lib/content-quality-gate";
 import { analyzePostSeo, slugifyVietnamese } from "@/lib/seo-scorer";
 
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024; // 5MB
@@ -53,6 +60,12 @@ export default function AdminPostsPage() {
   const [saving, setSaving] = useState(false);
   const [editorTab, setEditorTab] = useState<"edit" | "preview">("edit");
   const [copiedUrl, setCopiedUrl] = useState<string | null>(null);
+  const [qualityFilter, setQualityFilter] = useState<
+    "all" | "BLOCKED" | "REVIEW" | "READY" | "DRAFT"
+  >("all");
+  const [approvedFingerprint, setApprovedFingerprint] = useState<string | null>(
+    null
+  );
 
   const load = useCallback(async () => {
     setLoadError(null);
@@ -250,7 +263,7 @@ export default function AdminPostsPage() {
     toast.success("Đã xóa ảnh khỏi kho bài viết");
   };
 
-  // Memoize SEO scores for post cards so typing inside the modal does not re-score the grid
+  // Memoize SEO scores & MQTech Quality Gate reports for post cards
   const postSeoMap = useMemo(() => {
     const map = new Map<number, ReturnType<typeof analyzePostSeo>>();
     for (const p of posts) {
@@ -259,20 +272,84 @@ export default function AdminPostsPage() {
     return map;
   }, [posts]);
 
-  // Real-time Rank Math SEO analysis for current editing post
+  const postQualityMap = useMemo(() => {
+    const map = new Map<number, QualityGateReport>();
+    for (const p of posts) {
+      map.set(p.id, evaluateContentQualityGate(p));
+    }
+    return map;
+  }, [posts]);
+
+  const qualitySummary = useMemo(() => {
+    let blocked = 0;
+    let review = 0;
+    let ready = 0;
+    let draft = 0;
+    for (const p of posts) {
+      if (!p.isPublished) draft += 1;
+      const q = postQualityMap.get(p.id);
+      if (q?.status === "BLOCKED") blocked += 1;
+      else if (q?.status === "REVIEW") review += 1;
+      else ready += 1;
+    }
+    return { blocked, review, ready, draft };
+  }, [posts, postQualityMap]);
+
+  const filteredPosts = useMemo(() => {
+    if (qualityFilter === "all") return posts;
+    if (qualityFilter === "DRAFT") return posts.filter((p) => !p.isPublished);
+    return posts.filter(
+      (p) => postQualityMap.get(p.id)?.status === qualityFilter
+    );
+  }, [posts, postQualityMap, qualityFilter]);
+
+  // Real-time Rank Math SEO & Quality Gate analysis for current editing post
   const editingSeoAnalysis = useMemo(() => {
     if (!editing) return null;
     return analyzePostSeo(editing, posts);
   }, [editing, posts]);
 
-  async function handleSave(e: React.FormEvent) {
-    e.preventDefault();
+  const editingQualityReport = useMemo(() => {
+    if (!editing) return null;
+    return evaluateContentQualityGate(editing);
+  }, [editing]);
+
+  const isPublishingBlocked = Boolean(
+    editing &&
+      editing.isPublished !== false &&
+      editingQualityReport?.status === "BLOCKED"
+  );
+
+  const isHumanApproved = Boolean(
+    editingQualityReport &&
+      approvedFingerprint !== null &&
+      approvedFingerprint === editingQualityReport.fingerprint
+  );
+
+  async function submitPostPayload(overrideIsPublished?: boolean) {
     if (!editing) return;
+    const willPublish =
+      overrideIsPublished !== undefined
+        ? overrideIsPublished
+        : editing.isPublished !== false;
+
+    if (
+      willPublish &&
+      editingQualityReport?.status === "BLOCKED" &&
+      !isHumanApproved
+    ) {
+      toast.error(
+        "Bài viết đang bị chặn bởi Quality Gate (Critical Fail). Hãy sửa lỗi, lưu bản nháp, hoặc xác nhận Human Approval Gate."
+      );
+      return;
+    }
+
     setSaving(true);
     try {
       const isNew = !editing.id;
       const sanitizedPayload = {
         ...editing,
+        isPublished: willPublish,
         title: (editing.title || "").trim(),
         slug: (editing.slug || "").trim(),
         excerpt: (editing.excerpt || "").trim(),
@@ -290,8 +367,15 @@ export default function AdminPostsPage() {
         body: JSON.stringify(sanitizedPayload),
       });
       if (res.ok) {
-        toast.success(isNew ? "Đã đăng bài viết" : "Đã cập nhật bài viết");
+        toast.success(
+          !willPublish
+            ? "Đã lưu bản nháp bài viết"
+            : isNew
+              ? "Đã xuất bản bài viết"
+              : "Đã cập nhật bài viết"
+        );
         setEditing(null);
+        setApprovedFingerprint(null);
         await load();
       } else {
         toast.error("Không thể lưu bài viết. Kiểm tra Slug không bị trùng.");
@@ -301,6 +385,11 @@ export default function AdminPostsPage() {
     } finally {
       setSaving(false);
     }
+  }
+
+  async function handleSave(e: React.FormEvent) {
+    e.preventDefault();
+    await submitPostPayload();
   }
 
   async function confirmDelete() {
@@ -342,17 +431,17 @@ export default function AdminPostsPage() {
               category: "Thủ Thuật Windows",
               excerpt: "",
               content: "",
-              coverImage:
-                "https://images.unsplash.com/photo-1721333089073-215a56fd710c?auto=format&fit=crop&w=1000&q=80",
+              coverImage: "",
               galleryImages: "[]",
               authorName: "Kỹ thuật MQTech BMT",
               readTimeMinutes: 5,
               featured: false,
-              isPublished: true,
+              isPublished: false,
               focusKeyword: "",
               seoTitle: "",
               seoDescription: "",
             });
+            setApprovedFingerprint(null);
             setEditorTab("edit");
           }}
           className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-ink-inverse hover:bg-brand-hover shadow-sm"
@@ -391,8 +480,78 @@ export default function AdminPostsPage() {
           Chưa có bài viết nào được tạo. Hãy bấm Viết bài mới để bắt đầu xây dựng chuyên mục Kiến thức SEO.
         </div>
       ) : (
-        <div className="grid gap-5 md:grid-cols-2">
-          {posts.map((post) => {
+        <div className="space-y-4">
+          {/* MQTech Quality Gate Filter Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-surface p-3.5 shadow-xs">
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <button
+                type="button"
+                onClick={() => setQualityFilter("all")}
+                className={`inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1 font-semibold transition-colors ${
+                  qualityFilter === "all"
+                    ? "border-navy bg-navy text-ink-inverse"
+                    : "border-line bg-surface-subtle text-ink-body hover:border-brand/40"
+                }`}
+              >
+                <span>Tất cả ({posts.length})</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setQualityFilter("BLOCKED")}
+                className={`inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1 font-semibold transition-colors ${
+                  qualityFilter === "BLOCKED"
+                    ? "border-rose-600 bg-rose-600 text-white"
+                    : "border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100"
+                }`}
+              >
+                <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Critical Fail ({qualitySummary.blocked})</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setQualityFilter("REVIEW")}
+                className={`inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1 font-semibold transition-colors ${
+                  qualityFilter === "REVIEW"
+                    ? "border-amber-600 bg-amber-600 text-white"
+                    : "border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100"
+                }`}
+              >
+                <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Cần rà soát ({qualitySummary.review})</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setQualityFilter("READY")}
+                className={`inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1 font-semibold transition-colors ${
+                  qualityFilter === "READY"
+                    ? "border-emerald-600 bg-emerald-600 text-white"
+                    : "border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
+                }`}
+              >
+                <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Đạt sơ bộ ({qualitySummary.ready})</span>
+              </button>
+              {qualitySummary.draft > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setQualityFilter("DRAFT")}
+                  className={`inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1 font-semibold transition-colors ${
+                    qualityFilter === "DRAFT"
+                      ? "border-slate-700 bg-slate-700 text-white"
+                      : "border-line bg-surface-subtle text-ink-muted hover:text-navy"
+                  }`}
+                >
+                  <span>Bản nháp ({qualitySummary.draft})</span>
+                </button>
+              )}
+            </div>
+            <p className="text-[11px] text-ink-muted">
+              Quality Gate v1.0: chỉ phát hiện &amp; chờ duyệt, không tự sửa hàng loạt.
+            </p>
+          </div>
+
+          <div className="grid gap-5 md:grid-cols-2">
+          {filteredPosts.map((post) => {
             let galleryCount = 0;
             try {
               if (post.galleryImages) {
@@ -402,12 +561,16 @@ export default function AdminPostsPage() {
             } catch {}
 
             const postSeo = postSeoMap.get(post.id) ?? analyzePostSeo(post, posts);
+            const postQuality =
+              postQualityMap.get(post.id) ?? evaluateContentQualityGate(post);
             const seoBadgeClass =
-              postSeo.score >= 80
-                ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                : postSeo.score >= 50
-                  ? "bg-amber-50 text-amber-700 border-amber-200"
-                  : "bg-rose-50 text-rose-700 border-rose-200";
+              postQuality.status === "BLOCKED"
+                ? "bg-surface-subtle text-ink-muted border-line line-through"
+                : postSeo.score >= 80
+                  ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                  : postSeo.score >= 50
+                    ? "bg-amber-50 text-amber-700 border-amber-200"
+                    : "bg-rose-50 text-rose-700 border-rose-200";
 
             return (
               <div
@@ -425,15 +588,47 @@ export default function AdminPostsPage() {
                     className="h-24 w-28 shrink-0 rounded-xl object-cover bg-surface-muted border border-line"
                   />
                   <div className="space-y-1.5 min-w-0">
-                    <div className="flex items-center gap-2 flex-wrap">
+                    <div className="flex items-center gap-1.5 flex-wrap">
                       <span className="inline-flex rounded-full bg-brand-light px-2.5 py-0.5 text-xs font-semibold text-brand">
                         {post.category}
                       </span>
+                      {!post.isPublished && (
+                        <span className="inline-flex items-center rounded-full border border-slate-300 bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-700">
+                          Bản nháp
+                        </span>
+                      )}
+                      {postQuality.status === "BLOCKED" ? (
+                        <span
+                          title={`Bị chặn bởi ${postQuality.criticalFails.length} lỗi Critical Fail — điểm SEO không tự phê duyệt bài có rủi ro`}
+                          className="inline-flex items-center gap-1 rounded-full border border-rose-300 bg-rose-600 px-2 py-0.5 text-[11px] font-bold text-white"
+                        >
+                          <ShieldAlert className="h-3 w-3" aria-hidden="true" />
+                          <span>BLOCKED ({postQuality.criticalFails.length})</span>
+                        </span>
+                      ) : postQuality.status === "REVIEW" ? (
+                        <span
+                          title={`Có ${postQuality.warnings.length} mục cần rà soát theo chuẩn v1.0`}
+                          className="inline-flex items-center gap-1 rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-bold text-amber-800"
+                        >
+                          <AlertTriangle className="h-3 w-3" aria-hidden="true" />
+                          <span>Rà soát ({postQuality.warnings.length})</span>
+                        </span>
+                      ) : (
+                        <span
+                          title="Không phát hiện Critical Fail hay cảnh báo tự động"
+                          className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-700"
+                        >
+                          <ShieldCheck className="h-3 w-3" aria-hidden="true" />
+                          <span>QG Sơ bộ</span>
+                        </span>
+                      )}
                       <span
                         title={
-                          post.focusKeyword
-                            ? `Từ khóa chính: ${post.focusKeyword}`
-                            : "Chưa đặt Từ khóa chính (Focus Keyword)"
+                          postQuality.status === "BLOCKED"
+                            ? "Điểm SEO chỉ mang tính tham khảo — bài đang bị chặn bởi Quality Gate"
+                            : post.focusKeyword
+                              ? `Từ khóa chính: ${post.focusKeyword}`
+                              : "Chưa đặt Từ khóa chính (Focus Keyword)"
                         }
                         className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-bold font-mono ${seoBadgeClass}`}
                       >
@@ -460,11 +655,12 @@ export default function AdminPostsPage() {
                     type="button"
                     onClick={() => {
                       setEditing(post);
+                      setApprovedFingerprint(null);
                       setEditorTab("edit");
                     }}
                     className="min-h-11 rounded-lg px-2 text-xs font-semibold text-brand hover:underline"
                   >
-                    Chỉnh sửa &amp; Hình ảnh
+                    Chỉnh sửa &amp; Kiểm duyệt
                   </button>
                   {userRole === "ADMIN" && (
                     <button
@@ -480,6 +676,7 @@ export default function AdminPostsPage() {
               </div>
             );
           })}
+          </div>
         </div>
       )}
 
@@ -920,8 +1117,14 @@ export default function AdminPostsPage() {
 
               </div>
 
-              {/* RIGHT COLUMN: Sticky Rank Math SEO Scorer & Google SERP Preview */}
-              <div className="lg:sticky lg:top-0 lg:max-h-[calc(90dvh-9rem)] lg:overflow-y-auto lg:pr-1">
+              {/* RIGHT COLUMN: Sticky MQTech Quality Gate + Rank Math SEO Scorer */}
+              <div className="space-y-4 lg:sticky lg:top-0 lg:max-h-[calc(90dvh-9rem)] lg:overflow-y-auto lg:pr-1">
+                {editingQualityReport && (
+                  <ContentQualityGatePanel
+                    report={editingQualityReport}
+                    seoScore={editingSeoAnalysis.score}
+                  />
+                )}
                 <RankMathSeoPanel
                   analysis={editingSeoAnalysis}
                   focusKeyword={editing.focusKeyword || ""}
@@ -957,6 +1160,88 @@ export default function AdminPostsPage() {
               </div>
             </div>
 
+            {/* Publish Status Toggle (Draft vs Public) */}
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface-subtle/60 px-4 py-3">
+              <div className="space-y-0.5">
+                <p className="text-xs font-bold text-navy">
+                  Trạng thái xuất bản bài viết
+                </p>
+                <p className="text-[11px] text-ink-muted">
+                  Bài đang có lỗi Critical Fail luôn có thể lưu dưới dạng Bản nháp để biên tập tiếp.
+                </p>
+              </div>
+              <div className="inline-flex rounded-full border border-line bg-surface p-1 text-xs font-semibold">
+                <button
+                  type="button"
+                  onClick={() => setEditing({ ...editing, isPublished: false })}
+                  className={`rounded-full px-3.5 py-1.5 transition-colors ${
+                    editing.isPublished === false
+                      ? "bg-slate-700 text-white"
+                      : "text-ink-muted hover:text-navy"
+                  }`}
+                >
+                  Lưu bản nháp
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setEditing({ ...editing, isPublished: true })}
+                  className={`rounded-full px-3.5 py-1.5 transition-colors ${
+                    editing.isPublished !== false
+                      ? "bg-brand text-ink-inverse"
+                      : "text-ink-muted hover:text-navy"
+                  }`}
+                >
+                  Xuất bản công khai
+                </button>
+              </div>
+            </div>
+
+            {/* Human Approval Gate when publishing a post with Critical Fails */}
+            {isPublishingBlocked && editingQualityReport && (
+              <div
+                role="alert"
+                className="rounded-xl border border-rose-300 bg-rose-50/90 p-4 text-xs text-rose-950 space-y-3"
+              >
+                <div className="flex items-start gap-2.5">
+                  <ShieldAlert
+                    className="mt-0.5 h-5 w-5 shrink-0 text-rose-600"
+                    aria-hidden="true"
+                  />
+                  <div className="min-w-0 space-y-1">
+                    <p className="font-bold text-sm text-rose-900">
+                      Human Approval Gate — Phát hiện {editingQualityReport.criticalFails.length} lỗi Critical Fail
+                    </p>
+                    <p className="text-[11px] leading-relaxed text-rose-800">
+                      Theo chuẩn <strong>MQTech Content Quality Standard v1.0</strong>, công cụ chấm điểm SEO không được phép tự phê duyệt bài có rủi ro. Vui lòng xem giải thích và đề xuất ở cột Quality Gate bên phải để chỉnh sửa hoặc lưu bản nháp.
+                    </p>
+                    <ul className="list-disc pl-4 space-y-0.5 text-[11px] font-medium">
+                      {editingQualityReport.criticalFails.map((cf) => (
+                        <li key={cf.id}>
+                          {cf.title} ({cf.moduleRef})
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <label className="flex items-start gap-2.5 rounded-lg border border-rose-200 bg-white/90 p-3 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={isHumanApproved}
+                    onChange={(e) =>
+                      setApprovedFingerprint(
+                        e.target.checked ? editingQualityReport.fingerprint : null
+                      )
+                    }
+                    className="mt-0.5 h-4 w-4 shrink-0 rounded border-rose-300 accent-rose-600"
+                  />
+                  <span className="text-[11px] leading-relaxed text-rose-950">
+                    <strong>Xác nhận phê duyệt thủ công (Human Approval Gate):</strong> Tôi (Chủ tiệm / Kỹ thuật viên) đã kiểm chứng thực tế toàn bộ ngữ cảnh bài viết, xác nhận các cảnh báo trên là ngoại lệ hợp lệ và chịu trách nhiệm xuất bản công khai.
+                  </span>
+                </label>
+              </div>
+            )}
+
             {/* Soft SEO Warning Banner (non-blocking) */}
             {(editingSeoAnalysis.score < 70 ||
               editingSeoAnalysis.cannibalizationMatches.length > 0) && (
@@ -970,7 +1255,7 @@ export default function AdminPostsPage() {
                 />
                 <div className="min-w-0 space-y-1">
                   <p className="font-bold">
-                    Gợi ý trước khi lưu (Điểm SEO hiện tại: {editingSeoAnalysis.score}/100 — vẫn có thể lưu bình thường):
+                    Gợi ý SEO trước khi lưu (Điểm SEO hiện tại: {editingSeoAnalysis.score}/100):
                   </p>
                   <ul className="list-disc pl-4 space-y-0.5 text-[11px]">
                     {editingSeoAnalysis.cannibalizationMatches.length > 0 && (
@@ -990,15 +1275,40 @@ export default function AdminPostsPage() {
               </div>
             )}
 
-            {/* Submit Button */}
-            <button
-              type="submit"
-              disabled={saving || uploading}
-              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-brand py-3 font-semibold text-ink-inverse hover:bg-brand-hover shadow-md transition-all disabled:opacity-60"
-            >
-              <Save className="h-4 w-4" aria-hidden="true" />
-              <span>{saving ? "Đang lưu..." : "Lưu bài viết"}</span>
-            </button>
+            {/* Submit Actions */}
+            <div className="flex flex-col sm:flex-row gap-3">
+              {isPublishingBlocked && (
+                <button
+                  type="button"
+                  disabled={saving || uploading}
+                  onClick={() => void submitPostPayload(false)}
+                  className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full border-2 border-navy bg-surface px-5 py-3 font-semibold text-navy hover:bg-navy hover:text-ink-inverse transition-all disabled:opacity-60"
+                >
+                  <Save className="h-4 w-4" aria-hidden="true" />
+                  <span>{saving ? "Đang lưu..." : "Lưu bản nháp an toàn"}</span>
+                </button>
+              )}
+              <button
+                type="submit"
+                disabled={
+                  saving ||
+                  uploading ||
+                  (isPublishingBlocked && !isHumanApproved)
+                }
+                className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-brand py-3 px-6 font-semibold text-ink-inverse hover:bg-brand-hover shadow-md transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                <Save className="h-4 w-4" aria-hidden="true" />
+                <span>
+                  {saving
+                    ? "Đang lưu..."
+                    : editing.isPublished === false
+                      ? "Lưu bản nháp"
+                      : isPublishingBlocked && !isHumanApproved
+                        ? "Bị chặn bởi Quality Gate (chờ sửa hoặc duyệt)"
+                        : "Lưu & Xuất bản bài viết"}
+                </span>
+              </button>
+            </div>
           </form>
         )}
       </ModalDialog>
