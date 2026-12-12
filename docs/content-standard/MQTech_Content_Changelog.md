@@ -1,0 +1,22 @@
+# MQTech Content Changelog v1.0
+
+- **Mã tài liệu:** `MQTECH-LOG-1.0`
+- **Thuộc bộ:** [MQTech Content Quality Standard v1.0](./MQTech_Content_Quality_Standard_v1.0.md) (Module 10)
+- **Nguyên tắc:** Không thay đổi ngày cập nhật chỉ để làm mới bề mặt. Mọi thay đổi đáng kể về chuẩn biên tập, bài viết hoặc chính sách đều phải ghi rõ **ngày, mã bài/tài liệu, lý do, tóm tắt thay đổi và người phê duyệt**.
+
+---
+
+## 1. Lịch sử phiên bản bộ tiêu chuẩn
+
+| Ngày | Phiên bản | Thay đổi | Lý do | Người duyệt |
+| :---: | :---: | :--- | :--- | :--- |
+| 12/12/2026 | `v1.0` | Khởi tạo trọn bộ 11 tài liệu `docs/content-standard/` (Phase 1 Foundation & Phase 2 Business Facts Registry), kiểm kê chính xác 36 URL canonical live; chủ tiệm xác nhận `BF-12` (giá linh kiện SSD/RAM chưa gồm công) & `BF-13` (bản quyền phần mềm thương mại) và bàn giao bộ chuẩn sang Content Agent `724f0594`. | Xây dựng hệ thống kiểm soát chất lượng nội dung sau đánh giá biên tập `12/12/2026` (`6,5/10`). | Chủ tiệm MQTech |
+
+---
+
+## 2. Nhật ký cập nhật nội dung bài viết & trang dịch vụ
+
+| Ngày | Mã bài / URL | Giai đoạn | Tóm tắt thay đổi thực chất | Điểm trước → sau | Người thực hiện | Người duyệt (Human Gate) |
+| :---: | :--- | :---: | :--- | :---: | :--- | :--- |
+| 11/12/2026 | `/` , `/index`, `/dich-vu/sua-may-tinh-tai-nha-bmt`, `/dich-vu/sua-laptop-windows`, 6 bài cụm pin & dịch vụ | Pre-v1.0 | Sửa lỗi canonical `/index` + 308 redirect; đồng bộ `og:site_name`, `twitter` card, `<ol start>`, tên phường sau `01/07/2025`, chính sách phí kiểm tra `50.000đ` tại nhà, gỡ bảng giá cũ ở bài #26 (`laptop-sac-khong-vao-pin`), gỡ cụm `"15 Phút"` / `"Hơn 85%"`. | — | Source & Content Agent | Chủ tiệm MQTech |
+| *(Chờ Phase 3)* | `MQ-23` (`/bai-viet/sua-loi-chia-se-may-in-mang-lan-...`) | Phase 3 | *Dự kiến xử lý rủi ro Registry `RpcAuthnLevelPrivacyEnabled = 0` sau khi duyệt Phase 2.* | — | — | *Chờ duyệt* |
