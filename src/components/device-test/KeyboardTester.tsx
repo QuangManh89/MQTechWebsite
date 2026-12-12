@@ -735,7 +735,7 @@ export function KeyboardTester({
                 <span>Phát hiện liệt phím / chập mạch phím</span>
               </p>
               <p className="leading-relaxed">
-                MQTech hỗ trợ thay bàn phím laptop lấy liền 30 phút, bảo hành 6 - 12 tháng tại TP. Buôn Ma Thuột.
+                MQTech hỗ trợ thay bàn phím laptop lấy liền 30 – 45 phút, bảo hành 3 - 6 tháng tại TP. Buôn Ma Thuột.
               </p>
               <Link
                 href={`/dat-lich?dich_vu=${encodeURIComponent(

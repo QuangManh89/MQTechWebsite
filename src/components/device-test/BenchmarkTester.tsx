@@ -439,7 +439,7 @@ export function BenchmarkTester({
               <span>Máy tính cần vệ sinh làm mát &amp; thay keo tản nhiệt</span>
             </p>
             <p className="leading-relaxed">
-              Keo tản nhiệt sau 6 - 12 tháng bị khô cứng khiến nhiệt lượng CPU/VGA không truyền được ra quạt tản, gây tụt xung và giảm tuổi thọ máy. Dịch vụ vệ sinh 12 bước tra keo Arctic MX-6 / Thermal Grizzly tại MQTech giúp hạ nhiệt 10 - 20°C ngay sau 35 phút.
+              Bụi bám dày khe tản nhiệt hoặc keo tản nhiệt xuống cấp theo thời gian sử dụng có thể khiến nhiệt lượng CPU/GPU khó thoát, gây hạ xung và quạt kêu to. Kỹ thuật viên MQTech kiểm tra tình trạng quạt, làm sạch khe gió, thay keo tản nhiệt chất lượng cao (Arctic MX-6 / Thermal Grizzly) và đo nhiệt độ trước – sau trực tiếp để bạn đối chiếu.
             </p>
           </div>
           <Link

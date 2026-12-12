@@ -100,7 +100,7 @@ const DIAGNOSTIC_SOLUTIONS = [
     icon: Thermometer,
     anchor: "#benchmark",
     symptom: "Chạy Benchmark thấy máy nóng rát, quạt hú to hoặc tụt xung",
-    cause: "Keo tản nhiệt khô cứng, khe gió bám dày bụi làm CPU tự giảm hiệu năng để chống cháy.",
+    cause: "Keo tản nhiệt xuống cấp hoặc khe gió bám dày bụi có thể khiến CPU tự giảm xung (thermal throttling) để bảo vệ máy.",
     serviceHref: "/dich-vu/ve-sinh-tra-keo-tan-nhiet",
     serviceLabel: "Vệ sinh & tra keo tản nhiệt chuẩn Lab",
     bookingHref: `/dat-lich?dich_vu=${encodeURIComponent("Vệ Sinh & Tra Keo Tản Nhiệt Chuẩn Lab")}&mo_ta=${encodeURIComponent("Máy nóng, quạt ồn khi tải nặng")}`,

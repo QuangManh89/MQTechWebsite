@@ -147,13 +147,13 @@ const FAQ_ITEMS: FaqItem[] = [
     id: "faq-4",
     question: "Chính sách bảo hành tại MQTech như thế nào?",
     answer:
-      "Linh kiện thay mới (RAM, SSD, bàn phím, nguồn PSU) được bảo hành 1 đổi 1 từ 6 - 36 tháng theo hãng; riêng pin laptop Windows và màn hình laptop bảo hành 1 đổi 1 từ 3 - 6 tháng, pin MacBook từ 6 - 12 tháng. Mọi phiếu sửa đều lưu bảo hành điện tử, chỉ cần nhập SĐT tại mục Tra cứu BH.",
+      "MQTech hỗ trợ bảo hành cả tại cửa hàng và tận nơi nội thành BMT tùy hạng mục: RAM, SSD và nguồn PSU chính hãng bảo hành 36 tháng; pin laptop Windows, pin MacBook, màn hình và bàn phím laptop bảo hành 1 đổi 1 từ 3 - 6 tháng; sửa mainboard laptop 3 - 6 tháng, mainboard PC và bản lề 3 tháng. Riêng vệ sinh máy và cài Windows không áp dụng bảo hành, chỉ hỗ trợ kỹ thuật trong 1 tuần. Mọi phiếu sửa đều lưu bảo hành điện tử theo SĐT tại mục Tra cứu BH.",
   },
   {
     id: "faq-5",
     question: "Dữ liệu cá nhân của tôi có được bảo mật khi sửa máy không?",
     answer:
-      "MQTech cam kết tuyệt đối không truy cập, sao chép dữ liệu riêng tư của khách hàng. Khi cần cài lại hệ điều hành hoặc thay ổ cứng, kỹ thuật viên luôn hỏi ý kiến và hỗ trợ sao lưu dữ liệu an toàn.",
+      "MQTech không truy cập hay sao chép dữ liệu riêng tư của khách hàng. Khi cần cài lại hệ điều hành hoặc thay ổ cứng, kỹ thuật viên kiểm tra sức khỏe ổ cứng, xác nhận thư mục cần giữ cùng khách, sao lưu sang thiết bị/vùng độc lập và kiểm tra mở lại tệp trước khi tiến hành theo sự đồng ý của khách.",
   },
   {
     id: "faq-6",

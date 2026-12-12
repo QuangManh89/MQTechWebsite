@@ -39,9 +39,9 @@ function getContextualCta(category?: string): ContextualCtaConfig {
       return {
         heading:
           "Đang vướng lỗi Word/Excel, Unikey hay chia sẻ máy in LAN tại BMT?",
-        body: "Kỹ thuật viên MQTech thường có mặt 15–30 phút tại nội thành (P. Tân Lập, P. Tân An, P. Buôn Ma Thuột) hoặc hỗ trợ qua UltraViewer — kiểm tra miễn phí, báo giá trước khi làm.",
+        body: "Kỹ thuật viên MQTech thường có mặt 15–30 phút tại nội thành (P. Tân Lập, P. Tân An, P. Buôn Ma Thuột) hoặc hỗ trợ từ xa — miễn phí kiểm tra tại cửa hàng (tại nhà miễn phí khi sửa, không sửa phụ thu 50.000đ phí đi lại).",
         bookingHref: `/dat-lich?dich_vu=${encodeURIComponent(
-          "Cài Win 10/11 & Phần mềm tại nhà BMT"
+          "Cài Windows & Phần mềm tại nhà BMT"
         )}`,
         serviceHref: "/dich-vu/bao-tri-it-cong-ty-phong-may",
         serviceLabel: "Xem dịch vụ bảo trì IT công ty & phòng máy",
@@ -49,18 +49,18 @@ function getContextualCta(category?: string): ContextualCtaConfig {
     case "Thủ Thuật Windows":
       return {
         heading:
-          "Cần cài Win 10/11 sạch & phần mềm tận nhà tại Tân Lập, Tân An, Buôn Ma Thuột?",
-        body: "Cài hệ điều hành sạch ổn định, giữ nguyên 100% dữ liệu, đầy đủ driver & bộ Office/Unikey chuẩn văn phòng — hoàn tất 30–45 phút.",
+          "Cần cài Windows 11 sạch & phần mềm tận nhà tại Buôn Ma Thuột?",
+        body: "Ưu tiên Windows 11 cho máy tương thích (hỗ trợ Win 10 khi cần tương thích phần mềm), sao lưu dữ liệu theo quy trình 5 bước an toàn, cài phần mềm theo giấy phép hợp lệ của khách — hỗ trợ kỹ thuật từ xa 1 tuần.",
         bookingHref: `/dat-lich?dich_vu=${encodeURIComponent(
-          "Cài Win 10/11 & Phần mềm tại nhà BMT"
+          "Cài Windows & Phần mềm tại nhà BMT"
         )}`,
         serviceHref: "/dich-vu/cai-win-10-11-phan-mem-tai-nha-bmt",
-        serviceLabel: "Xem trang dịch vụ cài Win 10/11 tại nhà BMT",
+        serviceLabel: "Xem trang dịch vụ cài Windows tại nhà BMT",
       };
     case "Bảo Dưỡng Phần Cứng":
       return {
         heading: "Máy quá nhiệt, không lên nguồn hay lỗi màn hình tại BMT?",
-        body: "Chẩn đoán phần cứng miễn phí 100%, vệ sinh tra keo tản nhiệt chuẩn Lab, quan sát trực tiếp lấy liền tại P. Tân Lập, P. Tân An & P. Buôn Ma Thuột.",
+        body: "Miễn phí kiểm tra phần cứng tại cửa hàng (tại nhà miễn phí khi sửa, không sửa phụ thu 50.000đ phí đi lại); vệ sinh tra keo đo nhiệt trước – sau trực tiếp tại nội thành BMT.",
         bookingHref: `/dat-lich?dich_vu=${encodeURIComponent(
           "Sửa chữa Laptop Windows"
         )}`,
@@ -70,19 +70,19 @@ function getContextualCta(category?: string): ContextualCtaConfig {
     case "Nâng Cấp Máy":
       return {
         heading:
-          "Nâng cấp SSD NVMe & RAM giữ nguyên 100% dữ liệu — Lấy liền 30 phút",
-        body: "Linh kiện chính hãng bảo hành 1 đổi 1 đến 36 tháng, miễn phí công lắp đặt & chuyển hệ điều hành tận nơi tại P. Tân Lập, P. Tân An, P. Buôn Ma Thuột.",
+          "Nâng cấp SSD NVMe & RAM chính hãng — Tư vấn đúng khe cắm, lấy liền",
+        body: "Linh kiện RAM, SSD chính hãng bảo hành 36 tháng; kiểm tra tương thích khe cắm và sao lưu dữ liệu theo quy trình an toàn trước khi nâng cấp tại nội thành Buôn Ma Thuột.",
         bookingHref: `/dat-lich?dich_vu=${encodeURIComponent(
           "Nâng cấp RAM / SSD"
         )}`,
         serviceHref: "/dich-vu/nang-cap-ram-ssd-linh-kien",
-        serviceLabel: "Xem bảng giá nâng cấp RAM & SSD chính hãng",
+        serviceLabel: "Xem chi tiết dịch vụ nâng cấp RAM & SSD chính hãng",
       };
     case "Cẩm Nang MacBook":
       return {
         heading:
           "Cần kiểm tra pin, nguồn hoặc vệ sinh MacBook chuẩn Lab tại BMT?",
-        body: "Kỹ thuật viên chuyên dòng MacBook Intel & Apple Silicon, kiểm tra miễn phí, báo đúng bệnh, bảo hành điện tử minh bạch.",
+        body: "Kỹ thuật viên chuyên dòng MacBook Intel & Apple Silicon, miễn phí kiểm tra tại cửa hàng, báo đúng bệnh trước khi làm, bảo hành pin 3–6 tháng rõ ràng.",
         bookingHref: `/dat-lich?dich_vu=${encodeURIComponent(
           "Sửa MacBook chuyên nghiệp"
         )}`,
@@ -92,7 +92,7 @@ function getContextualCta(category?: string): ContextualCtaConfig {
     default:
       return {
         heading: "Cần kỹ thuật viên kiểm tra máy tận nhà tại Buôn Ma Thuột?",
-        body: "Thường có mặt trong 15–30 phút tại nội thành (P. Tân Lập, P. Tân An & P. Buôn Ma Thuột), kiểm tra miễn phí 100%, báo giá minh bạch trước khi sửa.",
+        body: "Thường có mặt trong 15–30 phút tại nội thành (P. Tân Lập, P. Tân An & P. Buôn Ma Thuột); miễn phí kiểm tra tại cửa hàng, tại nhà miễn phí khi sửa (không sửa phụ thu 50.000đ phí đi lại).",
         bookingHref: "/dat-lich",
         serviceHref: "/dich-vu/sua-may-tinh-tai-nha-bmt",
         serviceLabel: "Xem dịch vụ sửa máy tính tại nhà BMT",

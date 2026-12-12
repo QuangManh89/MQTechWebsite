@@ -845,7 +845,7 @@ export default function AdminPostsPage() {
                       type="button"
                       onClick={() =>
                         insertTextAtCursor(
-                          "\n\n| Hạng mục / Triệu chứng | Chi phí tham khảo | Thời gian & Bảo hành |\n| :--- | :--- | :---: |\n| Kiểm tra chẩn đoán lỗi | Miễn phí khi sửa | 15 – 20 phút |\n| Dịch vụ sửa chữa chính | Từ 150.000đ | 30 – 45 phút (BH 3–12T) |\n\n"
+                          "\n\n| Hạng mục / Triệu chứng | Chi phí tham khảo | Thời gian & Điều kiện |\n| :--- | :--- | :---: |\n| Kiểm tra chẩn đoán lỗi | Miễn phí tại tiệm (tại nhà 50.000đ nếu không sửa) | 15 – 30 phút |\n| Dịch vụ sửa chữa chính | Báo giá trước khi làm | Theo tình trạng máy |\n\n"
                         )
                       }
                       title="Chèn Bảng đối chiếu Markdown"
@@ -858,7 +858,7 @@ export default function AdminPostsPage() {
                       type="button"
                       onClick={() =>
                         insertTextAtCursor(
-                          "\n\n## Câu Hỏi Thường Gặp\n\n**1. Dịch vụ tại MQTech BMT mất bao lâu và có mất dữ liệu không?**\n\nThời gian xử lý trung bình 30–45 phút, khách hàng quan sát trực tiếp và giữ nguyên 100% dữ liệu.\n\n**2. Chính sách bảo hành sau khi sửa chữa như thế nào?**\n\nMọi ca sửa đều được cấp mã bảo hành điện tử từ 1–36 tháng, tra cứu công khai tại [trang tra cứu bảo hành](/tra-cuu).\n\n"
+                          "\n\n## Câu Hỏi Thường Gặp\n\n**1. Quy trình kiểm tra và sao lưu dữ liệu tại MQTech BMT ra sao?**\n\nKỹ thuật viên kiểm tra sức khỏe ổ cứng, xác nhận thư mục cần giữ cùng khách, sao lưu sang thiết bị/vùng độc lập và kiểm tra mở lại tệp trước khi can thiệp theo sự đồng ý của khách.\n\n**2. Chính sách bảo hành và hỗ trợ sau dịch vụ như thế nào?**\n\nLinh kiện thay mới được bảo hành rõ ràng theo từng hạng mục (pin/màn hình/bàn phím 3–6 tháng; RAM/SSD/PSU 36 tháng; vệ sinh & cài Windows hỗ trợ kỹ thuật 1 tuần, không áp dụng bảo hành). Tra cứu phiếu bảo hành điện tử theo SĐT tại [trang tra cứu bảo hành](/tra-cuu).\n\n"
                         )
                       }
                       title="Chèn mẫu FAQ tự bật FAQPage JSON-LD"

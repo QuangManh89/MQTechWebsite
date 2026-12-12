@@ -285,27 +285,27 @@ function getServiceAeoContent(
 
   if (s === "cai-win-10-11-phan-mem-tai-nha-bmt") {
     return {
-      directAnswer: `Dịch vụ cài Win 10, Win 11 và phần mềm văn phòng, đồ họa tại nhà TP. Buôn Ma Thuột của ${settings.brandName} xử lý nhanh trong ${service.duration}, chi phí minh bạch ${priceText}. Cam kết bảo toàn 100% dữ liệu cá nhân ổ D/E, cài đủ driver chuẩn hãng, Unikey, Office, trình duyệt và hỗ trợ bảo hành phần mềm ${service.warranty}. Liên hệ ${settings.hotline}.`,
+      directAnswer: `Dịch vụ cài Windows 11 (và hỗ trợ Windows 10 khi khách có nhu cầu tương thích phần mềm/phần cứng) cùng phần mềm văn phòng, đồ họa tại nội thành TP. Buôn Ma Thuột của ${settings.brandName} xử lý trong ${service.duration}, chi phí minh bạch ${priceText}. Kỹ thuật viên kiểm tra ổ cứng và sao lưu dữ liệu theo quy trình 5 bước an toàn, cài đặt và kích hoạt phần mềm thương mại theo tài khoản/giấy phép hợp lệ của khách hàng, hỗ trợ kỹ thuật từ xa trong 1 tuần (không áp dụng bảo hành). Liên hệ ${settings.hotline}.`,
       faqs: [
         {
           id: "cw-1",
-          question: "Cài lại Windows 10/11 tại MQTech có bị mất dữ liệu ở Desktop và ổ D không?",
-          answer: "Không. Trước khi cài mới, kỹ thuật viên luôn sao lưu toàn bộ dữ liệu quan trọng ở Desktop, Documents, Downloads sang phân vùng an toàn và chỉ format phân vùng hệ điều hành (ổ C) sau khi khách hàng xác nhận.",
+          question: "Cài lại Windows tại MQTech được sao lưu dữ liệu như thế nào?",
+          answer: "Kỹ thuật viên thực hiện quy trình 5 bước rõ ràng: kiểm tra sức khỏe ổ cứng, xác nhận thư mục cần giữ cùng khách (Desktop, Documents, Downloads, ổ D/E...), sao lưu sang vùng/thiết bị độc lập, kiểm tra mở lại tệp sau sao lưu và chỉ format phân vùng hệ điều hành (ổ C) khi bạn đã hiểu phạm vi dữ liệu ảnh hưởng và đồng ý.",
         },
         {
           id: "cw-2",
-          question: "Gói cài Win tại nhà BMT đã bao gồm những phần mềm cơ bản nào?",
-          answer: "Gói tiêu chuẩn đã bao gồm Windows 10 hoặc 11 sạch chuẩn hãng (không ghost đa cấu hình), đầy đủ driver Wi-Fi/âm thanh/card đồ họa, bộ gõ tiếng Việt Unikey, bộ font chữ văn phòng, trình duyệt, phần mềm giải nén, đọc PDF và bộ tin học văn phòng theo yêu cầu.",
+          question: "Gói cài Windows tại nhà BMT hỗ trợ cài đặt những phần mềm nào?",
+          answer: "Gói tiêu chuẩn bao gồm bộ cài Windows sạch chuẩn hãng, driver thiết bị (Wi-Fi, âm thanh, đồ họa), bộ gõ Unikey, trình duyệt và phần mềm đọc PDF/giải nén miễn phí. Với các phần mềm yêu cầu giấy phép thương mại (Microsoft Office, Adobe, AutoCAD...), khách hàng cần có tài khoản hoặc giấy phép sử dụng hợp lệ — kỹ thuật viên hỗ trợ cài đặt và kích hoạt theo quyền sử dụng của khách.",
         },
         {
           id: "cw-3",
-          question: "Máy đời cũ hoặc RAM 4GB nên cài Windows 10 hay Windows 11?",
-          answer: "Kỹ thuật viên sẽ kiểm tra thực tế cấu hình CPU, RAM và ổ cứng trước khi cài. Với máy RAM 4GB hoặc chạy ổ HDD, Windows 10 tối ưu nhẹ sẽ ổn định hơn; máy có SSD và RAM từ 8GB trở lên chạy Windows 11 rất mượt mà.",
+          question: "Hiện nay nên cài Windows 11 hay Windows 10?",
+          answer: "Windows 10 Home/Pro đã kết thúc hỗ trợ tiêu chuẩn từ ngày 14/10/2025 (không còn nhận các bản vá bảo mật thông thường). Do đó MQTech ưu tiên tư vấn Windows 11 cho máy đáp ứng cấu hình tương thích; chỉ cài Windows 10 khi máy không tương thích phần cứng hoặc khách có yêu cầu phần mềm đặc thù, đồng thời giải thích rõ giới hạn bảo mật.",
         },
         {
           id: "cw-4",
-          question: "Cài Win và phần mềm chuyên ngành (AutoCAD, Photoshop, Kế toán) mất bao lâu?",
-          answer: `Thời gian cài Windows và bộ phần mềm cơ bản mất khoảng ${service.duration}. Nếu cài thêm các bộ phần mềm đồ họa, kỹ thuật nặng như AutoCAD, Photoshop, Illustrator, thời gian xử lý khoảng 60 - 90 phút ngay tại nhà hoặc tại cửa hàng.`,
+          question: "Cài Windows và phần mềm chuyên ngành mất bao lâu, chính sách hỗ trợ ra sao?",
+          answer: `Thời gian cài Windows và phần mềm cơ bản khoảng ${service.duration} (nếu cài thêm phần mềm đồ họa, kỹ thuật nặng khoảng 60 - 90 phút). Dịch vụ cài Windows không áp dụng bảo hành nhưng MQTech hỗ trợ kỹ thuật từ xa miễn phí trong 1 tuần nếu phát sinh lỗi cài đặt.`,
         },
       ],
     };
@@ -341,27 +341,27 @@ function getServiceAeoContent(
 
   if (s === "nang-cap-ram-ssd-linh-kien") {
     return {
-      directAnswer: `Dịch vụ nâng cấp SSD NVMe/SATA và RAM DDR4/DDR5 chính hãng tại TP. Buôn Ma Thuột của ${settings.brandName} giúp tăng tốc khởi động máy chỉ còn 10 - 15 giây, xử lý lấy liền trong ${service.duration} (${priceText}). Miễn phí công lắp đặt, hỗ trợ chuyển toàn bộ Windows và dữ liệu cũ sang ổ mới, bảo hành chính hãng ${service.warranty}. Hotline: ${settings.hotline}.`,
+      directAnswer: `Dịch vụ nâng cấp SSD NVMe/SATA và RAM DDR4/DDR5 chính hãng tại TP. Buôn Ma Thuột của ${settings.brandName} giúp cải thiện rõ rệt tốc độ khởi động và phản hồi ứng dụng, xử lý lấy liền trong ${service.duration}. Giá linh kiện tham khảo cập nhật theo hãng và dung lượng (chưa bao gồm công lắp đặt), hỗ trợ kiểm tra tương thích khe cắm, sao lưu dữ liệu theo quy trình an toàn, bảo hành chính hãng ${service.warranty}. Hotline: ${settings.hotline}.`,
       faqs: [
         {
           id: "nc-1",
           question: "Máy tính chạy chậm 100% Disk nên nâng cấp SSD hay nâng cấp RAM trước?",
-          answer: "Nếu máy đang dùng ổ cứng cơ HDD, nâng cấp lên ổ SSD mang lại hiệu quả tăng tốc rõ rệt nhất (khởi động nhanh gấp 4 - 5 lần và hết tình trạng treo 100% Disk). Sau đó, nâng cấp RAM lên tối thiểu 8GB hoặc 16GB sẽ giúp mở nhiều tab trình duyệt và phần mềm cùng lúc không bị giật lag.",
+          answer: "Nếu máy đang dùng ổ cứng cơ HDD, nâng cấp lên ổ SSD thường mang lại cải thiện tốc độ khởi động và giảm nghẽn 100% Disk rõ rệt nhất. Sau đó, nâng cấp RAM lên 8GB hoặc 16GB giúp mở nhiều tab trình duyệt và phần mềm cùng lúc ổn định hơn — kỹ thuật viên sẽ kiểm tra tình trạng máy thực tế trước khi tư vấn.",
         },
         {
           id: "nc-2",
           question: "Nâng cấp SSD mới có giữ lại được Windows và dữ liệu từ ổ cứng cũ không?",
-          answer: "Hoàn toàn được. Kỹ thuật viên MQTech hỗ trợ nhân bản (clone) toàn bộ hệ điều hành, phần mềm và dữ liệu sang ổ SSD mới hoặc cài sạch Windows rồi chép đầy đủ dữ liệu cũ sang, đảm bảo không mất tệp tin công việc.",
+          answer: "Nếu ổ cứng cũ còn đủ ổn định (không lỗi nặng/bad sector nghiêm trọng), kỹ thuật viên hỗ trợ kiểm tra sức khỏe ổ, sao lưu hoặc chuyển hệ điều hành và dữ liệu sang ổ SSD mới theo quy trình 5 bước an toàn, kiểm tra mở lại tệp sau khi sao chép.",
         },
         {
           id: "nc-3",
           question: "Làm sao biết laptop của tôi còn khe trống để gắn thêm RAM hay SSD NVMe?",
-          answer: `Bạn chỉ cần gửi model máy qua Zalo ${settings.hotline} hoặc mang máy đến ${settings.address}, kỹ thuật viên sẽ tra cứu và kiểm tra thực tế miễn phí số khe RAM, chuẩn bus hỗ trợ và khe M.2 NVMe trước khi tư vấn phương án tiết kiệm nhất.`,
+          answer: `Bạn chỉ cần gửi model máy qua Zalo ${settings.hotline} hoặc mang máy đến ${settings.address}, kỹ thuật viên sẽ tra cứu và kiểm tra thực tế miễn phí tại cửa hàng số khe RAM, chuẩn bus hỗ trợ và khe M.2 NVMe trước khi báo giá chi tiết.`,
         },
         {
           id: "nc-4",
           question: "Linh kiện RAM và SSD tại MQTech là hàng mới chính hãng và bảo hành bao lâu?",
-          answer: `MQTech chỉ sử dụng RAM và SSD chính hãng (Kingston, Crucial, Samsung, Lexar, WD...) nguyên seal, có tem nhà phân phối và thời gian bảo hành dài hạn (${service.warranty}).`,
+          answer: `MQTech sử dụng RAM và SSD chính hãng (Kingston, Crucial, Samsung, Lexar, WD...) nguyên seal, có tem nhà phân phối và bảo hành chính hãng ${service.warranty}.`,
         },
       ],
     };
@@ -369,27 +369,27 @@ function getServiceAeoContent(
 
   if (s === "ve-sinh-tra-keo-tan-nhiet") {
     return {
-      directAnswer: `Dịch vụ vệ sinh laptop, PC và tra keo tản nhiệt cao cấp tại TP. Buôn Ma Thuột của ${settings.brandName} thực hiện trực tiếp lấy liền sau ${service.duration} với chi phí chỉ ${priceText}. Làm sạch bụi bẩn quạt tản nhiệt, khe gió, thay keo tản nhiệt dẫn nhiệt cao giúp giảm ngay 10 - 15°C, hết kêu quạt to và tăng tuổi thọ linh kiện. Hotline: ${settings.hotline}.`,
+      directAnswer: `Dịch vụ vệ sinh laptop, PC và tra keo tản nhiệt hiệu năng cao tại TP. Buôn Ma Thuột của ${settings.brandName} thực hiện trực tiếp trong ${service.duration} với chi phí tham khảo ${priceText}. Làm sạch bụi bẩn quạt tản nhiệt, khe gió, thay keo dẫn nhiệt cao và đo kiểm nhiệt độ trước – sau trực tiếp để bạn đối chiếu; hỗ trợ kỹ thuật trong 1 tuần (không áp dụng bảo hành). Hotline: ${settings.hotline}.`,
       faqs: [
         {
           id: "vs-1",
-          question: "Bao lâu nên vệ sinh laptop và tra keo tản nhiệt một lần?",
-          answer: "Với khí hậu Tây Nguyên nhiều bụi mịn, bạn nên vệ sinh và thay keo tản nhiệt định kỳ mỗi 6 - 12 tháng/lần (hoặc 6 tháng/lần với laptop gaming, máy làm đồ họa chạy tải cao liên tục) để tránh khô keo gây quá nhiệt sập nguồn.",
+          question: "Khi nào nên vệ sinh laptop và tra keo tản nhiệt?",
+          answer: "Không có một mốc thời gian cố định áp cho mọi laptop — tình trạng keo phụ thuộc vào thiết kế tản nhiệt, cường độ tải và môi trường sử dụng. Bạn nên kiểm tra vệ sinh khi máy nóng bất thường, quạt quay lớn kéo dài, hiệu năng giảm do quá nhiệt hoặc nhiệt độ cao liên tục khi tải nặng.",
         },
         {
           id: "vs-2",
           question: "Vệ sinh laptop tại MQTech mất bao lâu và có được ngồi xem trực tiếp không?",
-          answer: `Quy trình tháo máy, làm sạch bụi quạt, khe tản nhiệt và tra keo mới mất khoảng ${service.duration}. Khách hàng có thể ngồi quan sát trực tiếp tại quầy kỹ thuật hoặc đặt lịch kỹ thuật viên đến làm tận nhà tại BMT.`,
+          answer: `Quy trình tháo máy, làm sạch bụi quạt, khe tản nhiệt và tra keo mới mất khoảng ${service.duration}. Khách hàng có thể ngồi quan sát trực tiếp tại quầy kỹ thuật hoặc đặt lịch kỹ thuật viên đến làm tận nhà trong nội thành BMT.`,
         },
         {
           id: "vs-3",
           question: "MQTech sử dụng loại keo tản nhiệt nào khi bảo dưỡng máy?",
-          answer: "MQTech sử dụng keo tản nhiệt hiệu năng cao (chuẩn MX-4 / Kryonaut hoặc tương đương cho dòng gaming/workstation), tuyệt đối không dùng keo silicon trắng rẻ tiền nhanh khô.",
+          answer: "MQTech sử dụng keo tản nhiệt hiệu năng cao (chuẩn Arctic MX-4 / MX-6 hoặc Thermal Grizzly cho dòng gaming/workstation tùy gói dịch vụ), không dùng keo silicon trắng kém dẫn nhiệt.",
         },
         {
           id: "vs-4",
-          question: "Vệ sinh máy có giúp hết tình trạng laptop bị tụt FPS và quạt kêu ồn không?",
-          answer: "Có. Khi khe tản nhiệt bị bít bụi và keo cũ bị khô cứng, CPU/GPU sẽ tự hạ xung nhịp (thermal throttling) để bảo vệ máy gây giật lag và quạt quay tối đa. Vệ sinh sạch và thay keo mới giúp máy mát hơn 10 - 15°C và vận hành êm ái trở lại.",
+          question: "Vệ sinh máy có giúp giảm tình trạng laptop bị tụt FPS và quạt kêu ồn không?",
+          answer: "Nếu nguyên nhân đến từ khe tản nhiệt bít bụi hoặc keo cũ xuống cấp gây hạ xung (thermal throttling), việc làm sạch quạt, khe gió và thay keo mới giúp cải thiện khả năng thoát nhiệt và độ ổn định. Kỹ thuật viên sẽ đo kiểm nhiệt độ trước và sau khi xử lý để bạn tự đánh giá hiệu quả thực tế.",
         },
       ],
     };
@@ -444,31 +444,31 @@ const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
   "cai-win-10-11-phan-mem-tai-nha-bmt": {
     title: "Cài Win 10, 11 & Phần Mềm Tận Nhà Tại BMT",
     description:
-      "Cài Windows 10/11 sạch chuẩn hãng, đủ driver, Office, Unikey, phần mềm đồ họa tận nhà Buôn Ma Thuột. Giữ nguyên 100% dữ liệu. Gọi 0987 482 573.",
-    h1: "Cài Win 10, 11 & Phần Mềm Tại Nhà Buôn Ma Thuột",
+      "Cài Windows 11 sạch chuẩn hãng (hỗ trợ Win 10 khi cần tương thích), cài phần mềm theo giấy phép hợp lệ, sao lưu dữ liệu an toàn tại BMT. Gọi 0987 482 573.",
+    h1: "Cài Windows 11, 10 & Phần Mềm Tại Nhà Buôn Ma Thuột",
   },
   "sua-macbook-chuyen-nghiep": {
     title: "Sửa MacBook Air, Pro Tại Buôn Ma Thuột",
     description:
-      "Sửa MacBook Intel & M1/M2/M3 tại Buôn Ma Thuột: thay pin chuẩn dung lượng, thay màn hình Retina, sửa nguồn, cứu máy vào nước. Kiểm tra miễn phí.",
+      "Sửa MacBook Intel & M1/M2/M3 tại Buôn Ma Thuột: thay pin bảo hành 3–6 tháng, thay màn hình Retina, sửa nguồn, cứu máy vào nước. Miễn phí kiểm tra tại tiệm.",
     h1: "Sửa MacBook Air & Pro Chuyên Nghiệp Tại Buôn Ma Thuột",
   },
   "sua-pc-va-build-may-bo": {
     title: "Sửa PC & Lắp Ráp Máy Tính Bộ Buôn Ma Thuột",
     description:
-      "Sửa máy tính bàn PC lỗi nguồn, mainboard, VGA và build PC văn phòng, đồ họa, gaming theo ngân sách tại Buôn Ma Thuột. Bảo hành chính hãng 1 đổi 1.",
+      "Sửa máy tính bàn PC lỗi nguồn, mainboard, VGA và build PC văn phòng, đồ họa, gaming theo ngân sách tại Buôn Ma Thuột. Bảo hành rõ ràng theo từng linh kiện.",
     h1: "Sửa PC & Build Máy Tính Bộ Theo Yêu Cầu Tại BMT",
   },
   "ve-sinh-tra-keo-tan-nhiet": {
     title: "Vệ Sinh Laptop & Tra Keo Tản Nhiệt Tại BMT",
     description:
-      "Vệ sinh laptop, PC và tra keo tản nhiệt MX-6 / Thermal Grizzly lấy liền tại Buôn Ma Thuột. Giảm nóng 10–20°C, làm sạch bụi quạt. Gọi 0987 482 573.",
+      "Vệ sinh laptop, PC và tra keo tản nhiệt MX-6 / Thermal Grizzly lấy liền tại Buôn Ma Thuột. Làm sạch bụi quạt, đo nhiệt độ trước sau trực tiếp. Gọi 0987 482 573.",
     h1: "Vệ Sinh Laptop & Tra Keo Tản Nhiệt Chuẩn Lab Tại BMT",
   },
   "nang-cap-ram-ssd-linh-kien": {
     title: "Nâng Cấp SSD NVMe & RAM Laptop, PC Tại BMT",
     description:
-      "Nâng cấp ổ cứng SSD NVMe/SATA và RAM chính hãng cho laptop, PC tại Buôn Ma Thuột. Tăng tốc máy gấp 5 lần, chuyển dữ liệu giữ nguyên 100%, bảo hành 36T.",
+      "Nâng cấp ổ cứng SSD NVMe/SATA và RAM chính hãng cho laptop, PC tại Buôn Ma Thuột. Kiểm tra khe cắm, sao lưu dữ liệu an toàn, linh kiện bảo hành 36 tháng.",
     h1: "Nâng Cấp SSD & RAM Laptop, PC Chính Hãng Tại Buôn Ma Thuột",
   },
   "bao-tri-it-cong-ty-phong-may": {
