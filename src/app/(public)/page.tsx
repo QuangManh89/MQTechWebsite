@@ -129,7 +129,7 @@ const FAQ_ITEMS: FaqItem[] = [
     id: "faq-1",
     question: "MQTech có nhận sửa máy tính tại nhà ở Buôn Ma Thuột không?",
     answer:
-      "Có. Chúng tôi hỗ trợ sửa máy tính tại nhà, văn phòng, cửa hàng trên toàn TP. Buôn Ma Thuột; kỹ thuật viên thường có mặt trong 15 - 30 phút tại khu vực nội thành (Phường Tân Lập, Phường Tân An, Phường Buôn Ma Thuột và các phường lân cận).",
+      "Có. Hiện tại MQTech hỗ trợ sửa máy tính tại nhà, văn phòng, cửa hàng tại 3 phường: Phường Tân Lập, Phường Tân An và Phường Buôn Ma Thuột (khu vực Tân Lợi, Tự An, Tân Thành, Thành Công, Tân Tiến cũ); kỹ thuật viên thường có mặt trong 15 - 30 phút sau khi xác nhận lịch. Khách ở các phường/xã khác có thể mang máy trực tiếp đến cửa hàng tại Đường Võ Thị Sáu, P. Tân Lập.",
   },
   {
     id: "faq-2",

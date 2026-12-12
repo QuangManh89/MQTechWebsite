@@ -20,17 +20,16 @@
 
 ## 2. Quy chuẩn Local SEO tại Buôn Ma Thuột
 
-### 2.1. Chuẩn đơn vị hành chính sau sáp nhập (`01/07/2025`)
-- **Các đơn vị mới tại khu vực TP. Buôn Ma Thuột:**
-  - **Phường Buôn Ma Thuột** *(hợp nhất từ Thành Công, Tân Tiến, Tân Thành, Tự An, Tân Lợi và xã Cư Êbur)*.
-  - **Phường Tân An**.
+### 2.1. Chuẩn phạm vi phục vụ tận nhà & đơn vị hành chính sau sáp nhập (`01/07/2025`)
+- **3 phường MQTech hiện PHỤC VỤ TẬN NHÀ (`BF-06`):**
   - **Phường Tân Lập** *(trụ sở cửa hàng MQTech)*.
-  - **Phường Thành Nhất** *(bao gồm Khánh Xuân cũ)*.
-  - **Phường Ea Kao**.
-  - **Xã Hòa Phú**.
-- **Cách viết tự nhiên (vừa đúng hành chính vừa thân thiện người tìm kiếm):**
-  - Viết dạng: `"Phường Buôn Ma Thuột (khu vực Tân Lợi, Tự An, Tân Thành cũ)"`, `"Phường Thành Nhất (khu vực Khánh Xuân cũ)"`.
-  - Không liệt kê các phường cũ ngang hàng như đơn vị hành chính độc lập hiện hành.
+  - **Phường Tân An**.
+  - **Phường Buôn Ma Thuột** *(hợp nhất từ Thành Công, Tân Tiến, Tân Thành, Tự An, Tân Lợi và xã Cư Êbur)*.
+- **Khu vực CHƯA hỗ trợ tận nhà (`BF-17` — khách có thể mang máy trực tiếp đến cửa hàng):**
+  - **Phường Thành Nhất** *(bao gồm Khánh Xuân cũ)*, **Phường Ea Kao**, **Xã Hòa Phú** và các vùng ngoại thành/huyện lân cận.
+- **Cách viết tự nhiên (vừa đúng hành chính vừa đúng phạm vi thực tế):**
+  - Viết dạng: `"Phường Tân Lập, Phường Tân An và Phường Buôn Ma Thuột (khu vực Tân Lợi, Tự An, Tân Thành, Thành Công, Tân Tiến cũ)"`.
+  - Không liệt kê Phường Thành Nhất, Phường Ea Kao, Xã Hòa Phú hay cụm "toàn TP. Buôn Ma Thuột" vào phạm vi sửa tận nhà.
 
 ### 2.2. Chống nhồi từ khóa địa phương
 - Bài kiến thức/hướng dẫn sửa lỗi (VD: `Excel Not Responding`, `Laptop chơi game nóng`, `Lỗi máy in LAN`) **không cần** nhồi `"Buôn Ma Thuột"` hay danh sách phường vào ngay câu mở đầu hoặc mọi tiêu đề phụ.

@@ -437,24 +437,28 @@ export function evaluateContentQualityGate(input: QualityGateInput): QualityGate
     }
   }
 
-  // W5. Suburban / Hoa Phu mentioned without clarifying not supported onsite (BF-17)
-  const suburbanHit = findFirstMatch(textFields, /(?:xã\s*Hòa\s*Phú|ngoại\s*thành\s*BMT)/i);
+  // W5. Unsupported onsite areas (Thành Nhất, Ea Kao, Hòa Phú, ngoại thành) mentioned without clarifying BF-17
+  const suburbanHit = findFirstMatch(
+    textFields,
+    /(?:(?:P\.|Phường)\s*Thành\s*Nhất|Khánh\s*Xuân|(?:P\.|Phường)\s*Ea\s*Kao|xã\s*Hòa\s*Phú|ngoại\s*thành\s*BMT)/i
+  );
   if (suburbanHit) {
-    const hasNotSupported = /(?:chưa\s*hỗ\s*trợ|chỉ\s*hỗ\s*trợ\s*nội\s*thành|không\s*hỗ\s*trợ\s*tận\s*nhà)/i.test(
+    const hasNotSupported = /(?:chưa\s*hỗ\s*trợ|chỉ\s*(?:hỗ\s*trợ|phục\s*vụ)\s*tận\s*nhà\s*tại\s*(?:đúng\s*)?3\s*phường|không\s*hỗ\s*trợ\s*tận\s*nhà)/i.test(
       fullText
     );
     if (!hasNotSupported) {
       warnings.push({
         id: "wg-suburban-service",
         severity: "warning",
-        moduleRef: "BF-17 (Phạm vi ngoại thành)",
-        title: "Nhắc xã Hòa Phú / ngoại thành nhưng chưa rõ phạm vi phục vụ tận nhà",
+        moduleRef: "BF-06 & BF-17 (Phạm vi 3 phường tận nhà)",
+        title:
+          "Nhắc Thành Nhất / Ea Kao / Hòa Phú / ngoại thành nhưng chưa rõ chưa hỗ trợ tận nhà",
         location: suburbanHit.location,
         detected: suburbanHit.snippet,
         explanation:
-          "Theo BF-17, MQTech hiện chưa hỗ trợ sửa tận nhà khu vực ngoại thành và xã Hòa Phú (chỉ phục vụ tại cửa hàng và nội thành BMT).",
+          "Theo BF-06 & BF-17 (cập nhật 12/12/2026), MQTech hiện chỉ phục vụ tận nhà tại đúng 3 phường: Tân Lập, Tân An và Buôn Ma Thuột; chưa hỗ trợ tận nhà tại Thành Nhất, Ea Kao, Hòa Phú và ngoại thành.",
         suggestion:
-          "Ghi rõ phạm vi sửa tận nhà áp dụng trong nội thành TP. Buôn Ma Thuột; khách ở khu vực xa có thể mang máy trực tiếp tới cửa hàng.",
+          "Chỉ liệt kê 3 phường Tân Lập, Tân An, Buôn Ma Thuột trong phạm vi sửa tận nhà; nêu rõ khách ở khu vực khác có thể mang máy trực tiếp tới cửa hàng.",
       });
     }
   }

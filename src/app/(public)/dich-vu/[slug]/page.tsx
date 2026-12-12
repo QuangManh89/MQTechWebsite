@@ -256,12 +256,12 @@ function getServiceAeoContent(
 
   if (s === "sua-may-tinh-tai-nha-bmt") {
     return {
-      directAnswer: `${settings.brandName} cung cấp dịch vụ sửa máy tính, laptop và PC tại nhà trên toàn TP. Buôn Ma Thuột (${hours}). Kỹ thuật viên thường có mặt tận nơi trong 15 - 30 phút tại khu vực nội thành (Phường Tân Lập, Phường Tân An, Phường Buôn Ma Thuột, Phường Thành Nhất, Phường Ea Kao và khu vực lân cận); miễn phí kiểm tra khi sửa, báo giá trước (${priceText}), bảo hành ${service.warranty}. Hotline/Zalo: ${settings.hotline}.`,
+      directAnswer: `${settings.brandName} cung cấp dịch vụ sửa máy tính, laptop và PC tại nhà tại 3 phường: Phường Tân Lập, Phường Tân An và Phường Buôn Ma Thuột (${hours}). Kỹ thuật viên thường có mặt tận nơi trong 15 - 30 phút sau khi xác nhận lịch; miễn phí kiểm tra khi sửa (không sửa phụ thu 50.000đ phí đi lại), báo giá trước (${priceText}). Khách ở khu vực khác vui lòng mang máy trực tiếp tới cửa hàng. Hotline/Zalo: ${settings.hotline}.`,
       faqs: [
         {
           id: "tn-1",
           question: "MQTech có hỗ trợ sửa máy tính tại nhà ở những phường nào tại Buôn Ma Thuột?",
-          answer: `Kỹ thuật viên MQTech xuất phát từ ${settings.address}, phục vụ tận nhà khắp TP. Buôn Ma Thuột gồm Phường Tân Lập, Phường Tân An, Phường Buôn Ma Thuột (gồm khu vực Tân Lợi, Tự An, Tân Thành, Thành Công, Tân Tiến cũ), Phường Thành Nhất (gồm khu vực Khánh Xuân cũ), Phường Ea Kao và các khu vực lân cận. Thời gian di chuyển thường khoảng 15 - 30 phút tại nội thành sau khi xác nhận lịch.`,
+          answer: `Kỹ thuật viên MQTech xuất phát từ ${settings.address}, hiện phục vụ tận nhà tại đúng 3 phường: Phường Tân Lập, Phường Tân An và Phường Buôn Ma Thuột (gồm khu vực Tân Lợi, Tự An, Tân Thành, Thành Công, Tân Tiến cũ). Thời gian di chuyển thường khoảng 15 - 30 phút sau khi xác nhận lịch. Hiện chưa hỗ trợ tận nhà tại Phường Thành Nhất, Phường Ea Kao, Xã Hòa Phú và vùng ngoại thành (khách có thể mang máy trực tiếp đến cửa hàng).`,
         },
         {
           id: "tn-2",

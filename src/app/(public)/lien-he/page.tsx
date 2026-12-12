@@ -159,13 +159,15 @@ export default async function ContactPage() {
                   Khu vực phục vụ tận nhà tại Buôn Ma Thuột
                 </h2>
                 <p className="text-sm text-ink-inverse-muted leading-relaxed">
-                  Thường có mặt tận nhà trong 15 - 30 phút tại nội thành{" "}
+                  Hiện phục vụ tận nhà (thường có mặt 15 - 30 phút) tại đúng 3
+                  phường:{" "}
                   <strong className="text-ink-inverse">Phường Tân Lập</strong>,{" "}
-                  <strong className="text-ink-inverse">Phường Tân An</strong>,{" "}
-                  <strong className="text-ink-inverse">Phường Buôn Ma Thuột</strong>,{" "}
-                  <strong className="text-ink-inverse">Phường Thành Nhất</strong>{" "}
-                  và các khu vực lân cận{" "}
-                  <strong className="text-ink-inverse">Đắk Lắk</strong>.
+                  <strong className="text-ink-inverse">Phường Tân An</strong> và{" "}
+                  <strong className="text-ink-inverse">
+                    Phường Buôn Ma Thuột
+                  </strong>
+                  . Khách ở các khu vực khác vui lòng mang máy trực tiếp tới cửa
+                  hàng.
                 </p>
                 <a
                   href={mapsUrl}
