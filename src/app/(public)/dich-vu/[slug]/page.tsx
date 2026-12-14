@@ -442,10 +442,10 @@ const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
     h1: "Sửa Máy Tính Tận Nơi Tại Buôn Ma Thuột — Cài Win, Mạng & Phần Cứng",
   },
   "sua-laptop-windows": {
-    title: "Sửa Laptop Buôn Ma Thuột Lấy Liền, Bảo Hành",
+    title: "Sửa Laptop BMT — Lấy Liền, Bảo Hành Rõ Ràng",
     description:
-      "Sửa laptop Dell, HP, Asus, Acer, Lenovo tại Buôn Ma Thuột: thay màn hình, bàn phím, pin, sửa bản lề, lỗi nguồn. Kiểm tra miễn phí. Gọi 0987 482 573.",
-    h1: "Sửa Chữa Laptop Windows Tại Buôn Ma Thuột",
+      "Sửa laptop BMT (Buôn Ma Thuột): Dell, HP, Asus, Lenovo, Acer. Thay pin, màn hình, bàn phím, bản lề, lỗi nguồn. Miễn phí kiểm tra tại tiệm. Gọi 0987 482 573.",
+    h1: "Sửa Laptop BMT (Buôn Ma Thuột) — Laptop Windows Lấy Liền, Minh Bạch",
   },
   "cai-win-10-11-phan-mem-tai-nha-bmt": {
     title: "Cài Win Tại Nhà Buôn Ma Thuột — Win 11 Sạch",
