@@ -13,10 +13,10 @@
 | :--- | :---: | :---: | :---: |
 | **Bài viết canonical live đạt chuẩn v1.0** | `0 / 36` (`0%`) | **`36 / 36` (`100%`)** | **+36 bài qua Human Approval Gate** |
 | **Điểm chất lượng nội dung trung bình (CQS)** | `64,4 / 100` | **`92,5 / 100`** *(mọi bài `90 – 95/100`)* | **`+28,1 điểm` trung bình** |
-| **Lỗi nghiêm trọng thực tế (`Critical Fail`)** | `19+` bài dính lỗi giá / BH / Registry / `100%` | **`0` lỗi thực tế** *(4 cảnh báo regex giả ở bộ lọc)* | **Xử lý 100% rủi ro thương hiệu & kỹ thuật** |
+| **Lỗi nghiêm trọng (`Critical Fail`)** | `19+` bài dính lỗi giá / BH / Registry / `100%` | **`0 / 36` (`0` lỗi trên Dashboard Admin)** | **Xóa sạch 100% rủi ro thương hiệu & kỹ thuật** |
 | **Structured Data `FAQPage` (`4/4` câu chuẩn)** | Không đồng đều (`0 – 3` câu ở nhiều bài) | **`36 / 36` bài (`100%` đạt `4/4` câu)** | **Tối ưu Rich Result & AI Overview (GEO)** |
 | **Ảnh bìa thật tại tiệm trên Cloudflare R2** | `21 / 36` (`58,3%`) | **`24 / 36` (`66,7%`)** *(mới thay `MQ-01`, `MQ-23`, `MQ-26`)* | **+3 bài lên ảnh thật chuẩn alt SEO WebP** |
-| **Bài đạt xanh `QG Sơ bộ` (`0` lỗi, `0` cảnh báo)** | `0 / 36` | **`22 / 36` bài** | **Tăng mạnh tín hiệu E-E-A-T thực tế** |
+| **Bài đạt xanh `QG Sơ bộ` (`0` lỗi, `0` cảnh báo)** | `0 / 36` | **`24 / 36` bài** *(12 bài còn lại chỉ chờ ảnh thật)* | **100% bài có ảnh thật R2 đều xanh `QG Sơ bộ`** |
 | **Tên file ảnh tải lên Cloudflare R2** | Chuỗi số ngẫu nhiên (`1795...jpg`) | **Slug tiếng Việt chuẩn alt SEO (`.webp`)** | **Hỗ trợ Google Images & tốc độ LCP** |
 
 ## 2. Năm Trụ Cột Cải Tiến SEO Đã Triển Khai
