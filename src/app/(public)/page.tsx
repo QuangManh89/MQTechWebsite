@@ -43,7 +43,7 @@ const MARQUEE_ITEMS = [
   "Linh kiện chính hãng & zin OEM chuẩn",
   "Báo đúng giá, không phát sinh",
   "Quan sát sửa chữa trực tiếp",
-  "Bảo hành điện tử 1 đổi 1",
+  "Bảo hành rõ ràng theo từng hạng mục",
   "Không sửa không thu phí tại tiệm",
 ];
 
@@ -153,7 +153,7 @@ const FAQ_ITEMS: FaqItem[] = [
     id: "faq-5",
     question: "Dữ liệu cá nhân của tôi có được bảo mật khi sửa máy không?",
     answer:
-      "MQTech không truy cập hay sao chép dữ liệu riêng tư của khách hàng. Khi cần cài lại hệ điều hành hoặc thay ổ cứng, kỹ thuật viên kiểm tra sức khỏe ổ cứng, xác nhận thư mục cần giữ cùng khách, sao lưu sang thiết bị/vùng độc lập và kiểm tra mở lại tệp trước khi tiến hành theo sự đồng ý của khách.",
+      "MQTech không truy cập hay sao chép dữ liệu riêng tư của khách hàng. Khi cần cài lại hệ điều hành hoặc thay ổ cứng, kỹ thuật viên kiểm tra sức khỏe ổ cứng, xác nhận thư mục cần giữ cùng khách, ưu tiên sao lưu sang ổ cứng ngoài / thiết bị lưu trữ vật lý độc lập và kiểm tra mở lại tệp trước khi tiến hành theo sự đồng ý của khách.",
   },
   {
     id: "faq-6",
@@ -411,10 +411,10 @@ export default async function HomePage() {
                   </div>
                   <div>
                     <p className="font-mono text-base font-bold text-ink-inverse tabular-nums">
-                      1 đổi 1
+                      Minh bạch
                     </p>
                     <p className="text-ink-inverse-muted mt-0.5">
-                      Bảo hành điện tử SĐT
+                      Bảo hành điện tử theo hạng mục
                     </p>
                   </div>
                   <div>

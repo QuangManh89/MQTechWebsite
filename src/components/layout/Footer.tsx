@@ -219,7 +219,7 @@ export function Footer({ settings }: { settings: SiteSetting }) {
             © {currentYear} {settings.brandName}. Bảo lưu mọi quyền.
           </p>
           <p>
-            Kiểm tra miễn phí • Báo giá minh bạch • Bảo hành điện tử 1 đổi 1
+            Kiểm tra minh bạch • Báo giá trước khi sửa • Bảo hành rõ ràng theo từng hạng mục
           </p>
         </div>
       </div>

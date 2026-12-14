@@ -347,6 +347,26 @@ export function evaluateContentQualityGate(input: QualityGateInput): QualityGate
     });
   }
 
+  // 9. Internal Registry / Governance codes leaked to public content (BF-01..BF-20, NEEDS_CONFIRMATION)
+  const internalCodeHit = findFirstMatch(
+    textFields,
+    /\b(?:BF-\d{2}[a-z]?|NEEDS_CONFIRMATION|MQTECH-[A-Z]{3}-\d\.\d)\b/
+  );
+  if (internalCodeHit) {
+    criticalFails.push({
+      id: "cf-internal-code-leak",
+      severity: "critical",
+      moduleRef: "Module 01 & P1-04 (Chặn lộ mã quản trị nội bộ)",
+      title: "Lộ mã quản trị nội bộ (BF-xx / NEEDS_CONFIRMATION) ra nội dung công khai",
+      location: internalCodeHit.location,
+      detected: internalCodeHit.snippet,
+      explanation:
+        "Các mã như BF-08, BF-13 hay NEEDS_CONFIRMATION chỉ dùng trong tài liệu quản trị nội bộ, không dành cho người đọc trên website công khai.",
+      suggestion:
+        "Xóa mã nội bộ khỏi tiêu đề/thân bài và diễn đạt lại bằng ngôn ngữ tự nhiên, dễ hiểu cho khách hàng.",
+    });
+  }
+
   // =========================================================================
   // B. EDITORIAL & BUSINESS WARNINGS (Cần rà soát — Non-blocking)
   // =========================================================================

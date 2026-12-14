@@ -556,20 +556,30 @@ export function ArticleBody({
         })}
       </div>
 
-      {/* Standalone Article Gallery Section (Album ảnh thực tế & Kỹ thuật) */}
-      {standaloneGalleryItems.length > 0 && (
+      {/* Standalone Article Gallery Section (tự phân biệt ảnh thực tế vs ảnh minh họa) */}
+      {standaloneGalleryItems.length > 0 && (() => {
+        const hasStockImage = standaloneGalleryItems.some((item) =>
+          /(?:unsplash\.com|pexels\.com)/i.test(item.url || "")
+        );
+        const galleryHeading = hasStockImage
+          ? `Hình ảnh minh họa (${standaloneGalleryItems.length})`
+          : `Bộ sưu tập hình ảnh thực tế (${standaloneGalleryItems.length})`;
+        const gallerySubtitle = hasStockImage
+          ? "Ảnh minh họa trực quan giúp theo dõi các bước hướng dẫn (bấm vào từng ảnh để xem rõ hơn)."
+          : "Bấm vào từng ảnh để xem chi tiết tình trạng linh kiện và quá trình xử lý kỹ thuật tại MQTech.";
+        return (
         <section
-          aria-label="Hình ảnh minh họa thực tế"
+          aria-label={hasStockImage ? "Hình ảnh minh họa" : "Hình ảnh thực tế tại MQTech"}
           className="mx-auto max-w-[68ch] mt-12 rounded-2xl border border-line bg-surface p-6 sm:p-8 shadow-card"
         >
           <div className="flex items-center gap-2 mb-4">
             <ImageIcon className="h-5 w-5 text-brand" aria-hidden="true" />
             <h3 className="font-heading text-lg font-bold text-navy">
-              Bộ sưu tập hình ảnh thực tế ({standaloneGalleryItems.length})
+              {galleryHeading}
             </h3>
           </div>
           <p className="text-xs text-ink-muted mb-6">
-            Bấm vào từng ảnh để xem chi tiết tình trạng linh kiện và quá trình xử lý kỹ thuật.
+            {gallerySubtitle}
           </p>
 
           <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
@@ -590,7 +600,7 @@ export function ArticleBody({
               >
                 <img
                   src={item.url}
-                  alt={item.caption || item.name || "Ảnh minh họa thực tế"}
+                  alt={item.caption || item.name || (hasStockImage ? "Hình ảnh minh họa" : "Hình ảnh kỹ thuật MQTech")}
                   loading="lazy"
                   decoding="async"
                   className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
@@ -604,7 +614,8 @@ export function ArticleBody({
             ))}
           </div>
         </section>
-      )}
+        );
+      })()}
 
       {/* Lightbox Modal */}
       <ImageLightbox
