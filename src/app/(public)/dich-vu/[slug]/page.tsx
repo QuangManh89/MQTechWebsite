@@ -279,6 +279,12 @@ function getServiceAeoContent(
           answer:
             "MQTech làm việc 08:00 – 19:00 từ Thứ 2 đến Thứ 7, Chủ Nhật nghỉ, nếu đặt trước thì vẫn làm.",
         },
+        {
+          id: "tn-5",
+          question: "Sửa máy tính tại nhà BMT giá bao nhiêu?",
+          answer:
+            "Giá tham khảo tháng 12/2026 cho dịch vụ tại nhà: cài Windows + driver + phần mềm 150.000đ - 200.000đ; vệ sinh laptop văn phòng 150.000đ (laptop gaming/MacBook 200.000đ - 250.000đ); vệ sinh PC để bàn 150.000đ - 300.000đ; sửa lỗi mạng LAN, Wi-Fi, máy in văn phòng 200.000đ. Chi phí linh kiện (nếu có) được báo trước khi làm và có thể thay đổi theo tình trạng máy. Kiểm tra tại nhà miễn phí khi bạn đồng ý sửa; nếu không sửa, phụ thu 50.000đ phí đi lại. Vệ sinh và cài Windows không áp dụng bảo hành, chỉ hỗ trợ kỹ thuật 1 tuần.",
+        },
       ],
     };
   }
@@ -442,10 +448,10 @@ const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
     h1: "Sửa Chữa Laptop Windows Tại Buôn Ma Thuột",
   },
   "cai-win-10-11-phan-mem-tai-nha-bmt": {
-    title: "Cài Win 10, 11 & Phần Mềm Tận Nhà Tại BMT",
+    title: "Cài Win Tại Nhà Buôn Ma Thuột — Win 11 Sạch",
     description:
-      "Cài Windows 11 sạch chuẩn hãng (hỗ trợ Win 10 khi cần tương thích), cài phần mềm theo giấy phép hợp lệ, sao lưu dữ liệu an toàn tại BMT. Gọi 0987 482 573.",
-    h1: "Cài Windows 11, 10 & Phần Mềm Tại Nhà Buôn Ma Thuột",
+      "Cài Win tại nhà Buôn Ma Thuột: Windows 11 sạch, đủ driver, sao lưu dữ liệu theo quy trình 5 bước, phần mềm theo giấy phép hợp lệ. Gọi 0987 482 573.",
+    h1: "Cài Win Tại Nhà Buôn Ma Thuột — Windows 11 Sạch & Phần Mềm Theo Giấy Phép",
   },
   "sua-macbook-chuyen-nghiep": {
     title: "Sửa MacBook Air, Pro Tại Buôn Ma Thuột",
