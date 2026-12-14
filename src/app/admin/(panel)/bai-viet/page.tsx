@@ -578,15 +578,22 @@ export default function AdminPostsPage() {
                 className="flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-line bg-surface shadow-card transition-all hover:border-brand/40"
               >
                 <div className="flex gap-4 p-5 min-w-0">
-                  <img
-                    src={post.coverImage}
-                    alt={post.title}
-                    width={224}
-                    height={192}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-24 w-28 shrink-0 rounded-xl object-cover bg-surface-muted border border-line"
-                  />
+                  {post.coverImage ? (
+                    <img
+                      src={post.coverImage}
+                      alt={post.title}
+                      width={224}
+                      height={192}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-24 w-28 shrink-0 rounded-xl object-cover bg-surface-muted border border-line"
+                    />
+                  ) : (
+                    <div className="flex h-24 w-28 shrink-0 flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-line bg-surface-subtle text-[10px] font-medium text-ink-muted text-center px-2">
+                      <Images className="h-4 w-4 text-ink-subtle" aria-hidden="true" />
+                      <span>Chờ ảnh R2</span>
+                    </div>
+                  )}
                   <div className="space-y-1.5 min-w-0">
                     <div className="flex items-center gap-1.5 flex-wrap">
                       <span className="inline-flex rounded-full bg-brand-light px-2.5 py-0.5 text-xs font-semibold text-brand">
@@ -823,15 +830,20 @@ export default function AdminPostsPage() {
                   htmlFor="postCoverImage"
                   className="block text-xs font-semibold text-ink-muted"
                 >
-                  Ảnh bìa bài viết chính (Cover Image) *
+                  Ảnh bìa bài viết chính (Cover Image){" "}
+                  {editing.isPublished !== false ? "*" : "(tùy chọn khi lưu bản nháp)"}
                 </label>
                 <span className="text-[11px] text-ink-muted">Tối đa 5MB / file</span>
               </div>
               <div className="flex flex-wrap items-center gap-3">
                 <input
                   id="postCoverImage"
-                  required
-                  placeholder="https://..."
+                  required={editing.isPublished !== false}
+                  placeholder={
+                    editing.isPublished !== false
+                      ? "Tải ảnh thật lên Cloudflare R2 bên phải hoặc dán URL..."
+                      : "Có thể để trống khi lưu bản nháp chờ ảnh thật..."
+                  }
                   value={editing.coverImage || ""}
                   onChange={(e) =>
                     setEditing({ ...editing, coverImage: e.target.value })
