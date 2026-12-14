@@ -1,26 +1,55 @@
 "use client";
 
 import Link from "next/link";
-import { CalendarCheck, Facebook, MessageCircle, Phone } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowUp, CalendarCheck, MessageCircle, Phone } from "lucide-react";
 
 interface FloatingQuickContactProps {
   hotline: string;
   hotlineRaw: string;
   zaloUrl: string;
-  messengerUrl: string;
 }
+
+const SHOW_BACK_TO_TOP_AFTER_PX = 400;
 
 export function FloatingQuickContact({
   hotline,
   hotlineRaw,
   zaloUrl,
-  messengerUrl,
 }: FloatingQuickContactProps) {
+  const [showTop, setShowTop] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setShowTop(window.scrollY > SHOW_BACK_TO_TOP_AFTER_PX);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  function scrollToTop() {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  }
+
   return (
     <aside
       aria-label="Liên hệ nhanh"
       className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-around gap-1 border-t border-line bg-surface/95 pl-[max(0.5rem,env(safe-area-inset-left))] pr-[max(0.5rem,env(safe-area-inset-right))] pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:inset-auto sm:bottom-6 sm:right-4 lg:right-6 sm:flex-col sm:items-end sm:gap-2.5 sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none"
     >
+      {showTop && (
+        <button
+          type="button"
+          onClick={scrollToTop}
+          title="Lên đầu trang"
+          aria-label="Cuộn lên đầu trang"
+          className="absolute bottom-full right-3 mb-3 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-navy shadow-lg transition-[background-color,border-color,color,transform] hover:border-brand hover:text-brand sm:static sm:right-auto sm:mb-0 sm:h-12 sm:w-12 sm:border-0 sm:bg-navy sm:text-ink-inverse sm:hover:scale-105 sm:hover:bg-brand sm:hover:text-ink-inverse"
+        >
+          <ArrowUp className="h-5 w-5" aria-hidden="true" />
+        </button>
+      )}
+
       <Link
         href="/dat-lich"
         title="Đặt lịch sửa tại nhà / tại tiệm"
@@ -33,18 +62,6 @@ export function FloatingQuickContact({
         />
         <span className="truncate sm:sr-only">Đặt lịch</span>
       </Link>
-
-      <a
-        href={messengerUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        title="Nhắn tin Fanpage Facebook"
-        aria-label="Nhắn tin Messenger Fanpage"
-        className="flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1 rounded-xl border border-line bg-surface-subtle px-2 py-2 text-xs font-semibold text-navy transition-[background-color,border-color,color,transform] hover:border-brand hover:text-brand min-[380px]:gap-1.5 min-[380px]:px-3 sm:h-12 sm:w-12 sm:flex-initial sm:rounded-full sm:border-0 sm:bg-navy sm:p-0 sm:text-ink-inverse sm:shadow-lg sm:hover:scale-105 sm:hover:bg-brand"
-      >
-        <Facebook className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" aria-hidden="true" />
-        <span className="truncate sm:sr-only">Fanpage</span>
-      </a>
 
       <a
         href={zaloUrl}

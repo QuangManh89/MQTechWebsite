@@ -51,7 +51,6 @@ gtag('config', ${JSON.stringify(ga4Id)});`}
         hotline={settings.hotline}
         hotlineRaw={settings.hotlineRaw}
         zaloUrl={settings.zaloUrl}
-        messengerUrl={settings.messengerUrl}
       />
       <ConversionTracker />
     </div>
