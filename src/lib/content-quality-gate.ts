@@ -215,7 +215,7 @@ export function evaluateContentQualityGate(input: QualityGateInput): QualityGate
         Math.min(f.text.length, m.index + m[0].length + 60)
       );
       if (
-        /(?:giấy\s*phép\s*(?:sử\s*dụng\s*)?hợp\s*lệ|bản\s*quyền\s*hợp\s*lệ|tài\s*khoản\s*(?:bản\s*quyền|hợp\s*lệ)|mã\s*nguồn\s*mở|LibreOffice|OpenOffice)/i.test(
+        /(?:theo\s*giấy\s*phép|giấy\s*phép\s*(?:sử\s*dụng\s*)?(?:hợp\s*lệ|khách)|bản\s*quyền\s*(?:Office\s*)?hợp\s*lệ|tài\s*khoản\s*(?:bản\s*quyền|hợp\s*lệ)|miễn\s*phí\s*chính\s*thống|Microsoft\s*365\s*Online|mã\s*nguồn\s*mở|LibreOffice|OpenOffice|miễn\s*phí\s*không\?)/i.test(
           nearby
         )
       ) {
@@ -244,10 +244,11 @@ export function evaluateContentQualityGate(input: QualityGateInput): QualityGate
     });
   }
 
-  // 6. Prohibited arrival time claims ("15 phút", "15-20 phút", "siêu tốc")
+  // 6. Prohibited arrival time claims ("có mặt 15 phút", "có mặt 15-20 phút", "siêu tốc")
+  // Scoped to arrival/dispatch phrasing so repair/install durations ("Lắp RAM mất 15–20 phút") are not flagged.
   const arrivalHit = findFirstMatch(
     textFields,
-    /(?:có\s*mặt[^.\n]{0,18}(?:sau\s*)?15\s*phút|15\s*[-–]\s*20\s*phút|(?:có\s*mặt|phục\s*vụ)\s*siêu\s*tốc)/i,
+    /(?:(?:có\s*mặt|tới\s*nơi|đến\s*nhà|di\s*chuyển|tận\s*nơi|tận\s*nhà)[^.\n]{0,28}(?:(?:sau\s*)?15\s*phút|15\s*[-–]\s*20\s*phút)|(?:có\s*mặt|phục\s*vụ)\s*siêu\s*tốc)/i,
     { allowNegationBypass: true }
   );
   if (arrivalHit) {
