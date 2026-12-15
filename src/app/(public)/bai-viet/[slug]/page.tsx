@@ -20,6 +20,10 @@ import {
   buildFaqJsonLd,
   serializeJsonLd,
 } from "@/lib/json-ld";
+import {
+  getPostTypeBadge,
+  resolvePostCategory,
+} from "@/lib/blog-categories";
 
 export const revalidate = 300;
 export const dynamicParams = true;
@@ -165,12 +169,15 @@ export default async function PostDetailPage({
   ).replace(/\/$/, "");
   const canonicalUrl = `${baseUrl}/bai-viet/${post.slug}`;
 
+  const displayCategory = resolvePostCategory(post.category, post.slug);
+  const postTypeBadge = getPostTypeBadge(displayCategory);
+
   const otherPosts = allPosts.filter((p) => p.id !== post.id);
   const sameCategoryPosts = otherPosts.filter(
-    (p) => p.category === post.category
+    (p) => resolvePostCategory(p.category, p.slug) === displayCategory
   );
   const otherCategoryPosts = otherPosts.filter(
-    (p) => p.category !== post.category
+    (p) => resolvePostCategory(p.category, p.slug) !== displayCategory
   );
   const relatedPosts = [...sameCategoryPosts, ...otherCategoryPosts].slice(
     0,
@@ -190,6 +197,7 @@ export default async function PostDetailPage({
     authorName: post.authorName,
     brandName: settings.brandName,
     baseUrl,
+    articleSection: displayCategory,
   });
 
   const faqItems = extractFaqItems(post.content);
@@ -217,10 +225,18 @@ export default async function PostDetailPage({
         />
 
         <header className="space-y-4 mt-2">
-          <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-ink-muted">
-            <span className="inline-flex rounded-full bg-brand-light px-3 py-1 font-semibold text-brand">
-              {post.category}
+          <div className="flex flex-wrap items-center gap-2.5 text-xs font-medium text-ink-muted">
+            <span
+              className={`inline-flex items-center rounded-full border px-2.5 py-0.5 font-bold ${postTypeBadge.className}`}
+            >
+              {postTypeBadge.label}
             </span>
+            <Link
+              href={`/bai-viet?danh-muc=${encodeURIComponent(displayCategory)}`}
+              className="inline-flex rounded-full bg-surface-subtle border border-line-subtle px-3 py-0.5 font-semibold text-navy hover:border-brand/40 hover:text-brand transition-colors"
+            >
+              {displayCategory}
+            </Link>
             <span className="inline-flex items-center gap-1.5">
               <User className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
               <span>{post.authorName}</span>
@@ -293,32 +309,43 @@ export default async function PostDetailPage({
               </Link>
             </div>
             <div className="grid gap-6 md:grid-cols-3">
-              {relatedPosts.map((rel) => (
-                <Link
-                  key={rel.id}
-                  href={`/bai-viet/${rel.slug}`}
-                  className="group flex min-w-0 flex-col justify-between rounded-2xl border border-line bg-surface p-6 shadow-card transition-all hover:-translate-y-1 hover:border-brand/40"
-                >
-                  <div className="space-y-2">
-                    <span className="inline-flex rounded-full bg-brand-light px-2.5 py-0.5 text-xs font-semibold text-brand">
-                      {rel.category}
+              {relatedPosts.map((rel) => {
+                const relCategory = resolvePostCategory(rel.category, rel.slug);
+                const relBadge = getPostTypeBadge(relCategory);
+                return (
+                  <Link
+                    key={rel.id}
+                    href={`/bai-viet/${rel.slug}`}
+                    className="group flex min-w-0 flex-col justify-between rounded-2xl border border-line bg-surface p-6 shadow-card transition-[transform,border-color] hover:-translate-y-1 hover:border-brand/40"
+                  >
+                    <div className="space-y-2">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span
+                          className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-bold ${relBadge.className}`}
+                        >
+                          {relBadge.label}
+                        </span>
+                        <span className="inline-flex rounded-full bg-surface-subtle border border-line-subtle px-2.5 py-0.5 text-xs font-medium text-ink-muted">
+                          {relCategory}
+                        </span>
+                      </div>
+                      <h3 className="font-heading text-lg font-bold text-navy group-hover:text-brand transition-colors break-words">
+                        {rel.title}
+                      </h3>
+                      <p className="text-sm text-ink-muted line-clamp-2 break-words">
+                        {rel.excerpt}
+                      </p>
+                    </div>
+                    <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-brand">
+                      Đọc tiếp{" "}
+                      <ArrowRight
+                        className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
                     </span>
-                    <h3 className="font-heading text-lg font-bold text-navy group-hover:text-brand transition-colors break-words">
-                      {rel.title}
-                    </h3>
-                    <p className="text-sm text-ink-muted line-clamp-2 break-words">
-                      {rel.excerpt}
-                    </p>
-                  </div>
-                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-brand">
-                    Đọc tiếp{" "}
-                    <ArrowRight
-                      className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
-                      aria-hidden="true"
-                    />
-                  </span>
-                </Link>
-              ))}
+                  </Link>
+                );
+              })}
             </div>
           </section>
         )}

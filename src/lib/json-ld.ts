@@ -24,11 +24,13 @@ export function buildArticleJsonLd(input: {
   authorName: string;
   brandName: string;
   baseUrl: string;
+  articleSection?: string;
 }): WithContext<Article> {
   return {
     "@context": "https://schema.org",
     "@type": "Article",
     inLanguage: "vi-VN",
+    ...(input.articleSection ? { articleSection: input.articleSection } : {}),
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": input.canonicalUrl,
