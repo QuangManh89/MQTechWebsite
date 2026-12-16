@@ -1,48 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="av-title">
-  <title id="av-title">MQComputer Avatar (Titanium Cobalt Edition)</title>
-  <circle cx="128" cy="128" r="124" fill="#0B1120" stroke="#2563EB" stroke-width="1.5" stroke-opacity="0.4" />
-  <g transform="translate(18, 18) scale(0.86)">
-    <g id="symbol">
-    <!-- Q Ring with clearance mask -->
-    <defs>
-      <mask id="qMask">
-        <rect width="256" height="256" fill="#FFFFFF" />
-        <rect x="46" y="40" width="38" height="176" fill="#000000" />
-        <rect x="172" y="40" width="38" height="176" fill="#000000" />
-      </mask>
-    </defs>
-    
-    <path fill="#2563EB" fill-rule="evenodd" mask="url(#qMask)" d="
-      M 128 48
-      A 80 80 0 1 1 127.9 48
-      Z
-      M 128 64
-      A 64 64 0 1 0 128.1 64
-      Z
-    " />
-
-    <!-- Q Tail: Emerging at exact 45 degrees -->
-    <polygon points="186,170 200,156 232,188 218,202" fill="#2563EB" />
-
-    <!-- Letter M: Razor-sharp architectural geometry -->
-    <rect x="58" y="52" width="14" height="152" fill="#38BDF8" />
-    <rect x="48" y="52" width="34" height="5" fill="#38BDF8" />
-    <rect x="48" y="199" width="34" height="5" fill="#38BDF8" />
-
-    <rect x="184" y="52" width="14" height="152" fill="#38BDF8" />
-    <rect x="174" y="52" width="34" height="5" fill="#38BDF8" />
-    <rect x="174" y="199" width="34" height="5" fill="#38BDF8" />
-
-    <!-- Central V Diagonal: Mathematically exact 60.00 degree slopes -->
-    <polygon points="
-      70,54
-      78,54
-      128,141
-      178,54
-      186,54
-      132,147
-      124,147
-    " fill="#38BDF8" />
-  </g>
+  <title id="av-title">MQTech Brand Avatar</title>
+  <rect x="4" y="4" width="248" height="248" rx="48" fill="#0B1120" stroke="#1E293B" stroke-width="4" />
+  <g transform="translate(26, 26) scale(0.8)">
+    <!-- Q Ring (Top & Bottom Baked Arcs, zero mask) -->
+    <path fill="#38BDF8" d="M 86 55.25 A 84 84 0 0 1 170 55.25 L 170 82.39 A 62 62 0 0 0 86 82.39 Z" />
+    <path fill="#38BDF8" d="M 170 200.75 A 84 84 0 0 1 86 200.75 L 86 173.61 A 62 62 0 0 0 170 173.61 Z" />
+    <!-- Q Tail (Exact 45 deg, cleanly emerging from right stem) -->
+    <polygon points="202,156 234,188 218,204 202,188" fill="#38BDF8" />
+    <!-- Letter M (Architectural geometric stems & serifs) -->
+    <rect x="54" y="48" width="20" height="160" fill="#FFFFFF" />
+    <rect x="44" y="48" width="40" height="8" fill="#FFFFFF" />
+    <rect x="44" y="200" width="40" height="8" fill="#FFFFFF" />
+    <rect x="182" y="48" width="20" height="160" fill="#FFFFFF" />
+    <rect x="172" y="48" width="40" height="8" fill="#FFFFFF" />
+    <rect x="172" y="200" width="40" height="8" fill="#FFFFFF" />
+    <!-- Central V Diagonal (Exact 60.00 deg slopes) -->
+    <polygon points="66,48 82,48 128,127.67 174,48 190,48 135,143.26 121,143.26" fill="#FFFFFF" />
   </g>
 </svg>

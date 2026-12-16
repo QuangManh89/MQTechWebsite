@@ -1,18 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
-  <defs>
-    <mask id="qMask-light">
-      <rect width="256" height="256" fill="#FFFFFF" />
-      <rect x="42" y="38" width="44" height="180" fill="#000000" />
-      <rect x="170" y="38" width="44" height="180" fill="#000000" />
-    </mask>
-  </defs>
-  <path fill="#2563eb" fill-rule="evenodd" mask="url(#qMask-light)" d="M 128 44 A 84 84 0 1 1 127.9 44 Z M 128 66 A 62 62 0 1 0 128.1 66 Z" />
-  <polygon points="182,168 198,152 234,188 218,204" fill="#2563eb" />
-  <rect x="54" y="48" width="20" height="160" fill="#0f172a" />
-  <rect x="44" y="48" width="40" height="8" fill="#0f172a" />
-  <rect x="44" y="200" width="40" height="8" fill="#0f172a" />
-  <rect x="182" y="48" width="20" height="160" fill="#0f172a" />
-  <rect x="172" y="48" width="40" height="8" fill="#0f172a" />
-  <rect x="172" y="200" width="40" height="8" fill="#0f172a" />
-  <polygon points="66,50 82,50 128,136 174,50 190,50 135,154 121,154" fill="#0f172a" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="sym-color-title">
+  <title id="sym-color-title">MQTech Symbol (Color - Light Background)</title>
+  <g id="symbol">
+    <!-- Q Ring (Top & Bottom Baked Arcs, zero mask) -->
+    <path fill="#2563EB" d="M 86 55.25 A 84 84 0 0 1 170 55.25 L 170 82.39 A 62 62 0 0 0 86 82.39 Z" />
+    <path fill="#2563EB" d="M 170 200.75 A 84 84 0 0 1 86 200.75 L 86 173.61 A 62 62 0 0 0 170 173.61 Z" />
+    <!-- Q Tail (Exact 45 deg, cleanly emerging from right stem) -->
+    <polygon points="202,156 234,188 218,204 202,188" fill="#2563EB" />
+    <!-- Letter M (Architectural geometric stems & serifs) -->
+    <rect x="54" y="48" width="20" height="160" fill="#0F172A" />
+    <rect x="44" y="48" width="40" height="8" fill="#0F172A" />
+    <rect x="44" y="200" width="40" height="8" fill="#0F172A" />
+    <rect x="182" y="48" width="20" height="160" fill="#0F172A" />
+    <rect x="172" y="48" width="40" height="8" fill="#0F172A" />
+    <rect x="172" y="200" width="40" height="8" fill="#0F172A" />
+    <!-- Central V Diagonal (Exact 60.00 deg slopes) -->
+    <polygon points="66,48 82,48 128,127.67 174,48 190,48 135,143.26 121,143.26" fill="#0F172A" />
+  </g>
 </svg>
