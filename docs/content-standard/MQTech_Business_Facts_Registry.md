@@ -2,7 +2,7 @@
 
 - **Mã tài liệu:** `MQTECH-BFR-1.0`
 - **Thuộc bộ:** [MQTech Content Quality Standard v1.0](./MQTech_Content_Quality_Standard_v1.0.md) (Module 07 — Phase 2 Human Approval Gate)
-- **Ngày khởi tạo:** `12/12/2026` · **Cập nhật gần nhất:** `12/12/2026` (`v1.3` — Thu hẹp phạm vi tận nhà đúng 3 phường `BF-06`/`BF-17`)
+- **Ngày khởi tạo:** `12/12/2026` · **Cập nhật gần nhất:** `17/12/2026` (`v1.4` — Hoàn tất `21/21` mục `CONFIRMED`: chốt Google Business Profile & Maps nhúng `BF-20b`)
 - **Nguyên tắc khóa cứng:**
   - Đây là **nguồn dữ liệu kinh doanh chuẩn duy nhất** cho toàn website, bài viết và trang dịch vụ.
   - AI Agent **không được tự suy luận, tự bịa hoặc tự đổi trạng thái** từ `NEEDS_CONFIRMATION` sang `CONFIRMED`.
@@ -10,7 +10,7 @@
 
 ---
 
-## Phần A — Các thông tin đã xác nhận (`CONFIRMED` — 20/20 mục chính)
+## Phần A — Các thông tin đã xác nhận (`CONFIRMED` — 21/21 mục, hoàn tất 100%)
 
 | Mã | Hạng mục | Giá trị đã xác nhận | Người xác nhận | Ngày xác nhận | Trạng thái | Điều kiện áp dụng & Ghi chú |
 | :---: | :--- | :--- | :--- | :---: | :---: | :--- |
@@ -33,15 +33,14 @@
 | `BF-17` | Khu vực chưa hỗ trợ tận nhà | **Chưa hỗ trợ phục vụ tận nhà** tại **Phường Thành Nhất** *(gồm Khánh Xuân cũ)*, **Phường Ea Kao**, **Xã Hòa Phú** và các khu vực ngoại thành/huyện lân cận. | Chủ tiệm | 12/12/2026 | `CONFIRMED` | Hiện chỉ hỗ trợ tận nhà tại đúng 3 phường (`BF-06`: Tân Lập, Tân An, Buôn Ma Thuột). Khách ở khu vực khác có thể mang máy trực tiếp đến cửa hàng MQTech (Đường Võ Thị Sáu, P. Tân Lập) |
 | `BF-18` | Chính sách & thời hạn bảo hành chi tiết | - **Hình thức:** Hỗ trợ bảo hành **cả tại cửa hàng và tận nơi** (nội thành BMT).<br>- **Pin Laptop Windows & Pin MacBook:** **`3 – 6 tháng`** (1 đổi 1).<br>- **Màn hình Laptop & Bàn phím Laptop:** **`3 – 6 tháng`**.<br>- **Sửa Mainboard Laptop:** **`3 – 6 tháng`** · **Sửa Mainboard PC:** **`3 tháng`** · **Sửa bản lề:** **`3 tháng`**.<br>- **RAM / SSD / Nguồn PSU chính hãng:** **`36 tháng`**.<br>- **Vệ sinh máy & Cài Windows:** **Không bảo hành — chỉ hỗ trợ kỹ thuật (từ xa / phát sinh) trong `1 tuần`**. | Chủ tiệm | 12/12/2026 | `CONFIRMED` | **Cần đồng bộ lại:** Sửa FAQ trang chủ & bài MacBook `MQ-17` (`6–12 tháng` → `3–6 tháng`); sửa các dòng Vệ sinh & Cài Windows trên `/admin/bang-gia` (`1 tháng` → `Hỗ trợ 1 tuần, không bảo hành`) |
 | `BF-19` | Chính sách ưu đãi đặt lịch online (`bookingDiscount`) | Ưu đãi đặt lịch online áp dụng cho **cả công dịch vụ và linh kiện thay thế** *(theo mức giảm hiển thị trên website từ `settings.bookingDiscount`)*. | Chủ tiệm | 12/12/2026 | `CONFIRMED` | Ghi đúng mức giảm cấu hình trên site, không tự bịa thêm khuyến mãi ngoài hệ thống |
-| `BF-20` | Email, Tên miền & Fanpage chính thức | - Email: `lienhe@suamaytinhbmt.id.vn`<br>- Tên miền: `suamaytinhbmt.id.vn`<br>- Fanpage chính thức: `https://www.facebook.com/suamaytinhbmt` | Chủ tiệm | 12/12/2026 | `CONFIRMED` | Link Google Business Profile / Google Maps nhúng đang theo dõi riêng ở `BF-20b` |
+| `BF-20` | Email, Tên miền & Fanpage chính thức | - Email: `lienhe@suamaytinhbmt.id.vn`<br>- Tên miền: `suamaytinhbmt.id.vn`<br>- Fanpage chính thức: `https://www.facebook.com/suamaytinhbmt` | Chủ tiệm | 12/12/2026 | `CONFIRMED` | Đồng bộ NAP & `sameAs` trên toàn hệ thống |
+| `BF-20b` | Google Business Profile & Google Maps chính thức | - Tên hồ sơ đã duyệt: `MQTech - Sửa Máy Tính Tại Nhà BMT`<br>- Link chia sẻ GBP: `https://maps.app.goo.gl/ZGfjbZtUvNDjBUgr9`<br>- CID: `7649162078079597761` (`0x3171f70075050759:0x6a2747ebbe2ebcc1`)<br>- Tọa độ ghim thật: `12.6801221, 108.0796118`<br>- Mã nhúng iframe: `https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d243.28008235507167!2d108.07567834047966!3d12.681977071650511!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3171f70075050759%3A0x6a2747ebbe2ebcc1!2zTVFUZWNoIC0gU-G7rWEgTcOheSBUw61uaCBU4bqhaSBOaMOgIEJNVA!5e0!3m2!1svi!2s!4v1797489553906!5m2!1svi!2s` | Chủ tiệm | 17/12/2026 | `CONFIRMED` | Đã tích hợp vào Schema `LocalBusiness` (`geo`, `hasMap`, `sameAs`), nút chỉ đường & iframe trang `/lien-he`, nút Google Maps ở Footer |
 
 ---
 
 ## Phần B — Điểm còn lại chờ bổ sung sau (`NEEDS_CONFIRMATION`)
 
-| Mã | Hạng mục | Hiện trạng đang thiếu | Đề xuất | Trạng thái |
-| :---: | :--- | :--- | :--- | :---: |
-| `BF-20b` | **Link Google Business Profile & Google Maps nhúng** | Chưa có URL chính thức Google Business Profile & iframe Maps nhúng trong `/admin/cai-dat`. | Khi anh cập nhật xong trên Google Business Profile, bổ sung link vào đây và dán vào `/admin/cai-dat`. | `NEEDS_CONFIRMATION` |
+*Không còn mục nào đang chờ xác nhận (`0/21`). Toàn bộ Business Facts đã được chủ tiệm xác nhận chính thức.*
 
 ---
 
@@ -54,3 +53,4 @@
 | 12/12/2026 | `1.1` | Chủ tiệm xác nhận **`BF-14` → `BF-20`** (quy trình dữ liệu 5 bước, giá pin gồm công thay & không phí đi lại nội thành, giá cốt lõi `/bang-gia`, chưa hỗ trợ ngoại thành/Hòa Phú, BH tại tiệm & tận nơi, ưu đãi online cho cả dịch vụ & linh kiện, email & Fanpage). | Chủ tiệm MQTech |
 | 12/12/2026 | `1.2` | Chủ tiệm chốt **`BF-18b`**: Bảo hành Pin MacBook là **`3 – 6 tháng`** (không phải `6–12 tháng`); Mainboard Laptop **`3 – 6 tháng`**, Mainboard PC **`3 tháng`**; **Vệ sinh máy & Cài Windows không bảo hành, chỉ hỗ trợ `1 tuần`**. Hoàn tất **20/20** mục chính (chỉ còn `BF-20b` link GBP/Maps chờ gắn sau). | Chủ tiệm MQTech |
 | 12/12/2026 | `1.3` | Chủ tiệm chốt lại **`BF-06` & `BF-17`**: Hiện tại **chỉ phục vụ tận nhà tại đúng 3 phường: Phường Tân An, Phường Tân Lập và Phường Buôn Ma Thuột**; chưa hỗ trợ tận nhà tại Phường Thành Nhất (Khánh Xuân cũ), Phường Ea Kao, Xã Hòa Phú và ngoại thành. | Chủ tiệm MQTech |
+| 17/12/2026 | `1.4` | Chủ tiệm xác nhận **`BF-20b`**: Google Business Profile `MQTech - Sửa Máy Tính Tại Nhà BMT` đã được Google duyệt xác minh (`https://maps.app.goo.gl/ZGfjbZtUvNDjBUgr9`, tọa độ `12.6801221, 108.0796118`, iframe Maps nhúng chính thức). Hoàn tất **21/21 (100%)** mục `CONFIRMED`. | Chủ tiệm MQTech |

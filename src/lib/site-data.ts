@@ -3,6 +3,7 @@ import { db } from "@/db";
 import { ensureDbReady } from "@/db/ensure-db";
 import { siteSettings, services, pricingItems, posts } from "@/db/schema";
 import { asc, desc, eq } from "drizzle-orm";
+import { MQTECH_GBP_EMBED_URL } from "@/lib/google-business";
 
 export const SITE_DATA_CACHE_TAG = "site-data";
 
@@ -42,7 +43,7 @@ const DEFAULT_SITE_SETTINGS: typeof siteSettings.$inferSelect = {
   enableEmail: false,
   googleSiteVerification: "",
   googleAnalyticsId: "",
-  googleMapsEmbedUrl: "",
+  googleMapsEmbedUrl: MQTECH_GBP_EMBED_URL,
   updatedAt: new Date(),
 };
 

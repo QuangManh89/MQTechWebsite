@@ -23,6 +23,7 @@ import {
   getPublishedServices,
   getSiteSettings,
 } from "@/lib/site-data";
+import { MQTECH_GBP_GEO, MQTECH_GBP_MAPS_URL } from "@/lib/google-business";
 import { FaqAccordion, type FaqItem } from "@/components/home/FaqAccordion";
 import { HeroBannerSlider } from "@/components/home/HeroBannerSlider";
 import { LiveStoreStatusBadge } from "@/components/home/LiveStoreStatusBadge";
@@ -189,9 +190,6 @@ export default async function HomePage() {
     settings.siteUrl ||
     "https://suamaytinhbmt.id.vn"
   ).replace(/\/$/, "");
-  const mapsSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    settings.address
-  )}`;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -216,15 +214,16 @@ export default async function HomePage() {
         },
         geo: {
           "@type": "GeoCoordinates",
-          latitude: 12.68,
-          longitude: 108.0378,
+          latitude: MQTECH_GBP_GEO.latitude,
+          longitude: MQTECH_GBP_GEO.longitude,
         },
-        hasMap: settings.googleMapsEmbedUrl || mapsSearchUrl,
+        hasMap: MQTECH_GBP_MAPS_URL,
         sameAs: Array.from(
           new Set(
             [
               settings.facebookUrl || "https://www.facebook.com/suamaytinhbmt",
               settings.zaloUrl,
+              MQTECH_GBP_MAPS_URL,
               "https://www.youtube.com/@mqtechbmt",
             ].filter(Boolean)
           )

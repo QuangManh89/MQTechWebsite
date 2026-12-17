@@ -9,6 +9,10 @@ import {
   Phone,
 } from "lucide-react";
 import { getSiteSettings } from "@/lib/site-data";
+import {
+  MQTECH_GBP_MAPS_URL,
+  resolveGoogleMapsEmbedUrl,
+} from "@/lib/google-business";
 import { ContactFormClient } from "@/components/contact/ContactFormClient";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 
@@ -42,9 +46,8 @@ export const metadata: Metadata = {
 
 export default async function ContactPage() {
   const settings = await getSiteSettings();
-  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    settings.address
-  )}`;
+  const mapsUrl = MQTECH_GBP_MAPS_URL;
+  const mapsEmbedUrl = resolveGoogleMapsEmbedUrl(settings.googleMapsEmbedUrl);
   const fanpageDisplay = settings.facebookUrl
     .replace(/^https?:\/\/(www\.)?/, "")
     .replace(/\/$/, "");
@@ -180,14 +183,14 @@ export default async function ContactPage() {
                 </a>
               </div>
 
-              {settings.googleMapsEmbedUrl && (
+              {mapsEmbedUrl && (
                 <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-card">
                   <iframe
-                    src={settings.googleMapsEmbedUrl}
+                    src={mapsEmbedUrl}
                     title={`Bản đồ ${settings.brandName}`}
-                    className="h-64 w-full border-0"
+                    className="h-72 sm:h-80 w-full border-0"
                     loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
+                    referrerPolicy="strict-origin-when-cross-origin"
                     allowFullScreen
                   />
                 </div>

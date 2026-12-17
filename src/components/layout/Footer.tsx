@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 import type { SiteSetting } from "@/db/schema";
+import { MQTECH_GBP_MAPS_URL } from "@/lib/google-business";
 
 export function Footer({ settings }: { settings: SiteSetting }) {
   const currentYear = new Date().getFullYear();
@@ -43,6 +44,19 @@ export function Footer({ settings }: { settings: SiteSetting }) {
                 className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface/10 px-4 text-xs font-semibold text-ink-inverse transition-colors hover:bg-brand"
               >
                 <span>Fanpage</span>
+              </a>
+              <a
+                href={MQTECH_GBP_MAPS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Google Maps MQTech - Sửa Máy Tính Tại Nhà BMT"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface/10 px-4 text-xs font-semibold text-ink-inverse transition-colors hover:bg-brand"
+              >
+                <MapPin
+                  className="h-4 w-4 text-brand-glow"
+                  aria-hidden="true"
+                />
+                <span>Google Maps</span>
               </a>
             </div>
           </div>
