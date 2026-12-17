@@ -7,10 +7,12 @@ import {
   MapPin,
   MessageCircle,
   Phone,
+  Star,
 } from "lucide-react";
 import { getSiteSettings } from "@/lib/site-data";
 import {
   MQTECH_GBP_MAPS_URL,
+  MQTECH_GBP_REVIEW_URL,
   resolveGoogleMapsEmbedUrl,
 } from "@/lib/google-business";
 import { ContactFormClient } from "@/components/contact/ContactFormClient";
@@ -172,15 +174,26 @@ export default async function ContactPage() {
                   . Khách ở các khu vực khác vui lòng mang máy trực tiếp tới cửa
                   hàng.
                 </p>
-                <a
-                  href={mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-xs font-semibold text-ink-inverse shadow-lg shadow-black/25 hover:bg-brand-hover"
-                >
-                  <span>Mở Google Maps chỉ đường</span>
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href={mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-xs font-semibold text-ink-inverse shadow-lg shadow-black/25 hover:bg-brand-hover"
+                  >
+                    <span>Mở Google Maps chỉ đường</span>
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                  <a
+                    href={MQTECH_GBP_REVIEW_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-surface/25 bg-surface/10 px-5 py-2.5 text-xs font-semibold text-ink-inverse transition-colors hover:bg-surface/20"
+                  >
+                    <Star className="h-3.5 w-3.5 text-brand-glow" aria-hidden="true" />
+                    <span>Đánh giá trên Google</span>
+                  </a>
+                </div>
               </div>
 
               {mapsEmbedUrl && (

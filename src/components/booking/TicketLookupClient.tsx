@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AlertCircle, Calendar, Search, ShieldCheck, Wrench } from "lucide-react";
+import { AlertCircle, Calendar, ExternalLink, Search, ShieldCheck, Star, Wrench } from "lucide-react";
 import { TICKET_STATUS_MAP, cn } from "@/lib/utils";
+import { MQTECH_GBP_REVIEW_URL } from "@/lib/google-business";
 import {
   calculateItemsTotal,
   formatVnd,
@@ -327,6 +328,33 @@ export function TicketLookupClient({ initialCode }: { initialCode?: string }) {
                     <div className="mt-4 rounded-xl bg-surface-subtle px-4 py-3 text-xs text-ink-body break-words">
                       <strong className="text-navy">Ghi chú kỹ thuật: </strong>
                       {ticket.technicianNote}
+                    </div>
+                  )}
+
+                  {ticket.status === "COMPLETED" && (
+                    <div className="mt-5 flex flex-col gap-3 rounded-xl border border-brand/20 bg-brand-light/40 p-4 sm:flex-row sm:items-center sm:justify-between">
+                      <div className="flex items-start gap-3 min-w-0">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand">
+                          <Star className="h-4 w-4 fill-current" aria-hidden="true" />
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-sm font-bold text-navy">
+                            Bạn hài lòng với dịch vụ tại MQTech?
+                          </p>
+                          <p className="text-xs text-ink-muted mt-0.5">
+                            Một đánh giá thực tế trên Google Maps giúp khách hàng tại Buôn Ma Thuột dễ tìm thấy tiệm hơn.
+                          </p>
+                        </div>
+                      </div>
+                      <a
+                        href={MQTECH_GBP_REVIEW_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-brand px-4 py-2 text-xs font-semibold text-ink-inverse shadow-sm transition-colors hover:bg-brand-hover"
+                      >
+                        <span>Đánh giá trên Google</span>
+                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
                     </div>
                   )}
                 </div>
