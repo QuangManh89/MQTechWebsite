@@ -20,19 +20,19 @@
 | **Danh mục phụ gợi ý** | `Cửa hàng sửa chữa máy tính` *(Computer repair shop)*, `Dịch vụ hỗ trợ và sửa chữa máy tính` *(Computer support and services)* |
 | **Số điện thoại** *(Giữ nguyên)* | `0987 482 573` |
 | **Website (có UTM đo lường GBP)** | `https://suamaytinhbmt.id.vn/?utm_source=gbp&utm_medium=organic&utm_campaign=profile` |
+| **Liên kết đặt hẹn (Booking URL)** | `https://suamaytinhbmt.id.vn/dat-lich?utm_source=gbp&utm_medium=organic&utm_campaign=booking` |
+| **Hồ sơ mạng xã hội (Social Profile)** | Facebook: `https://www.facebook.com/suamaytinhbmt` |
 | **Giờ làm việc** | Thứ 2 – Thứ 7: `08:00 – 19:00` · Chủ Nhật: `Đóng cửa` *(hỗ trợ nếu khách đặt lịch trước)* |
 | **Khu vực phục vụ (Service Area)** | Chỉ điền đúng **3 phường**: `Phường Tân Lập`, `Phường Tân An`, `Phường Buôn Ma Thuột` |
 
-### Mô tả doanh nghiệp (Business Description — 718 / 750 ký tự)
+### Mô tả doanh nghiệp (Business Description — 528 / 750 ký tự, không để giá/phụ phí theo khuyến cáo Google)
 
 ```text
-MQTech chuyên sửa máy tính, laptop, MacBook và PC tại nhà hoặc trực tiếp tại cửa hàng (Đường Võ Thị Sáu, P. Tân Lập, TP. Buôn Ma Thuột).
+MQTech chuyên sửa chữa máy tính, laptop, MacBook và PC tại nhà hoặc trực tiếp tại cửa hàng ở Phường Tân Lập, TP. Buôn Ma Thuột.
 
 Phạm vi hỗ trợ tận nơi (thường có mặt 15 – 30 phút sau khi xác nhận lịch): đúng 3 phường Tân Lập, Tân An và Buôn Ma Thuột. Khách khu vực khác vui lòng mang máy trực tiếp tới cửa hàng.
 
-Dịch vụ chính: sửa laptop không lên nguồn/không lên hình, cài Windows 10/11 sạch, vệ sinh tra keo tản nhiệt đo nhiệt độ trước – sau, thay pin laptop Windows & MacBook, nâng cấp SSD/RAM, thay bàn phím/màn hình, sửa bản lề, sửa mạng LAN & máy in.
-
-Kiểm tra miễn phí 100% tại cửa hàng; tại nhà miễn phí kiểm tra khi sửa (không sửa phụ thu 50.000đ phí đi lại). Báo giá rõ ràng trước khi làm, linh kiện chính hãng & zin OEM chuẩn, bảo hành minh bạch theo từng hạng mục.
+Dịch vụ chính: sửa laptop không lên nguồn, cài Windows 10/11 sạch, vệ sinh tra keo tản nhiệt đo nhiệt độ trước – sau, thay pin Laptop & MacBook, nâng cấp SSD/RAM, thay màn hình/bàn phím, sửa bản lề, sửa mạng LAN & máy in. Kiểm tra minh bạch, báo giá rõ ràng trước khi sửa, bảo hành theo từng hạng mục.
 ```
 
 ---
@@ -112,9 +112,10 @@ Kiểm tra miễn phí 100% tại cửa hàng; tại nhà miễn phí kiểm tra
 - **Tuần 3:** 3 ảnh ca vệ sinh tra keo / kiểm tra laptop cũ (`MQ-38`).
 - **Tuần 4:** 3 ảnh ca xử lý laptop đổ nước / bo mạch thực tế (`MQ-37`).
 
-### Lịch 4 bài Google Posts (Mỗi tuần 1 bài, sáng Thứ 3 hoặc Thứ 5)
+### Lịch 8 bài Google Posts (Mỗi tuần 1 bài, sáng Thứ 3 hoặc Thứ 5)
 
-#### Post Tuần 1 — Sửa máy tính tại nhà 3 phường BMT
+#### Post Tuần 1 — Sửa máy tính tại nhà 3 phường BMT *(Đã đăng 17/12/2026)*
+- **Ảnh đính kèm:** `02_Up_Ngay_Tuan_1/01-ky-thuat-vien-kiem-tra-may-tinh-mqtech-bmt.jpg`
 - **Nút CTA:** `Tìm hiểu thêm` → `https://suamaytinhbmt.id.vn/dich-vu/sua-may-tinh-tai-nha-bmt?utm_source=gbp&utm_medium=organic&utm_campaign=post_w1`
 - **Nội dung:**
 ```text
@@ -128,6 +129,7 @@ Nhắn Zalo hoặc gọi 0987 482 573 để được tư vấn và báo giá tr�
 ```
 
 #### Post Tuần 2 — Vệ sinh tra keo tản nhiệt cuối năm
+- **Ảnh đính kèm:** `03_Rai_Deu_Tuan_2_Den_4/08-tra-keo-tan-nhiet-cpu-gpu-ssd-nvme-ram-mqtech-bmt.jpg` *(hoặc `07-ve-sinh-thao-toan-bo-linh-kien-pc-mqtech-bmt.jpg`)*
 - **Nút CTA:** `Đặt lịch trực tuyến` → `https://suamaytinhbmt.id.vn/dat-lich?utm_source=gbp&utm_medium=organic&utm_campaign=post_w2`
 - **Nội dung:**
 ```text
@@ -141,6 +143,7 @@ Hỗ trợ kỹ thuật 1 tuần sau vệ sinh. Nhắn Zalo 0987 482 573 đặt 
 ```
 
 #### Post Tuần 3 — Thay pin Laptop Windows & MacBook lấy liền
+- **Ảnh đính kèm:** `03_Rai_Deu_Tuan_2_Den_4/13-thay-pin-laptop-windows-bi-phu-mqtech-bmt.jpg` *(371.5 KB — ảnh thật pin Laptop Dell bị phù, đã xoay ngang chuẩn GBP & sạch S/N)*
 - **Nút CTA:** `Tìm hiểu thêm` → `https://suamaytinhbmt.id.vn/bai-viet/thay-pin-laptop-buon-ma-thuot?utm_source=gbp&utm_medium=organic&utm_campaign=post_w3`
 - **Nội dung:**
 ```text
@@ -156,7 +159,8 @@ Chỉ cần chụp nhãn model dưới đáy máy gửi Zalo 0987 482 573 để 
 ```
 
 #### Post Tuần 4 — Nâng cấp SSD & RAM đón năm mới
-- **Nút CTA:** `Xem bảng giá` → `https://suamaytinhbmt.id.vn/bang-gia?utm_source=gbp&utm_medium=organic&utm_campaign=post_w4`
+- **Ảnh đính kèm:** *(Cần bổ sung 1 ảnh thật lắp SSD NVMe / thanh RAM DDR4 vào laptop để không trùng ảnh Tuần 2)*
+- **Nút CTA:** `Tìm hiểu thêm` → `https://suamaytinhbmt.id.vn/bang-gia?utm_source=gbp&utm_medium=organic&utm_campaign=post_w4`
 - **Nội dung:**
 ```text
 Laptop mở máy chờ cả phút, chạy Excel/phần mềm kế toán hay bị đơ (Not Responding)? Nâng cấp SSD hoặc thêm RAM là giải pháp tiết kiệm nhất trước khi nghĩ tới việc đổi máy mới.
@@ -166,6 +170,57 @@ Giá linh kiện chính hãng tham khảo tại MQTech BMT (bảo hành 36 thán
 • RAM DDR4 8GB / 16GB: 1.250.000đ – 2.680.000đ
 
 Mang máy tới Võ Thị Sáu, P. Tân Lập để kỹ thuật viên kiểm tra khe cắm và báo giá trọn gói miễn phí. Hotline/Zalo: 0987 482 573.
+```
+
+#### Post Tuần 5 — Laptop bị đổ nước: Cách xử lý khẩn cấp
+- **Ảnh đính kèm:** `03_Rai_Deu_Tuan_2_Den_4/11-ve-sinh-mainboard-laptop-vao-nuoc-mqtech-bmt.jpg`
+- **Nút CTA:** `Tìm hiểu thêm` → `https://suamaytinhbmt.id.vn/bai-viet/laptop-bi-do-nuoc-cach-xu-ly-khan-cap-bmt?utm_source=gbp&utm_medium=organic&utm_campaign=post_w5`
+- **Nội dung:**
+```text
+Lỡ làm đổ nước, cà phê vào laptop? Tuyệt đối KHÔNG cố bật máy kiểm tra và KHÔNG dùng máy sấy nhiệt cao thổi trực tiếp vì rất dễ gây chập mạch hoặc cong phím.
+
+Hãy tắt nguồn ngay, rút sạc và dựng máy úp ngược hình chữ V để nước thoát ra ngoài, sau đó mang sớm tới MQTech (Đường Võ Thị Sáu, P. Tân Lập, BMT). Kỹ thuật viên sẽ tháo vệ sinh mainboard, xử lý chống oxy hóa và đo kiểm miễn phí 100% tại tiệm trước khi báo giá.
+
+Sửa mainboard Laptop bảo hành 3 – 6 tháng. Nhắn Zalo/gọi ngay 0987 482 573 để được hướng dẫn sơ cứu kịp thời!
+```
+
+#### Post Tuần 6 — Cách kiểm tra laptop cũ trước khi mua + Công cụ test miễn phí
+- **Ảnh đính kèm:** `02_Up_Ngay_Tuan_1/02-cong-cu-kiem-tra-phan-cung-online-mqtech-bmt.jpg` *(hoặc `06-laptop-samsung-galaxy-book4-kiem-tra-mqtech-bmt.jpg`)*
+- **Nút CTA:** `Tìm hiểu thêm` → `https://suamaytinhbmt.id.vn/bai-viet/cach-kiem-tra-laptop-cu-truoc-khi-mua-bmt?utm_source=gbp&utm_medium=organic&utm_campaign=post_w6`
+- **Nội dung:**
+```text
+Đang chuẩn bị mua laptop cũ tại Buôn Ma Thuột nhưng ngại dính máy pin chai, điểm chết màn hình, liệt phím hay bản lề yếu? Đừng chỉ nhìn vỏ ngoài rồi xuống tiền!
+
+Anh/chị có thể dùng miễn phí công cụ test bàn phím, màn hình, loa, mic và webcam ngay trên trình duyệt tại suamaytinhbmt.id.vn/kiem-tra-may-tinh. Nếu muốn kiểm tra kỹ hơn tình trạng ổ cứng và phần cứng bên trong, cứ mang máy trực tiếp tới MQTech (Đường Võ Thị Sáu, P. Tân Lập) để được hỗ trợ kiểm tra miễn phí 100% tại cửa hàng.
+
+Cần tư vấn nhanh trước khi mua máy, nhắn Zalo 0987 482 573 nhé!
+```
+
+#### Post Tuần 7 — Thay pin MacBook Air / Pro tại Buôn Ma Thuột
+- **Ảnh đính kèm:** `03_Rai_Deu_Tuan_2_Den_4/09-thay-pin-macbook-air-mqtech-bmt.jpg`
+- **Nút CTA:** `Tìm hiểu thêm` → `https://suamaytinhbmt.id.vn/bai-viet/thay-pin-macbook-bmt-bang-gia-lay-lien?utm_source=gbp&utm_medium=organic&utm_campaign=post_w7`
+- **Nội dung:**
+```text
+MacBook báo "Service Recommended", sụt pin nhanh, nóng bất thường hoặc có dấu hiệu kênh vỏ, đội trackpad? Nếu nghi ngờ pin phù, anh/chị hãy ngưng cắm sạc ngay và không ấn ép vỏ máy để đảm bảo an toàn pin Lithium-ion.
+
+Tại MQTech (Đường Võ Thị Sáu, P. Tân Lập, BMT), dịch vụ thay pin MacBook Air / Pro giá tham khảo từ 1.150.000đ, sử dụng linh kiện zin OEM chuẩn chất lượng, kiểm tra dòng sạc và độ phẳng bàn phím/trackpad trước khi bàn giao. Bảo hành 3 – 6 tháng (1 đổi 1).
+
+Chụp mã máy mặt đáy (Axxxx) gửi Zalo 0987 482 573 để kiểm tra sẵn kho pin và báo giá chính xác!
+```
+
+#### Post Tuần 8 — Sửa Laptop Windows chuyên sâu (Nguồn, Màn hình, Bàn phím, Bản lề)
+- **Ảnh đính kèm:** `03_Rai_Deu_Tuan_2_Den_4/10-sua-chua-kiem-tra-laptop-gaming-asus-rog-mqtech-bmt.jpg` *(có thể bổ sung thêm 1 ảnh thay màn hình / bàn phím / sửa bản lề thật)*
+- **Nút CTA:** `Tìm hiểu thêm` → `https://suamaytinhbmt.id.vn/dich-vu/sua-laptop-windows?utm_source=gbp&utm_medium=organic&utm_campaign=post_w8`
+- **Nội dung:**
+```text
+Laptop Dell, Asus, HP, Lenovo hay Acer gặp lỗi không lên nguồn, sọc/vỡ màn hình, liệt phím hoặc bung gãy bản lề? Mang máy tới MQTech (Đường Võ Thị Sáu, P. Tân Lập, BMT) để được kiểm tra miễn phí 100% và báo giá rõ ràng trước khi sửa:
+
+• Sửa mạch nguồn / IC sạc / mainboard Laptop: từ 350.000đ (BH 3 – 6 tháng)
+• Thay bàn phím Laptop Windows: từ 280.000đ (BH 3 – 6 tháng)
+• Thay màn hình Laptop FHD IPS: từ 950.000đ (BH 3 – 6 tháng)
+• Sửa bản lề, đúc chân ốc: 150.000đ – 450.000đ (BH 3 tháng)
+
+Hỗ trợ kiểm tra tận nhà tại 3 phường Tân Lập, Tân An, Buôn Ma Thuột. Zalo/Hotline: 0987 482 573!
 ```
 
 ---
