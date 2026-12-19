@@ -28,7 +28,7 @@ Chỉ sử dụng đúng các thông tin dưới đây. Nếu cần thông tin n
 ### 2.1. Thông tin liên hệ & Phạm vi phục vụ
 - **Tên thương hiệu:** `MQTech - Sửa Máy Tính Tại Nhà BMT`
 - **Website:** `https://suamaytinhbmt.id.vn` · **Email:** `lienhe@suamaytinhbmt.id.vn`
-- **Hotline / Zalo:** `0987 482 573` · **Fanpage:** `https://www.facebook.com/suamaytinhbmt`
+- **Hotline / Zalo:** `0987 482 573` · **Fanpage:** `https://www.facebook.com/mqtechsuamaytinhbmt`
 - **Địa chỉ cửa hàng:** Đường Võ Thị Sáu, Phường Tân Lập, TP. Buôn Ma Thuột, Đắk Lắk *(chi tiết số nhà theo cấu hình website)*
 - **Giờ hoạt động:** `08:00 – 19:00` từ Thứ 2 đến Thứ 7; Chủ Nhật nghỉ *(có hỗ trợ nếu khách đặt lịch trước)*.
 - **Phạm vi phục vụ tận nhà (ĐÚNG 3 PHƯỜNG sau sáp nhập `01/07/2025`):**

@@ -32,7 +32,7 @@ export async function GET() {
   ).replace(/\/$/, "");
 
   const facebookUrl =
-    clean(settings.facebookUrl) || "https://www.facebook.com/suamaytinhbmt";
+    clean(settings.facebookUrl) || "https://www.facebook.com/mqtechsuamaytinhbmt";
   const youtubeUrl = "https://www.youtube.com/@mqtechbmt";
 
   const lines: string[] = [

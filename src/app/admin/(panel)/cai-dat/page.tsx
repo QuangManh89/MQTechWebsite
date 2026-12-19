@@ -438,6 +438,66 @@ export default function AdminSettingsPage() {
           </div>
         </div>
 
+        <div className="grid gap-4 sm:grid-cols-3">
+          <div>
+            <label
+              htmlFor="settingFacebookUrl"
+              className="block text-xs font-semibold text-ink-muted mb-1"
+            >
+              Link Fanpage Facebook
+            </label>
+            <input
+              id="settingFacebookUrl"
+              type="url"
+              maxLength={250}
+              value={settings.facebookUrl ?? ""}
+              onChange={(e) =>
+                setSettings({ ...settings, facebookUrl: e.target.value })
+              }
+              placeholder="https://www.facebook.com/mqtechsuamaytinhbmt"
+              className="min-h-11 w-full rounded-xl border border-line px-3.5 py-2.5 font-mono text-xs"
+            />
+          </div>
+          <div>
+            <label
+              htmlFor="settingMessengerUrl"
+              className="block text-xs font-semibold text-ink-muted mb-1"
+            >
+              Link Chat Messenger
+            </label>
+            <input
+              id="settingMessengerUrl"
+              type="url"
+              maxLength={250}
+              value={settings.messengerUrl ?? ""}
+              onChange={(e) =>
+                setSettings({ ...settings, messengerUrl: e.target.value })
+              }
+              placeholder="https://m.me/mqtechsuamaytinhbmt"
+              className="min-h-11 w-full rounded-xl border border-line px-3.5 py-2.5 font-mono text-xs"
+            />
+          </div>
+          <div>
+            <label
+              htmlFor="settingZaloUrl"
+              className="block text-xs font-semibold text-ink-muted mb-1"
+            >
+              Link Chat Zalo
+            </label>
+            <input
+              id="settingZaloUrl"
+              type="url"
+              maxLength={250}
+              value={settings.zaloUrl ?? ""}
+              onChange={(e) =>
+                setSettings({ ...settings, zaloUrl: e.target.value })
+              }
+              placeholder="https://zalo.me/0987482573"
+              className="min-h-11 w-full rounded-xl border border-line px-3.5 py-2.5 font-mono text-xs"
+            />
+          </div>
+        </div>
+
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label

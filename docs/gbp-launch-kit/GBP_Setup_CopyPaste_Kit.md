@@ -21,7 +21,7 @@
 | **Số điện thoại** *(Giữ nguyên)* | `0987 482 573` |
 | **Website (có UTM đo lường GBP)** | `https://suamaytinhbmt.id.vn/?utm_source=gbp&utm_medium=organic&utm_campaign=profile` |
 | **Liên kết đặt hẹn (Booking URL)** | `https://suamaytinhbmt.id.vn/dat-lich?utm_source=gbp&utm_medium=organic&utm_campaign=booking` |
-| **Hồ sơ mạng xã hội (Social Profile)** | Facebook: `https://www.facebook.com/suamaytinhbmt` |
+| **Hồ sơ mạng xã hội (Social Profile)** | Facebook: `https://www.facebook.com/mqtechsuamaytinhbmt` |
 | **Giờ làm việc** | Thứ 2 – Thứ 7: `08:00 – 19:00` · Chủ Nhật: `Đóng cửa` *(hỗ trợ nếu khách đặt lịch trước)* |
 | **Khu vực phục vụ (Service Area)** | Chỉ điền đúng **3 phường**: `Phường Tân Lập`, `Phường Tân An`, `Phường Buôn Ma Thuột` |
 
@@ -159,7 +159,7 @@ Chỉ cần chụp nhãn model dưới đáy máy gửi Zalo 0987 482 573 để 
 ```
 
 #### Post Tuần 4 — Nâng cấp SSD & RAM đón năm mới
-- **Ảnh đính kèm:** *(Cần bổ sung 1 ảnh thật lắp SSD NVMe / thanh RAM DDR4 vào laptop để không trùng ảnh Tuần 2)*
+- **Ảnh đính kèm:** `03_Rai_Deu_Tuan_2_Den_4/14-nang-cap-ram-laptop-16gb-mqtech-bmt.jpg` *(419.0 KB — ảnh thật nâng cấp RAM laptop Apacer 16GB / SK hynix, đã xoay ngang chuẩn GBP; ảnh bổ sung cho thư viện: `15-nang-cap-ram-laptop-dual-channel-mqtech-bmt.jpg`)*
 - **Nút CTA:** `Tìm hiểu thêm` → `https://suamaytinhbmt.id.vn/bang-gia?utm_source=gbp&utm_medium=organic&utm_campaign=post_w4`
 - **Nội dung:**
 ```text
@@ -264,7 +264,7 @@ Dùng **chính xác 100%** bộ NAP này ở mọi nơi:
 
 | STT | Nền tảng | Mục tiêu | Trạng thái |
 | :---: | :--- | :--- | :---: |
-| 1 | **Fanpage Facebook** (`facebook.com/suamaytinhbmt`) | Cập nhật Avatar + Cover `MQTech` mới, đồng bộ giờ `08:00–19:00`, website, link Google Maps | [ ] |
+| 1 | **Fanpage Facebook** (`facebook.com/mqtechsuamaytinhbmt`) | Cập nhật Avatar + Cover `MQTech` mới, đồng bộ giờ `08:00–19:00`, website, link Google Maps | [ ] |
 | 2 | **Zalo (`0987 482 573`) / Zalo OA** | Đồng bộ ảnh đại diện `MQTech`, địa chỉ P. Tân Lập và link website `suamaytinhbmt.id.vn` | [ ] |
 | 3 | **Cốc Cốc Map** (`map.coccoc.com`) | Đăng ký địa điểm doanh nghiệp miễn phí (rất mạnh với người dùng PC Việt Nam) | [ ] |
 | 4 | **Trang Vàng Việt Nam** (`trangvangvietnam.com`) | Tạo danh sách miễn phí đúng NAP + backlink về `https://suamaytinhbmt.id.vn` | [ ] |

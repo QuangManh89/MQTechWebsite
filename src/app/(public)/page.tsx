@@ -221,7 +221,7 @@ export default async function HomePage() {
         sameAs: Array.from(
           new Set(
             [
-              settings.facebookUrl || "https://www.facebook.com/suamaytinhbmt",
+              settings.facebookUrl || "https://www.facebook.com/mqtechsuamaytinhbmt",
               settings.zaloUrl,
               MQTECH_GBP_MAPS_URL,
               "https://www.youtube.com/@mqtechbmt",
